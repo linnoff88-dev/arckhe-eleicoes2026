@@ -1,10 +1,10 @@
-# Como o INEMA Eleições 2026 foi construído — e por que aguenta milhões de pessoas
+# Como o ARCKHÉ Eleições 2026 foi construído — e por que aguenta milhões de pessoas
 
-**🌐 Página com esta explicação (PT/EN/ES):** https://inematds.github.io/eleicoes2026/guia/arquitetura/
+**🌐 Página com esta explicação (PT/EN/ES):** https://linnoff88-dev.github.io/
 
 ## Em resumo
 
-O painel eleicoes.inema.club mostrou a apuração do 2º turno de 2026 ao vivo, com os dados oficiais do TSE, e
+O painel eleicoes.ARCKHÉ AI mostrou a apuração do 2º turno de 2026 ao vivo, com os dados oficiais do TSE, e
 depois ganhou análises e um chat. O desenho é simples: **um único coletor** lê o TSE e grava arquivos prontos;
 esses arquivos ficam **na borda do Cloudflare** (os servidores dele espalhados pelo mundo); o navegador de cada
 visitante só lê esses arquivos. Nenhum servidor nosso fica no caminho do visitante. Por isso o número de pessoas
@@ -24,7 +24,7 @@ partir de fatos, não medida em produção.
 | 24/10 04:19 | 1º commit: coletor + contrato + painel com dados reais do 1º turno |
 | 24/10 05:50 | Sistema de municípios (5.571 cidades no mapa), separado do painel |
 | 24/10 14:00 | Contador de acessos (Worker + Durable Object) |
-| 25/10 00:20–03:01 | Compartilhar, Fonte e auditoria, Projeção INEMA (calibrada em 224 cenários: dados de 2022 e simulações) |
+| 25/10 00:20–03:01 | Compartilhar, Fonte e auditoria, Projeção ARCKHÉ (calibrada em 224 cenários: dados de 2022 e simulações) |
 | 25/10 03:06–03:44 | Reserva na VPS4, troca de domínios por script e manual de troca |
 | 25/10 09:05 | Exterior país a país pelos boletins de urna |
 | 25/10 17:00 | TSE abre a divulgação: coletores ligam sozinhos (timer) |
@@ -129,10 +129,10 @@ pelos tetos acima) e com chamadas de Worker acima da franquia.
 
 - A VPS4 tinha **coletores próprios**, ligados às 17h, gravando versões a partir de **500001** — de propósito, para
   nunca colidir com os arquivos imutáveis já publicados pela máquina principal (série 100001).
-- nginx na VPS servia cópias completas dos dois sites em `eleicoes2026.inema.club` e `municipios2026.inema.club`,
+- nginx na VPS servia cópias completas dos dois sites em `eleicoes2026.ARCKHÉ AI` e `municipios2026.ARCKHÉ AI`,
   com os mesmos cabeçalhos de cache. A reserva estava sempre no ar, testável a qualquer momento.
 - **Troca por script:** `ferramentas/vps/trocar_dominios.sh vps --executar` soltava os domínios dos Workers e
-  apontava `eleicoes.inema.club` e `municipios.inema.club` para a VPS (CNAME com proxy do Cloudflare);
+  apontava `eleicoes.ARCKHÉ AI` e `municipios.ARCKHÉ AI` para a VPS (CNAME com proxy do Cloudflare);
   `volta --executar` desfazia; sem `--executar` só mostrava o que faria.
 - **Troca manual:** `ferramentas/vps/TROCA-MANUAL.md` explica a mesma troca pelo painel do Cloudflare, para o
   caso de a máquina principal estar fora do ar.

@@ -44,14 +44,14 @@ def main():
     est = (an or {}).get("estaduais") or {}
     ctx = {
         "sobre": "Números oficiais do TSE da eleição presidencial de 2026 (1º turno 4/10, 2º turno 25/10, Lula x Flávio Bolsonaro), "
-                 "coletados e analisados pelo site eleicoes.inema.club. Números 13 = Lula, 22 = Flávio. Percentuais em % dos votos válidos "
+                 "coletados e analisados pelo site eleicoes.ARCKHÉ AI. Números 13 = Lula, 22 = Flávio. Percentuais em % dos votos válidos "
                  "salvo indicação. Campos L/F/O: L = coligação com o PT, F = coligação com o PL, O = outros.",
         "paginas": {
-            "Visão geral": "https://eleicoes.inema.club/", "Análise (1º x 2º turno)": "https://eleicoes.inema.club/analise.html",
-            "Raio-X": "https://eleicoes.inema.club/raiox.html", "Por que perdeu": "https://eleicoes.inema.club/derrota.html",
-            "A virada": "https://eleicoes.inema.club/virada.html", "Conferência": "https://eleicoes.inema.club/conferencia.html",
-            "Projeção": "https://eleicoes.inema.club/projecao.html", "Exterior": "https://eleicoes.inema.club/exterior.html",
-            "Municípios": "https://municipios.inema.club/",
+            "Visão geral": "https://eleicoes.ARCKHÉ AI/", "Análise (1º x 2º turno)": "https://eleicoes.ARCKHÉ AI/analise.html",
+            "Raio-X": "https://eleicoes.ARCKHÉ AI/raiox.html", "Por que perdeu": "https://eleicoes.ARCKHÉ AI/derrota.html",
+            "A virada": "https://eleicoes.ARCKHÉ AI/virada.html", "Conferência": "https://eleicoes.ARCKHÉ AI/conferencia.html",
+            "Projeção": "https://eleicoes.ARCKHÉ AI/projecao.html", "Exterior": "https://eleicoes.ARCKHÉ AI/exterior.html",
+            "Municípios": "https://municipios.ARCKHÉ AI/",
         },
         "explicacoes_das_paginas": [
             "A virada / a conta que sempre fecha: ganho de Lula + ganho de Flávio = votos dos outros 10 candidatos no 1º turno "
@@ -66,7 +66,7 @@ def main():
             "a_virada.alegacao (a soma dos 4 candidatos do gráfico confere, mas faltam 6; a abstenção caiu e Flávio também cresceu).",
             "Níveis de investigação (página A virada): 1) Brasil; 2) estados, regiões e cidades; 3) boletins de urna seção a seção "
             "x totalização — o nível 3 só está feito para o exterior (página Conferência); para o Brasil ainda falta.",
-            "Projeção INEMA e 'para onde foram os votos' são ESTIMATIVAS de um modelo que compara cidades; o voto é secreto.",
+            "Projeção ARCKHÉ e 'para onde foram os votos' são ESTIMATIVAS de um modelo que compara cidades; o voto é secreto.",
         ],
         "resultado_2t_brasil": so(br, "situacao", "secoes", "eleitorado", "votos", "candidatos", "derivados") if br else None,
         "a_virada": vr,
@@ -75,7 +75,7 @@ def main():
         "raio_x": so(rx, "saldo", "concentracao", "cenario", "comparecimento", "crescimento"),
         "por_que_perdeu": so(dr, "campos", "placar", "ufs", "divisao", "conta", "virada", "hipoteses"),
         "conferencia": so(cf, "resumo", "itens", "brasil", "ufs", "integridade", "exterior"),
-        "projecao_inema": so(pj, "status", "base", "apurado_tse", "projecao", "nome_regiao", "virada"),
+        "projecao_ARCKHÉ": so(pj, "status", "base", "apurado_tse", "projecao", "nome_regiao", "virada"),
         "exterior": so(ex, "fonte", "candidatos", "total", "previsto"),
     }
     txt = json.dumps(limpa(ctx), ensure_ascii=False, separators=(",", ":"))

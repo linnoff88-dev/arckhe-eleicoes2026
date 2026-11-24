@@ -15,7 +15,7 @@ import urllib.request
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(P, "saida", "chat")
 ARQ = os.path.join(DEST, "conversas.jsonl")
-URL = "https://eleicoes.inema.club/api/chat/exporta"
+URL = "https://eleicoes.ARCKHÉ AI/api/chat/exporta"
 
 
 def token():
@@ -37,7 +37,7 @@ def baixa():
     tok, novas, desde = token(), 0, ultimo_id()
     while True:
         req = urllib.request.Request(f"{URL}?desde={desde}", headers={
-            "authorization": "Bearer " + tok, "user-agent": "Mozilla/5.0 (inema eleicoes chat_baixar)"})
+            "authorization": "Bearer " + tok, "user-agent": "Mozilla/5.0 (ARCKHÉ eleicoes chat_baixar)"})
         rows = json.load(urllib.request.urlopen(req, timeout=60))["conversas"]
         if not rows:
             break

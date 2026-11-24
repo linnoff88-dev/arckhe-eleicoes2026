@@ -1,4 +1,4 @@
-﻿# INEMA EleiÃ§Ãµes 2026 â€” apuraÃ§Ã£o ao vivo
+# ARCKHÉ EleiÃ§Ãµes 2026 â€” apuraÃ§Ã£o ao vivo
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,16 +6,16 @@
 </div>
 
 
-[![ApuraÃ§Ã£o ao vivo](guia/assets/banner.jpg)](https://inematds.github.io/eleicoes2026/guia/)
+[![ApuraÃ§Ã£o ao vivo](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/
 
 **ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
 ## O que Ã©
 
-O INEMA EleiÃ§Ãµes 2026 Ã© um painel aberto para acompanhar a apuraÃ§Ã£o do 2Âº turno para Presidente com os dados oficiais do TSE (Tribunal Superior Eleitoral). Serve para quem quer ver o resultado do Brasil e de cada estado num mapa, sem nÃºmeros inventados. Um coletor busca os arquivos pÃºblicos do TSE a cada 15 segundos, confere as contas e publica arquivos prontos; o site sÃ³ lÃª esses arquivos. Para acompanhar, basta abrir eleicoes.inema.club; para rodar o seu, vocÃª sÃ³ precisa de Python 3.
+O ARCKHÉ EleiÃ§Ãµes 2026 Ã© um painel aberto para acompanhar a apuraÃ§Ã£o do 2Âº turno para Presidente com os dados oficiais do TSE (Tribunal Superior Eleitoral). Serve para quem quer ver o resultado do Brasil e de cada estado num mapa, sem nÃºmeros inventados. Um coletor busca os arquivos pÃºblicos do TSE a cada 15 segundos, confere as contas e publica arquivos prontos; o site sÃ³ lÃª esses arquivos. Para acompanhar, basta abrir eleicoes.ARCKHÉ AI; para rodar o seu, vocÃª sÃ³ precisa de Python 3.
 
-- **Painel no ar:** https://eleicoes.inema.club Â· simulaÃ§Ã£o acelerada: botÃ£o **SimulaÃ§Ã£o** no menu (ou `?sim=1`)
-- **ðŸ“– Guia de uso** (landing + passo a passo): **https://inematds.github.io/eleicoes2026/guia/**
+- **Painel no ar:** https://eleicoes.ARCKHÉ AI Â· simulaÃ§Ã£o acelerada: botÃ£o **SimulaÃ§Ã£o** no menu (ou `?sim=1`)
+- **ðŸ“– Guia de uso** (landing + passo a passo): **https://linnoff88-dev.github.io/
 
 Painel independente, sem vÃ­nculo com o TSE.
 
@@ -37,7 +37,7 @@ sÃ³ lÃª esses arquivos. Nenhum servidor nosso fica no caminho de quem visita
 carga do TSE nem da nossa mÃ¡quina. Do primeiro commit ao painel ao vivo foram cerca de 37 horas. Escala, custos,
 a VPS de reserva, a troca em um comando e as tÃ©cnicas usadas:
 
-- **PÃ¡gina:** https://inematds.github.io/eleicoes2026/guia/arquitetura/
+- **PÃ¡gina:** https://linnoff88-dev.github.io/
 - **Documento completo:** [`ARQUITETURA.md`](ARQUITETURA.md)
 
 ## O processo, do inÃ­cio ao fim
@@ -78,23 +78,23 @@ a VPS de reserva, a troca em um comando e as tÃ©cnicas usadas:
    pendentes) e `journalctl --user -u eleicoes-coletor -f`.
 9. ðŸ§  **Estado travado por bloqueio** (ex.: TSE corrigiu um nÃºmero para baixo): conferir no
    `coleta.jsonl` e, se o dado oficial estiver certo, `touch saida/oficial/aceitar/<abr>` (vale 1 vez).
-10. âš™ï¸ **Publicar na internet** (eleicoes.inema.club, Cloudflare): serviÃ§o `eleicoes-publicar`
+10. âš™ï¸ **Publicar na internet** (eleicoes.ARCKHÉ AI, Cloudflare): serviÃ§o `eleicoes-publicar`
     (`ferramentas/publicar_cf.py --laco`) envia a cada mudanÃ§a â€” ver `ANALISE.md` Â§4â€“5.
 11. âš™ï¸ **MunicÃ­pios (sistema Ã  parte)**: serviÃ§o `eleicoes-municipios` lÃª os 27 Ã­ndices por estado
     e baixa sÃ³ as cidades que mudaram; site local `eleicoes-municipios-web` (porta 8471).
     Acompanhar: `cat saida/municipios/status.json`. Detalhes: `municipios/README.md`.
 12. âš™ï¸ **Publicar os municÃ­pios**: serviÃ§o `eleicoes-municipios-publicar`
-    (`municipios/publicar_mun.py --laco 20`) envia a municipios.inema.club (Worker separado) a cada mudanÃ§a.
+    (`municipios/publicar_mun.py --laco 20`) envia a municipios.ARCKHÉ AI (Worker separado) a cada mudanÃ§a.
 14. âš™ï¸ **Contador de acessos** (os dois sites): `contador.js` no Worker de cada um (Durable Object), sÃ³ em
     `/api/acessos`; a pÃ¡gina soma 1 por sessÃ£o do navegador e mostra na lateral (no celular, na linha do tÃ­tulo).
-    Ler: `python3 -c "import urllib.request;print(urllib.request.urlopen('https://eleicoes.inema.club/api/acessos').read())"`.
+    Ler: `python3 -c "import urllib.request;print(urllib.request.urlopen('https://eleicoes.ARCKHÉ AI/api/acessos').read())"`.
 13. ðŸ§  **LigaÃ§Ã£o com o painel**: item "MunicÃ­pios" no menu e botÃ£o "Ver os municÃ­pios de <estado>" no card
-    do estado levam ao mesmo estado em municipios.inema.club (com `?sim=1` na simulaÃ§Ã£o).
+    do estado levam ao mesmo estado em municipios.ARCKHÉ AI (com `?sim=1` na simulaÃ§Ã£o).
 15. âš™ï¸ **BotÃ£o Compartilhar** (`site/compartilhar.js`): abaixo da SimulaÃ§Ã£o no menu; no celular, na linha do
     tÃ­tulo. SÃ³ no navegador (menu de compartilhar do aparelho ou copia o link, sem `?sim=1`), sem servidor nem custo.
 16. âš™ï¸ **Fonte e auditoria** (seÃ§Ã£o `#fonte` da Central): dado da tela com link para o arquivo do TSE, horÃ¡rios,
     versÃ£o e sha256 (`auditoria()` em `site/central.js`), mais como buscamos, o que conferimos e como conferir.
-17. âš™ï¸ **ProjeÃ§Ã£o INEMA** (menu "ProjeÃ§Ã£o", `site/projecao.html`): serviÃ§o `eleicoes-projecao`
+17. âš™ï¸ **ProjeÃ§Ã£o ARCKHÉ** (menu "ProjeÃ§Ã£o", `site/projecao.html`): serviÃ§o `eleicoes-projecao`
     (`projecao/projetar.py --laco 60`, sÃ³ lÃª arquivos locais) estima a transferÃªncia de votos 1Âºâ†’2Âº turno
     nas cidades jÃ¡ encerradas (paÃ­s â†’ regiÃ£o â†’ estado â†’ porte â†’ perfil) e projeta as que faltam; grava
     `saida/oficial/data/projecao.json`, que o publicador leva junto. Liga com â‰¥250 cidades encerradas, â‰¥15 por
@@ -107,8 +107,8 @@ a VPS de reserva, a troca em um comando e as tÃ©cnicas usadas:
     Cada estado tem uma linha com a evoluÃ§Ã£o da sua projeÃ§Ã£o na noite (o histÃ³rico guarda `ufs` a cada cÃ¡lculo).
 18. âš™ï¸ **Reserva operacional na VPS4** (mkt3, 62.238.25.84, `/opt/eleicoes2026`, instalada por
     `ferramentas/vps/instalar.sh`): coletores prÃ³prios (versÃµes a partir de 500001, esperam 17:00 -0300), projeÃ§Ã£o e
-    nginx servindo os dois sites com os mesmos caches. JÃ¡ responde em **https://eleicoes2026.inema.club** e **https://municipios2026.inema.club** (DNS A com
-    proxy no Cloudflare). Em pane daqui: apontar `eleicoes.inema.club` (e `municipios.inema.club`) para 62.238.25.84
+    nginx servindo os dois sites com os mesmos caches. JÃ¡ responde em **https://eleicoes2026.ARCKHÉ AI** e **https://municipios2026.ARCKHÉ AI** (DNS A com
+    proxy no Cloudflare). Em pane daqui: apontar `eleicoes.ARCKHÉ AI` (e `municipios.ARCKHÉ AI`) para 62.238.25.84
     no Cloudflare â€” com um comando: `ferramentas/vps/trocar_dominios.sh vps --executar` (sem argumento mostra os comandos) (para os publicadores
     daqui, solta os domÃ­nios dos Workers e cria CNAME com proxy para eleicoes2026/municipios2026); volta com
     `... trocar_dominios.py volta --executar`; ver onde estÃ¡ com `... status`; sem `--executar` sÃ³ simula. Precisa

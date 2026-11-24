@@ -1,8 +1,8 @@
-# Análise do PROMPT MESTRE — INEMA Eleições Live 2026
+# Análise do PROMPT MESTRE — ARCKHÉ Eleições Live 2026
 
 Data: 24/10/2026 (madrugada). Segundo turno: **domingo 25/10/2026**. Faltam ~1,5 dia.
-Fonte analisada: `PROMPT_MESTRE_INEMA_ELEICOES_LIVE.md` (clipboard).
-Destino decidido pelo Nei: **`eleicoes.inema.club`** (não mais `aventuras.inema.club/eleicoes/`).
+Fonte analisada: `PROMPT_MESTRE_ARCKHÉ_ELEICOES_LIVE.md` (clipboard).
+Destino decidido pelo Nei: **`eleicoes.ARCKHÉ AI`** (não mais `aventuras.ARCKHÉ AI/eleicoes/`).
 
 Legenda: ✅ verificado agora · ⚠️ hipótese · ❗ decisão necessária
 
@@ -54,7 +54,7 @@ Campos úteis já vistos no `-u.json`: `dg/hg` (data/hora de geração), `dt/ht`
 
 ---
 
-## 4. Arquitetura recomendada para `eleicoes.inema.club`
+## 4. Arquitetura recomendada para `eleicoes.ARCKHÉ AI`
 
 ```
 TSE (resultados.tse.jus.br)
@@ -63,7 +63,7 @@ TSE (resultados.tse.jus.br)
 Coletor + consolidador (1 script, nesta máquina, systemd)
    │  guarda bruto + hash · valida · gera JSON compacto versionado
    ▼
-Cloudflare R2 (bucket público com domínio eleicoes.inema.club/data/*)
+Cloudflare R2 (bucket público com domínio eleicoes.ARCKHÉ AI/data/*)
    │  v00125.json imutáveis (cache longo) · latest.json (cache 10 s)
    ▼
 Cloudflare Pages (HTML/CSS/JS estático, publicado UMA vez)
@@ -98,7 +98,7 @@ Duas partes independentes, ligadas **só pelos arquivos JSON publicados** (o con
 | Sabe do TSE? | sim, é a única que sabe | **não** — nunca acessa o TSE |
 | Sabe de tela? | não | sim |
 | Pasta | `coleta/` | `site/` |
-| Publica em | `eleicoes.inema.club/data/` (R2) | `eleicoes.inema.club/` (Pages) |
+| Publica em | `eleicoes.ARCKHÉ AI/data/` (R2) | `eleicoes.ARCKHÉ AI/` (Pages) |
 | Testa com | 1º turno 6257 (dados reais finais) | arquivos de exemplo em `site/fixtures/` |
 
 O que o contrato define (arquivo `contrato/` com esquema + exemplos):
@@ -121,7 +121,7 @@ Ordem de trabalho: **contrato primeiro** (esquema + 3 exemplos tirados do 1º tu
 
 ## 5. O que precisa de autorização sua (regra de API)
 
-- ✅ **Cloudflare:** autorizado em 24/10/2026. Publicação em `eleicoes.inema.club` como arquivos estáticos (ver `README.md`).
+- ✅ **Cloudflare:** autorizado em 24/10/2026. Publicação em `eleicoes.ARCKHÉ AI` como arquivos estáticos (ver `README.md`).
 - O acesso ao TSE é leitura pública de arquivos, sem chave. Já usei hoje para esta verificação.
 
 ---
@@ -133,7 +133,7 @@ Ordem de trabalho: **contrato primeiro** (esquema + 3 exemplos tirados do 1º tu
 2. **Consolidador**: extrai seções, eleitorado, comparecimento, abstenção, brancos, nulos, válidos e votos/% por candidato, **só valores oficiais**. Checagens que bloqueiam a publicação: soma dos candidatos = válidos; válidos + brancos + nulos = total; seções nunca diminuem; hora nunca volta.
    Pronto quando: os números do 1º turno batem 100% com o arquivo oficial.
 3. **Publicador**: grava `vNNNNN.json` → confere que o arquivo responde → publica `latest.json`. Mantém o último válido se algo falhar.
-4. **Página única**: placar Brasil, barra 100% (votos computados com brancos e nulos), % de válidos em separado, seções totalizadas, grade das 27 UFs (mapa em cartograma de quadradinhos, sem geometria), clique abre a UF, gráfico simples da evolução. Visual INEMA (`inema-design/DESIGN.md`) com **duas cores neutras para os candidatos**, nenhuma em amarelo da marca.
+4. **Página única**: placar Brasil, barra 100% (votos computados com brancos e nulos), % de válidos em separado, seções totalizadas, grade das 27 UFs (mapa em cartograma de quadradinhos, sem geometria), clique abre a UF, gráfico simples da evolução. Visual ARCKHÉ (`ARCKHÉ-design/DESIGN.md`) com **duas cores neutras para os candidatos**, nenhuma em amarelo da marca.
 5. **Ensaio geral**: "replay" com snapshots falsos derivados do 1º turno (0% → 100%) para testar atualização e tela.
 6. **Domingo**: coletor ligado às 16h30, apuração começa ~17h (horário de Brasília), monitorar o log e ter uma pessoa olhando.
 
@@ -143,8 +143,8 @@ Fica para depois: mapa municipal, histórico com replay público, modo TV, compa
 
 ## 7. Decisões que preciso de você
 
-- ❗ Autoriza o uso da API do Cloudflare (R2 + Pages + DNS de `eleicoes.inema.club`)?
+- ❗ Autoriza o uso da API do Cloudflare (R2 + Pages + DNS de `eleicoes.ARCKHÉ AI`)?
 - ❗ Coletor nesta máquina (mais rápido) ou numa VPS (mais seguro, mais trabalho)?
 - ❗ Incluir governador das 6 UFs no MVP ou só presidente?
-- ❗ Repositório: `inematds/eleicoes2026` (nome da pasta, autor inematds)?
+- ❗ Repositório: `linnoff88-dev/eleicoes2026` (nome da pasta, autor linnoff88-dev)?
 - ❗ Separação: um repo com pastas `contrato/`, `coleta/`, `site/` (mais simples) ou dois repos?

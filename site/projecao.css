@@ -1,4 +1,4 @@
-/* Página da Projeção INEMA (25/10) — usa os tokens de central.css */
+/* Página da Projeção ARCKHÉ (25/10) — usa os tokens de central.css */
 .pj-selo { border: 1.5px dashed var(--ouro); border-radius: var(--raio); padding: 10px 14px; margin-bottom: 12px; color: var(--txt); font-size: .9rem; background: rgba(250,204,21,.05); }
 .pj-selo b { font: 800 .8rem Sora; letter-spacing: .2em; color: var(--ouro); margin-right: 8px; }
 #pj-aguardando, #pj-resultado, #pj-transf { margin-bottom: 12px; }

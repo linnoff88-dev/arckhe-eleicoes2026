@@ -7,7 +7,7 @@ principais que ainda não chegaram, baixa o bu.dat das novas, soma por país e g
 (publicado pelo eleicoes-publicar e mostrado em site/exterior.html).
 
 Também calcula o "previsto" para o exterior: o 1º turno do exterior (saida/teste1t) passado pela regra de
-transferência da Projeção INEMA — a regra inicial (prior) e, quando a projeção estiver pronta, a matriz ajustada.
+transferência da Projeção ARCKHÉ — a regra inicial (prior) e, quando a projeção estiver pronta, a matriz ajustada.
 
   python3 exterior/coletor_ext.py              # uma rodada
   python3 exterior/coletor_ext.py --so-montar  # só refaz o exterior.json com o que já foi baixado (sem TSE)
@@ -27,7 +27,7 @@ PLEITO_1T, ELEICAO_1T = "3220", 6257  # 1º turno: baixado uma vez (--primeiro-t
 BASE = f"https://resultados.tse.jus.br/oficial/ele2026/arquivo-urna/{PLEITO}/"
 INDICE = f"{BASE}config/zz/zz-p00{PLEITO}-cs.json"
 BRT = timezone(timedelta(hours=-3))
-UA = {"User-Agent": "Mozilla/5.0 (INEMA Eleicoes 2026; exterior)"}
+UA = {"User-Agent": "Mozilla/5.0 (ARCKHÉ Eleicoes 2026; exterior)"}
 CA, CB = "13", "22"
 
 
@@ -127,18 +127,18 @@ def previstos(nomes):
     out = {"primeiro_turno": {CA: round(100 * vot1.get(CA, 0) / val1, 2), CB: round(100 * vot1.get(CB, 0) / val1, 2),
                               "nota": "1º turno no exterior (% dos válidos, com todos os candidatos)"},
            "regra_inicial": {**pct(M.prior(PJ.GRUPOS_1T, CA, CB)),
-                             "nota": "regra de partida da Projeção INEMA, sem nenhum dado do 2º turno"}}
+                             "nota": "regra de partida da Projeção ARCKHÉ, sem nenhum dado do 2º turno"}}
     proj = le(os.path.join(P, "saida", "oficial", "data", "projecao.json"), {})
     tr = (proj.get("transferencias") or {}).get("BR") if proj.get("status") == "ok" else None
     if tr and len(tr) == len(v1):
         T = np.array([[t["para"][CA], t["para"][CB], t["para"]["brancos_nulos"], t["para"]["nao_votou"]] for t in tr]) / 100
         out["projecao"] = {**pct(T), "calculado_em": proj.get("calculado_em"),
-                           "nota": "transferências que a Projeção INEMA mediu no Brasil, aplicadas ao exterior"}
+                           "nota": "transferências que a Projeção ARCKHÉ mediu no Brasil, aplicadas ao exterior"}
     return out
 
 
 def matrizes():
-    """Regras de transferência da Projeção INEMA: a inicial (prior) e, se a projeção estiver pronta, a medida no Brasil."""
+    """Regras de transferência da Projeção ARCKHÉ: a inicial (prior) e, se a projeção estiver pronta, a medida no Brasil."""
     import numpy as np
     import modelo as M
     import projetar as PJ

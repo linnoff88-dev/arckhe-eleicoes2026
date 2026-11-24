@@ -1,15 +1,15 @@
-# INEMA Elecciones 2026 — conteo en vivo
+# ARCKHÉ Elecciones 2026 — conteo en vivo
 
-[![Conteo en vivo](guia/assets/banner-es.jpg)](https://inematds.github.io/eleicoes2026/guia/es/)
+[![Conteo en vivo](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
-INEMA Elecciones 2026 es un panel abierto para seguir el conteo de la segunda vuelta para Presidente de Brasil con los datos oficiales del TSE (Tribunal Superior Electoral, el órgano que organiza las elecciones en Brasil). Sirve para quien quiere ver el resultado de Brasil y de cada estado en un mapa, sin cifras inventadas. Un colector busca los archivos públicos del TSE cada 15 segundos, verifica las cuentas y publica archivos listos; el sitio solo lee esos archivos. Para seguirlo, basta con abrir eleicoes.inema.club; para ejecutar el tuyo, solo necesitas Python 3.
+ARCKHÉ Elecciones 2026 es un panel abierto para seguir el conteo de la segunda vuelta para Presidente de Brasil con los datos oficiales del TSE (Tribunal Superior Electoral, el órgano que organiza las elecciones en Brasil). Sirve para quien quiere ver el resultado de Brasil y de cada estado en un mapa, sin cifras inventadas. Un colector busca los archivos públicos del TSE cada 15 segundos, verifica las cuentas y publica archivos listos; el sitio solo lee esos archivos. Para seguirlo, basta con abrir eleicoes.ARCKHÉ AI; para ejecutar el tuyo, solo necesitas Python 3.
 
-- **Panel en línea:** https://eleicoes.inema.club · simulación acelerada: botón **Simulación** en el menú (o `?sim=1`)
-- **📖 Guía de uso** (landing + paso a paso): **https://inematds.github.io/eleicoes2026/guia/es/**
+- **Panel en línea:** https://eleicoes.ARCKHÉ AI · simulación acelerada: botón **Simulación** en el menú (o `?sim=1`)
+- **📖 Guía de uso** (landing + paso a paso): **https://linnoff88-dev.github.io/
 
 Panel independiente, sin vínculo con el TSE.
 
@@ -31,7 +31,7 @@ solo lee esos archivos. Ningún servidor nuestro queda en el camino de quien vis
 carga del TSE ni de nuestra máquina. Del primer commit al panel en vivo fueron cerca de 37 horas. Escala, costos,
 la VPS de reserva, el cambio en un comando y las técnicas usadas:
 
-- **Página:** https://inematds.github.io/eleicoes2026/guia/arquitetura/es/
+- **Página:** https://linnoff88-dev.github.io/
 - **Documento completo:** [`ARQUITETURA.md`](ARQUITETURA.md) (en portugués)
 
 ## El proceso, de principio a fin
@@ -61,23 +61,23 @@ la VPS de reserva, el cambio en un comando y las técnicas usadas:
    pendientes) y `journalctl --user -u eleicoes-coletor -f`.
 9. 🧠 **Estado trabado por bloqueo** (ej.: el TSE corrigió un número a la baja): verificar en
    `coleta.jsonl` y, si el dato oficial es correcto, `touch saida/oficial/aceitar/<abr>` (vale 1 vez).
-10. ⚙️ **Publicar en internet** (eleicoes.inema.club, Cloudflare): servicio `eleicoes-publicar`
+10. ⚙️ **Publicar en internet** (eleicoes.ARCKHÉ AI, Cloudflare): servicio `eleicoes-publicar`
     (`ferramentas/publicar_cf.py --laco`) envía en cada cambio — ver `ANALISE.md` §4–5.
 11. ⚙️ **Municipios (sistema aparte)**: servicio `eleicoes-municipios` lee los 27 índices por estado
     y descarga solo las ciudades que cambiaron; sitio local `eleicoes-municipios-web` (puerto 8471).
     Seguimiento: `cat saida/municipios/status.json`. Detalles: `municipios/README.md`.
 12. ⚙️ **Publicar los municipios**: servicio `eleicoes-municipios-publicar`
-    (`municipios/publicar_mun.py --laco 20`) envía a municipios.inema.club (Worker separado) en cada cambio.
+    (`municipios/publicar_mun.py --laco 20`) envía a municipios.ARCKHÉ AI (Worker separado) en cada cambio.
 14. ⚙️ **Contador de accesos** (los dos sitios): `contador.js` en el Worker de cada uno (Durable Object), solo en
     `/api/acessos`; la página suma 1 por sesión del navegador y lo muestra en la barra lateral (en el celular, en la línea del título).
-    Leer: `python3 -c "import urllib.request;print(urllib.request.urlopen('https://eleicoes.inema.club/api/acessos').read())"`.
+    Leer: `python3 -c "import urllib.request;print(urllib.request.urlopen('https://eleicoes.ARCKHÉ AI/api/acessos').read())"`.
 13. 🧠 **Vínculo con el panel**: el ítem "Municípios" del menú y el botón "Ver los municípios de <estado>" en la tarjeta
-    del estado llevan al mismo estado en municipios.inema.club (con `?sim=1` en la simulación).
+    del estado llevan al mismo estado en municipios.ARCKHÉ AI (con `?sim=1` en la simulación).
 15. ⚙️ **Botón Compartir** (`site/compartilhar.js`): debajo de la Simulación en el menú; en el celular, en la línea del
     título. Solo en el navegador (menú de compartir del dispositivo o copia el enlace, sin `?sim=1`), sin servidor ni costo.
 16. ⚙️ **Fuente y auditoría** (sección `#fonte` de la Central): dato de la pantalla con enlace al archivo del TSE, horarios,
     versión y sha256 (`auditoria()` en `site/central.js`), además de cómo lo obtenemos, qué verificamos y cómo verificarlo.
-17. ⚙️ **Proyección INEMA** (menú "Projeção", `site/projecao.html`): servicio `eleicoes-projecao`
+17. ⚙️ **Proyección ARCKHÉ** (menú "Projeção", `site/projecao.html`): servicio `eleicoes-projecao`
     (`projecao/projetar.py --laco 60`, solo lee archivos locales) estima la transferencia de votos 1.º→2.º turno
     en las ciudades ya cerradas (país → región → estado → tamaño → perfil) y proyecta las que faltan; graba
     `saida/oficial/data/projecao.json`, que el publicador lleva junto. Se activa con ≥250 ciudades cerradas, ≥15 por

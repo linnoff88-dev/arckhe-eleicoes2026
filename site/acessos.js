@@ -2,7 +2,7 @@
    Sem polling. Se /api/acessos não responder (ex.: servidor local), o contador fica escondido. */
 (function () {
   "use strict";
-  var CHAVE = "inema-acesso-contado", ja = false;
+  var CHAVE = "ARCKHÉ-acesso-contado", ja = false;
   try { ja = sessionStorage.getItem(CHAVE) === "1"; } catch (e) {}
   fetch("/api/acessos", { method: ja ? "GET" : "POST", cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })

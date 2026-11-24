@@ -127,7 +127,7 @@ def consolidar(raw_bytes, abr, coletado_em, versao, fonte_tipo="oficial"):
                   "pct_nulos_sobre_total": _pct(v.get("ptvnn"))},
         "candidatos": cands,
         "derivados": {
-            "_aviso": "calculado pelo INEMA a partir dos valores oficiais acima",
+            "_aviso": "calculado pelo ARCKHÉ a partir dos valores oficiais acima",
             "diferenca_votos": dif,
             "diferenca_pp_validos": round(ordem[0]["pct_validos"] - ordem[1]["pct_validos"], 2) if len(ordem) > 1 else 0,
             "pct_sobre_total": {c["numero"]: round(c["votos"] * 100 / tv, 2) if tv else 0 for c in cands},

@@ -258,7 +258,7 @@
     const f = res.fonte;
     $("#fonte").innerHTML =
       "<div><b>Horário oficial da totalização</b><br>" + hora(f.totalizado_tse) + "</div>" +
-      "<div><b>Coletado pelo INEMA</b><br>" + hora(f.coletado_em) + "</div>" +
+      "<div><b>Coletado pelo ARCKHÉ</b><br>" + hora(f.coletado_em) + "</div>" +
       "<div><b>Versão</b><br>" + res.versao + " · " + esc(res.situacao.andamento.replace("_", " ")) + (res.situacao.parcial ? " · parcial" : " · final") + "</div>" +
       "<div><b>Arquivo de origem</b><br><code>" + esc(f.url) + "</code></div>" +
       "<div><b>Impressão digital do bruto (sha256)</b><br><code>" + esc((f.sha256_bruto || "").slice(0, 24)) + "…</code></div>";
@@ -300,7 +300,7 @@
       resumo(abr, res, null);
     }
     document.querySelectorAll(".menu a[data-nav]").forEach((x) => x.classList.toggle("ativo", x.dataset.nav === (abr === "br" ? "br" : "estados")));
-    document.title = (abr === "br" ? "Brasil" : NOMES[abr]) + " · " + p(res.secoes.pct_totalizadas) + " · Eleições 2026 INEMA";
+    document.title = (abr === "br" ? "Brasil" : NOMES[abr]) + " · " + p(res.secoes.pct_totalizadas) + " · Eleições 2026 ARCKHÉ";
     if (versaoDesenhada && versaoDesenhada.split("|")[1] === abr) $("#placar").classList.add("pisca");
     setTimeout(() => $("#placar").classList.remove("pisca"), 1300);
     versaoDesenhada = chave;

@@ -1,4 +1,4 @@
-/* Municípios — Eleições 2026 INEMA.
+/* Municípios — Eleições 2026 ARCKHÉ.
    Lê data/latest.json (manifesto) e data/uf/<uf>/vNNNNN.json (todas as cidades do estado),
    e o desenho do IBGE em assets/malha/<uf>.json. Só carrega o estado escolhido.
    Cinza = nenhuma seção apurada. Cor = quem lidera na cidade; mais forte = mais apurada. */
@@ -311,7 +311,7 @@
     $("#cab-hora").textContent = d.publicado_em ? d.publicado_em.slice(11, 19) : "—";
     const f = d.fonte || {};
     $("#fonte").innerHTML = "Fonte: TSE, arquivos públicos de resultados (<a href=\"" + esc(f.indice) + "\" rel=\"noopener\">índice do estado</a>), versão " +
-      n.format(d.versao) + ". Mapa: IBGE, malha municipal. Totais por cidade lidos do TSE sem recalcular; contagens de cidades são do INEMA." +
+      n.format(d.versao) + ". Mapa: IBGE, malha municipal. Totais por cidade lidos do TSE sem recalcular; contagens de cidades são do ARCKHÉ." +
       (d.bloqueadas && d.bloqueadas.length ? " Cidades com conferência pendente (mostram o último valor válido): " + d.bloqueadas.length + "." : "");
   }
 
@@ -322,7 +322,7 @@
     const top = cands.slice(0, 2), outros = cands.slice(2).reduce((t, c) => t + (sc.votos[c.numero] || 0), 0);
     const tot = sc.total || 0, vv = sc.validos || 1;
     $("#dist-total").textContent = n.format(tot);
-    $("#dist-sub").textContent = "Soma das " + n.format(E.dados.resumo.iniciadas) + " cidades com apuração · cálculo INEMA";
+    $("#dist-sub").textContent = "Soma das " + n.format(E.dados.resumo.iniciadas) + " cidades com apuração · cálculo ARCKHÉ";
     if (!tot) {
       $("#dist-barra").innerHTML = ""; $("#dif").innerHTML = "";
       $("#dist-itens").innerHTML = '<div class="di"><div class="vt">Nenhum voto apurado ainda neste estado.</div></div>';

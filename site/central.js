@@ -256,8 +256,8 @@
       lin("Arquivo de origem", url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener"><code>' + esc(url.replace("https://resultados.tse.jus.br/", "")) + "</code></a>" : "—") +
       lin("Totalizado pelo TSE", dataHora(f.totalizado_tse)) +
       lin("Arquivo gerado pelo TSE", dataHora(f.gerado_tse)) +
-      lin("Coletado pelo INEMA", dataHora(f.coletado_em)) +
-      lin("Versão INEMA", esc(String(res.versao))) +
+      lin("Coletado pelo ARCKHÉ", dataHora(f.coletado_em)) +
+      lin("Versão ARCKHÉ", esc(String(res.versao))) +
       lin("Impressão digital (sha256)", "<code>" + esc(f.sha256_bruto || "—") + "</code>");
   }
 
@@ -295,7 +295,7 @@
   }
 
   // Municípios (sistema à parte): menu e botão do card do estado levam ao mesmo estado lá
-  const MUNICIPIOS = window.MUNICIPIOS_URL || "https://municipios.inema.club/";
+  const MUNICIPIOS = window.MUNICIPIOS_URL || "https://municipios.ARCKHÉ AI/";
   function linksMunicipios(abr) {
     const sim = new URLSearchParams(location.search).has("sim") ? "?sim=1" : "";
     const alvo = MUNICIPIOS + sim + (abr && abr !== "br" && abr !== "zz" ? "#" + abr : "");

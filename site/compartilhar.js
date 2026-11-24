@@ -3,7 +3,7 @@
    Compartilha a página atual (com o estado aberto no #), sem o ?sim=1. */
 (function () {
   "use strict";
-  var TITULO = "INEMA Eleições 2026 — 2º Turno ao vivo";
+  var TITULO = "ARCKHÉ Eleições 2026 — 2º Turno ao vivo";
   var TEXTO = "Apuração do 2º turno com dados oficiais do TSE, em tempo real:";
 
   function link() {

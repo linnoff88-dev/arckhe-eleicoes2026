@@ -31,7 +31,7 @@ conferência (`coleta/nucleo.py`, só leitura). Se este sistema parar, o painel 
    `journalctl --user -u eleicoes-municipios -f`.
 8. ⚙️ **Publicar** (no ar desde 24/10/2026): serviço `eleicoes-municipios-publicar` roda
    `municipios/publicar_mun.py --laco 20` e envia ao Worker `eleicoes2026-municipios`
-   (https://municipios.inema.club). Conferir sem enviar: `python3 municipios/publicar_mun.py --montar`.
+   (https://municipios.ARCKHÉ AI). Conferir sem enviar: `python3 municipios/publicar_mun.py --montar`.
    Só publica manifesto oficial do 2º turno; as pastas de teste (`data-1t`, `data-sim`) nunca vão.
 9. 🧠 **Botão no painel** (aplicado em 24/10/2026): `municipios/painel-botao.patch` pôs o
    item "Municípios" no menu (Central e Clássica) e o botão "Ver os municípios de <estado>" no card

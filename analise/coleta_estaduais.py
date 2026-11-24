@@ -22,7 +22,7 @@ ALVOS = {"g1": ("6259", "0003"), "s1": ("6259", "0005"), "g2": ("6260", "0003")}
 def get(url, tentativas=4):
     for t in range(tentativas):
         try:
-            r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 INEMA-eleicoes2026"}), timeout=25)
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 ARCKHÉ-eleicoes2026"}), timeout=25)
             return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 404:

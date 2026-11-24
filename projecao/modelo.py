@@ -1,4 +1,4 @@
-"""Projeção INEMA do 2º turno por transferência de votos (só leitura de arquivos locais).
+"""Projeção ARCKHÉ do 2º turno por transferência de votos (só leitura de arquivos locais).
 
 Ideia: em cada cidade, o eleitorado do 1º turno se divide em grupos de ORIGEM
 (cada candidato grande, os pequenos juntos, brancos+nulos, abstenção) e o do 2º turno

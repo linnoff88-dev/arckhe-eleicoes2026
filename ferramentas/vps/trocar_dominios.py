@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Troca o tráfego de eleicoes.inema.club e municipios.inema.club entre os Workers do Cloudflare e a reserva na VPS4.
+"""Troca o tráfego de eleicoes.ARCKHÉ AI e municipios.ARCKHÉ AI entre os Workers do Cloudflare e a reserva na VPS4.
 
 Uso (roda na máquina principal, onde estão o login do wrangler e o token de DNS):
   python3 ferramentas/vps/trocar_dominios.py status            # onde cada domínio está agora
@@ -8,7 +8,7 @@ Uso (roda na máquina principal, onde estão o login do wrangler e o token de DN
   python3 ferramentas/vps/trocar_dominios.py volta --executar  # devolve aos Workers do Cloudflare
 
 Para a VPS: para os publicadores locais (senão eles prendem o domínio de volta no Worker), solta o domínio
-do Worker e cria CNAME com proxy para eleicoes2026/municipios2026.inema.club (que apontam para a VPS4).
+do Worker e cria CNAME com proxy para eleicoes2026/municipios2026.ARCKHÉ AI (que apontam para a VPS4).
 Na volta: apaga o CNAME, prende o domínio no Worker de novo e religa os publicadores.
 
 Credenciais (nunca impressas):
@@ -18,12 +18,12 @@ Credenciais (nunca impressas):
 """
 import json, os, re, subprocess, sys, tomllib, urllib.error, urllib.request
 
-ZONA = "inema.club"
+ZONA = "ARCKHÉ AI"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 SITES = [  # domínio, worker, alvo na VPS, publicador local
-    ("eleicoes.inema.club", "eleicoes2026", "eleicoes2026.inema.club", "eleicoes-publicar"),
-    ("municipios.inema.club", "eleicoes2026-municipios", "municipios2026.inema.club", "eleicoes-municipios-publicar"),
+    ("eleicoes.ARCKHÉ AI", "eleicoes2026", "eleicoes2026.ARCKHÉ AI", "eleicoes-publicar"),
+    ("municipios.ARCKHÉ AI", "eleicoes2026-municipios", "municipios2026.ARCKHÉ AI", "eleicoes-municipios-publicar"),
 ]
 API = "https://api.cloudflare.com/client/v4"
 

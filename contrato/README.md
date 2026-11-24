@@ -71,7 +71,7 @@ data/
       "votos": 53000000, "pct_validos": 50.96, "eleito": false, "situacao": "" }
   ],
   "derivados": {
-    "_aviso": "calculado pelo INEMA a partir dos valores oficiais acima",
+    "_aviso": "calculado pelo ARCKHÉ a partir dos valores oficiais acima",
     "diferenca_votos": 2000000,
     "diferenca_pp_validos": 1.92,
     "pct_sobre_total": { "13": 48.40, "22": 46.58 },

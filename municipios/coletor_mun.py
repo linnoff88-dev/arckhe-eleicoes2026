@@ -358,7 +358,7 @@ class ColetorMun:
                                         "nulos": sum(r["vn"] for r in cid.values()),
                                         "comparecimento": sum(r["comp"] for r in cid.values()),
                                         "abstencao": sum(r["abst"] for r in cid.values()),
-                                        "_aviso": "soma calculada pelo INEMA; o resultado oficial do estado é o do TSE"}},
+                                        "_aviso": "soma calculada pelo ARCKHÉ; o resultado oficial do estado é o do TSE"}},
             "bloqueadas": sorted(cd for cd, b in self.bloqueios.items() if b.get("uf") == uf),
             "cidades": {r["cdi"]: {k: v for k, v in r.items() if k != "sha"} for r in cid.values()},
         }

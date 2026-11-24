@@ -52,7 +52,7 @@
         (m.n_divergentes ? n(m.n_divergentes) + " NÃO bateram campo a campo; " : "") + n(m.conferidos) + " bateram em todos os campos";
       if (m.ultimo_conferido) t += " — o último às " + hm(m.ultimo_conferido.t) + ", com " + n(m.ultimo_conferido.secoes) + " seções (" + p2(m.ultimo_conferido.pct_secoes) + ")";
       t += ". Os outros " + n(m.sem_par) + " eram de horários diferentes e não dá para comparar.";
-      if (m.bloqueados.length) t += " " + n(m.bloqueados.length) + " arquivos do Brasil ficaram de fora por terem sido bloqueados pelo próprio INEMA (veja o item 2).";
+      if (m.bloqueados.length) t += " " + n(m.bloqueados.length) + " arquivos do Brasil ficaram de fora por terem sido bloqueados pelo próprio ARCKHÉ (veja o item 2).";
       $("cf-br-mom").innerHTML = chip(m.status) + " " + esc(t);
     }
     var conf = d.ufs.filter(function (u) { return u.status === "conferido"; }), cad = d.ufs.filter(function (u) { return u.cadastro_ok; }).length;
@@ -64,7 +64,7 @@
       var dc = function (nm) { var c = u.campos.filter(function (x) { return x.campo === nm; })[0]; return c ? c.dif : null; };
       var comp = u.status === "conferido" || u.status === "divergencia";
       var cel = function (nm) { var v = dc(nm); return comp ? difcel(v) : '<td class="cf-mut num" title="soma parcial, ainda não comparável">' + sn(v) + "</td>"; };
-      return "<tr><td>" + esc(u.nome) + (u.bloqueadas && u.bloqueadas.length ? ' <small title="cidades em que a coleta por cidade do INEMA bloqueou o arquivo">(' + u.bloqueadas.length + " bloq.)</small>" : "") + "</td><td>" + chip(u.status) + '</td><td class="num">' + frac(u.finalizadas, u.cidades) + '</td><td class="num">' + frac(u.uf_secoes, u.uf_secoes_total) + "</td>" +
+      return "<tr><td>" + esc(u.nome) + (u.bloqueadas && u.bloqueadas.length ? ' <small title="cidades em que a coleta por cidade do ARCKHÉ bloqueou o arquivo">(' + u.bloqueadas.length + " bloq.)</small>" : "") + "</td><td>" + chip(u.status) + '</td><td class="num">' + frac(u.finalizadas, u.cidades) + '</td><td class="num">' + frac(u.uf_secoes, u.uf_secoes_total) + "</td>" +
         cel("Votos de Lula (13)") + cel("Votos de Flávio (22)") + cel("Brancos") + cel("Nulos") + cel("Total de votos") + '<td class="cf-crit">' + esc(u.motivo) + "</td></tr>";
     }));
   }
@@ -97,7 +97,7 @@
     var e = d.exterior;
     $("cf-ext-st").innerHTML = chip(e.status);
     if (!e.campos) { $("cf-ext-motivo").textContent = e.motivo; return; }
-    $("cf-ext-sub").textContent = "Soma do INEMA, seção a seção (boletins até " + (e.bu_ultimo_boletim || "—") + ") x total oficial do TSE para o exterior (" + hora(e.oficial_totalizado) + ", " + frac(e.oficial_secoes, e.oficial_secoes_total) + " seções)";
+    $("cf-ext-sub").textContent = "Soma do ARCKHÉ, seção a seção (boletins até " + (e.bu_ultimo_boletim || "—") + ") x total oficial do TSE para o exterior (" + hora(e.oficial_totalizado) + ", " + frac(e.oficial_secoes, e.oficial_secoes_total) + " seções)";
     $("cf-ext-barra").style.width = Math.min(100, e.cobertura || 0) + "%";
     $("cf-ext-cob").innerHTML = "<b>" + p2(e.cobertura) + "</b> de cobertura · boletim lido em " + frac(e.recebidas, e.secoes) + " seções";
     $("cf-ext-motivo").textContent = e.motivo;
@@ -160,7 +160,7 @@
     for (var k = 0; k <= 4; k++) { var tv = x0 + (x1 - x0) * k / 4; ticks += '<text x="' + X(tv) + '" y="' + (H - 10) + '" class="tx" text-anchor="' + (k === 0 ? "start" : k === 4 ? "end" : "middle") + '">' + tx(tv) + "</text>"; }
     var rot = function (y, txt, cls) { return cel ? "" : '<text x="' + (W - pr + 6) + '" y="' + (y + 4) + '" class="cf-rot ' + cls + '">' + txt + "</text>"; };
     var last = e[e.length - 1];
-    $("cf-graf").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Projeção INEMA ao longo da noite comparada com o resultado apurado">' + g +
+    $("cf-graf").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Projeção ARCKHÉ ao longo da noite comparada com o resultado apurado">' + g +
       '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(50) + '" y2="' + Y(50) + '" class="m50"/>' +
       '<polygon points="' + area + '" class="ar"/>' +
       '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(p.final) + '" y2="' + Y(p.final) + '" class="cf-fin"/>' +
@@ -168,7 +168,7 @@
       rot(Y(50), "50%", "m") + rot(Y(p.final) - 8, "resultado", "f") + rot(Y(last.a) + 10, "projeção", "p") +
       ticks + "</svg>";
     $("cf-graf-leg").innerHTML =
-      '<span><i class="lp"></i>Projeção INEMA (% de ' + esc(NOME[p.candidato] || p.candidato) + ")</span>" +
+      '<span><i class="lp"></i>Projeção ARCKHÉ (% de ' + esc(NOME[p.candidato] || p.candidato) + ")</span>" +
       '<span><i class="ar"></i>Faixa da projeção</span>' +
       '<span><i class="lt"></i>Apurado pelo TSE naquele momento</span>' +
       '<span><i class="fin"></i>Resultado apurado agora (' + p2(p.final) + ")</span>" +

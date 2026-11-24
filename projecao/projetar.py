@@ -1,4 +1,4 @@
-"""Serviço da Projeção INEMA: lê arquivos locais (1º turno por cidade + 2º turno por cidade ao vivo)
+"""Serviço da Projeção ARCKHÉ: lê arquivos locais (1º turno por cidade + 2º turno por cidade ao vivo)
 e grava projecao.json. Não acessa o TSE nem a internet.
 
 Uso (oficial):

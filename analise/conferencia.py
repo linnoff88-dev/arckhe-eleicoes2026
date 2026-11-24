@@ -6,7 +6,7 @@ Lê só arquivos locais (nada de rede):
      em bruto/), e cada UF = soma das suas cidades (2º turno), quando todas as cidades e a UF estão fechadas.
   2. Integridade da coleta: sha256 de cada arquivo bruto guardado x nome; log x disco; bloqueios do coletor.
   3. Exterior: soma dos boletins de urna (exterior.json) x total oficial do TSE (abrangência zz).
-  4. Auditoria da Projeção INEMA: histórico da noite x resultado apurado.
+  4. Auditoria da Projeção ARCKHÉ: histórico da noite x resultado apurado.
 
 Classificação de cada item: conferido / pendente / divergencia / insuficiente.
 Um padrão atípico não é prova de nada; diferença entre arquivos de horários diferentes é esperada.
@@ -337,7 +337,7 @@ def conciliacao_ufs(atual):
                    cidades_publicado=d.get("publicado_em"), campos=campos)
         if faltam:
             lin.update(status="pendente",
-                       motivo=f"Faltam {faltam} de {len(ci)} cidades com resultado final na coleta por cidade do INEMA.")
+                       motivo=f"Faltam {faltam} de {len(ci)} cidades com resultado final na coleta por cidade do ARCKHÉ.")
         elif not uf_fechada:
             lin.update(status="pendente",
                        motivo=f"Todas as cidades fecharam, mas o arquivo do estado ainda tem "

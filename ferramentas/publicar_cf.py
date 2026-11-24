@@ -82,7 +82,7 @@ def copia_dados(fonte, alvo):
         os.makedirs(os.path.dirname(d), exist_ok=True)
         shutil.copy2(os.path.join(fonte, rel), d)
     shutil.copy2(os.path.join(fonte, "latest.json"), os.path.join(alvo, "latest.json"))  # manifesto
-    proj = os.path.join(fonte, "projecao.json")  # Projeção INEMA (projecao/projetar.py), só no oficial
+    proj = os.path.join(fonte, "projecao.json")  # Projeção ARCKHÉ (projecao/projetar.py), só no oficial
     if os.path.exists(proj):
         shutil.copy2(proj, os.path.join(alvo, "projecao.json"))
     hist = os.path.join(fonte, "projecao-historico.json")

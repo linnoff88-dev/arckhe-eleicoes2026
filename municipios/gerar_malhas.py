@@ -28,7 +28,7 @@ DEST = os.path.join(P, "municipios", "site", "assets", "malha")
 URL_IBGE = ("https://servicodados.ibge.gov.br/api/v3/malhas/estados/{uf}"
             "?formato=application/vnd.geo%2Bjson&intrarregiao=municipio&qualidade=minima")
 URL_CM = N.BASE_TSE + "config/mun-e006258-cm.json"
-UA = "INEMA-Eleicoes/1.0 (+https://eleicoes.inema.club; mapa municipal)"
+UA = "ARCKHÉ-Eleicoes/1.0 (+https://eleicoes.ARCKHÉ AI; mapa municipal)"
 LADO = 1000      # maior lado do desenho, em unidades do SVG
 TOL = 0.55       # simplificação (unidades do SVG)
 AREA_MIN = 0.4   # ilhotas menores que isso saem (o maior anel de cada cidade sempre fica)

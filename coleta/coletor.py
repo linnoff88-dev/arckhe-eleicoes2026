@@ -31,7 +31,7 @@ from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nucleo as N  # noqa: E402
 
-UA = "INEMA-Eleicoes/1.0 (+https://eleicoes.inema.club; painel independente, consulta a cada 15 s)"
+UA = "ARCKHÉ-Eleicoes/1.0 (+https://eleicoes.ARCKHÉ AI; painel independente, consulta a cada 15 s)"
 TIMEOUT = 10
 
 

@@ -2,7 +2,7 @@
    A conversa fica na sessão do navegador e é gravada de forma anônima no servidor para análise. */
 (function () {
   "use strict";
-  var CHAVE = "inema_eleicoes_chat_v1";
+  var CHAVE = "ARCKHÉ_eleicoes_chat_v1";
   var SUGESTOES = [
     "Como Lula ganhou 10 milhões de votos do 1º para o 2º turno?",
     "A coincidência de 38 mil votos prova alguma coisa?",
@@ -28,7 +28,7 @@
     while ((m = re.exec(txt))) {
       texto(txt.slice(ult, m.index));
       if (m[4]) alvo.appendChild(h("strong", null, m[4]));
-      else { var a = h("a", null, m[1] || m[3]); a.href = m[2] || m[3]; a.target = /eleicoes\.inema\.club/.test(a.href) ? "_self" : "_blank"; a.rel = "noopener"; alvo.appendChild(a); }
+      else { var a = h("a", null, m[1] || m[3]); a.href = m[2] || m[3]; a.target = /eleicoes\.ARCKHÉ\.club/.test(a.href) ? "_self" : "_blank"; a.rel = "noopener"; alvo.appendChild(a); }
       ult = re.lastIndex;
     }
     texto(txt.slice(ult));

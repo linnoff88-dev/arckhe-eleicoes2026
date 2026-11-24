@@ -1,4 +1,4 @@
-/* Projeção INEMA (25/10): lê data/projecao.json (gerado por projecao/projetar.py) a cada 30 s.
+/* Projeção ARCKHÉ (25/10): lê data/projecao.json (gerado por projecao/projetar.py) a cada 30 s.
    Na simulação (?sim=1 ou /simulacao/) não há projeção: mostra aviso. */
 (function () {
   "use strict";
