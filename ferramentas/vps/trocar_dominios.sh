@@ -11,9 +11,9 @@ ajuda() {
 Troca de domínios — eleicoes.inema.club e municipios.inema.club
 
   $0 status          onde cada domínio está agora (Cloudflare ou VPS4)
-  $0 vps             SIMULA a ida para a VPS4 (não muda nada)
+  $0 vps             SIMULA a ida para a VPS4 (nêo muda nada)
   $0 vps --executar  manda o tráfego para a VPS4
-  $0 volta           SIMULA a volta para o Cloudflare (não muda nada)
+  $0 volta           SIMULA a volta para o Cloudflare (nêo muda nada)
   $0 volta --executar devolve o tráfego aos Workers do Cloudflare
 
 Comandos equivalentes (de $RAIZ):

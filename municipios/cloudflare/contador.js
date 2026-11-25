@@ -1,8 +1,8 @@
 // Contador de acessos do site (Cloudflare Worker + Durable Object).
 // Só responde em /api/acessos; todo o resto continua servido como arquivo estático
-// (os arquivos que existem nem passam por aqui). O site chama POST uma vez por sessão
+// (os arquivos que existem nem passam por aqui). O site chama POST uma vez por sessêo
 // do navegador (soma 1) e GET nas outras vezes (só lê). Conta acessos desde o lançamento,
-// não pessoas online agora.
+// nêo pessoas online agora.
 
 export class Contador {
   constructor(state) {

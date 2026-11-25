@@ -1,13 +1,13 @@
 # Troca manual para a VPS4 (sem a máquina principal)
 
-> **Atualização 26/10/2026: os papéis trocaram.** Depois da apuração a VPS4 virou a máquina principal: os
+> **Atualizaçêo 26/10/2026: os papéis trocaram.** Depois da apuraçêo a VPS4 virou a máquina principal: os
 > publicadores (`eleicoes-publicar`, `eleicoes-municipios-publicar`) rodam lá como serviços de sistema e o login do
 > wrangler está em `/root/.config/.wrangler`. A antiga máquina principal está desligada. Os domínios continuam
 > nos Workers do Cloudflare. Este manual descreve a reserva como foi usada na noite de 25/10; os comandos
-> `systemctl --user ...` abaixo eram da máquina antiga. Operação atual: `ferramentas/vps/operacao.sh` e `ARQUITETURA.md`.
+> `systemctl --user ...` abaixo eram da máquina antiga. Operaçêo atual: `ferramentas/vps/operacao.sh` e `ARQUITETURA.md`.
 
 Use quando a máquina principal estiver fora do ar. A VPS4 (62.238.25.84) funciona sozinha: coleta o TSE a partir
-das 17h de Brasília, calcula a projeção e serve os sites. Ela não depende da máquina principal.
+das 17h de Brasília, calcula a projeçêo e serve os sites. Ela nêo depende da máquina principal.
 
 Reserva sempre no ar: https://eleicoes2026.ARCKHÉ AI e https://municipios2026.ARCKHÉ AI
 
@@ -21,7 +21,7 @@ Reserva sempre no ar: https://eleicoes2026.ARCKHÉ AI e https://municipios2026.A
 
 Se a máquina principal ainda estiver ligada, antes do passo 1:
 `systemctl --user stop eleicoes-publicar eleicoes-municipios-publicar`
-(senão ela prende o domínio de volta no Worker no próximo envio).
+(senêo ela prende o domínio de volta no Worker no próximo envio).
 
 ## Voltar ao Cloudflare
 

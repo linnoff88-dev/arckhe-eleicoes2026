@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Análise do resultado: 1º turno x 2º turno (só lê arquivos locais, não consulta o TSE).
+"""Análise do resultado: 1º turno x 2º turno (só lê arquivos locais, nêo consulta o TSE).
 
 Fatos (cidade a cidade, só cidades finalizadas nos dois turnos):
-  variação de votos de Lula e Flávio, comparecimento, brancos/nulos, cidades que viraram,
+  variaçêo de votos de Lula e Flávio, comparecimento, brancos/nulos, cidades que viraram,
   onde Flávio perdeu votos, onde Lula mais ganhou.
-Estimativa (modelo da Projeção, que compara milhares de cidades — o voto é secreto):
+Estimativa (modelo da Projeçêo, que compara milhares de cidades — o voto é secreto):
   para onde foram os votos de cada candidato do 1º turno, e a "cascata" de cada finalista.
 
-Grava <saida>/analise.json (padrão: saida/oficial/data/analise.json).
+Grava <saida>/analise.json (padrêo: saida/oficial/data/analise.json).
 """
 import argparse
 import glob
@@ -123,7 +123,7 @@ def cascata(trans, num, apurado):
             nome_proprio = o["origem"]
             base = o["votos_1t"]
             if perde >= 1:
-                partes.append({"origem": "Eleitores dele no 1º turno que não repetiram", "votos": -round(perde)})
+                partes.append({"origem": "Eleitores dele no 1º turno que nêo repetiram", "votos": -round(perde)})
             continue
         if v >= 1:
             partes.append({"origem": o["origem"], "votos": round(v)})
@@ -133,7 +133,7 @@ def cascata(trans, num, apurado):
 
 
 def campo(partido, coligacao):
-    """L = campo de Lula (coligação com o PT ou federação dele), F = campo de Flávio (coligação com o PL), O = outros."""
+    """L = campo de Lula (coligaçêo com o PT ou federaçêo dele), F = campo de Flávio (coligaçêo com o PL), O = outros."""
     toks = {t.strip().upper().replace(" DO ", "").replace(" ", "") for t in (coligacao or partido or "").split("/")}
     toks.add((partido or "").upper().replace(" DO ", "").replace(" ", ""))
     l, f = "PT" in toks or (not coligacao and toks & {"PCDOB", "PV"}), "PL" in toks
@@ -213,8 +213,8 @@ def estaduais(t1, t2, pasta):
             "voto_dividido_sen": pc(u["div_sen"], u["div_sen_base"]), "cidades_div_sen": u["div_sen"],
         }
     return {"ufs": ufs, "pontos": pontos,
-            "campos": {"L": "campo de Lula (coligação com o PT)", "F": "campo de Flávio (coligação com o PL)",
-                       "O": "outros", "M": "coligação com PT e PL"}}
+            "campos": {"L": "campo de Lula (coligaçêo com o PT)", "F": "campo de Flávio (coligaçêo com o PL)",
+                       "O": "outros", "M": "coligaçêo com PT e PL"}}
 
 
 def main():
@@ -256,7 +256,7 @@ def main():
     f = out["fatos"]
     print(json.dumps({"cidades": f["cidades_comparadas"], "flavio_perdeu": f["flavio_perdeu_cidades"],
                       "viradas": f["viradas"], "bytes": os.path.getsize(dest)}))
-    # as outras páginas de análise (Raio-X, Conferência, Por que perdeu, A virada): uma falha não derruba as outras
+    # as outras páginas de análise (Raio-X, Conferência, Por que perdeu, A virada): uma falha nêo derruba as outras
     import subprocess
     import sys
     for extra in ("raiox.py", "conferencia.py", "derrota.py", "virada.py", "chat_contexto.py"):

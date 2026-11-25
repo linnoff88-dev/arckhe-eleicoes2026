@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Baixa do TSE, cidade a cidade, governador e senador do 1º turno (eleição 6259) e governador do 2º turno
-(eleição 6260, só nos estados que tiveram 2º turno). Arquivos públicos de resultado, os mesmos do site do TSE.
+"""Baixa do TSE, cidade a cidade, governador e senador do 1º turno (eleiçêo 6259) e governador do 2º turno
+(eleiçêo 6260, só nos estados que tiveram 2º turno). Arquivos públicos de resultado, os mesmos do site do TSE.
 
 Grava saida/estaduais/<uf>.json  {cd_tse: {"g1": cargo, "s1": cargo, "g2": cargo}}
   cargo = {"vv": votos válidos, "and": andamento, "c": [[numero, nome_urna, partido, coligacao, votos, eleito]]}
-Retoma de onde parou: cidade já baixada e finalizada não é baixada de novo (use --refaz para forçar).
+Retoma de onde parou: cidade já baixada e finalizada nêo é baixada de novo (use --refaz para forçar).
 """
 import argparse
 import json

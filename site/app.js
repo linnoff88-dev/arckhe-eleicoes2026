@@ -1,4 +1,4 @@
-/* Eleições 2026 — Parte 2 (apresentação). Lê só data/ (contrato schema 1). Nunca acessa o TSE. */
+/* Eleições 2026 — Parte 2 (apresentaçêo). Lê só data/ (contrato schema 1). Nunca acessa o TSE. */
 (function () {
   "use strict";
   let ultGraf = null;
@@ -6,7 +6,7 @@
   const INTERVALO = window.ELEICOES_INTERVALO || 15000;
   const ATRASO_MS = 3 * 60 * 1000;
   const UFS = ["ac","al","am","ap","ba","ce","df","es","go","ma","mg","ms","mt","pa","pb","pe","pi","pr","rj","rn","ro","rr","rs","sc","se","sp","to"];
-  const NOMES = {br:"Brasil",zz:"Exterior",ac:"Acre",al:"Alagoas",am:"Amazonas",ap:"Amapá",ba:"Bahia",ce:"Ceará",df:"Distrito Federal",es:"Espírito Santo",go:"Goiás",ma:"Maranhão",mg:"Minas Gerais",ms:"Mato Grosso do Sul",mt:"Mato Grosso",pa:"Pará",pb:"Paraíba",pe:"Pernambuco",pi:"Piauí",pr:"Paraná",rj:"Rio de Janeiro",rn:"Rio Grande do Norte",ro:"Rondônia",rr:"Roraima",rs:"Rio Grande do Sul",sc:"Santa Catarina",se:"Sergipe",sp:"São Paulo",to:"Tocantins"};
+  const NOMES = {br:"Brasil",zz:"Exterior",ac:"Acre",al:"Alagoas",am:"Amazonas",ap:"Amapá",ba:"Bahia",ce:"Ceará",df:"Distrito Federal",es:"Espírito Santo",go:"Goiás",ma:"Maranhêo",mg:"Minas Gerais",ms:"Mato Grosso do Sul",mt:"Mato Grosso",pa:"Pará",pb:"Paraíba",pe:"Pernambuco",pi:"Piauí",pr:"Paraná",rj:"Rio de Janeiro",rn:"Rio Grande do Norte",ro:"Rondônia",rr:"Roraima",rs:"Rio Grande do Sul",sc:"Santa Catarina",se:"Sergipe",sp:"Sêo Paulo",to:"Tocantins"};
   // cartograma: [coluna, linha]
   const GRADE = {rr:[2,0],ap:[4,0],am:[1,1],pa:[3,1],ma:[4,1],ce:[5,1],rn:[6,1],ac:[0,2],ro:[1,2],mt:[2,2],to:[3,2],pi:[4,2],pe:[5,2],pb:[6,2],ms:[2,3],go:[3,3],df:[4,3],ba:[5,3],al:[6,3],sp:[3,4],mg:[4,4],es:[5,4],se:[6,4],pr:[3,5],rj:[4,5],sc:[3,6],rs:[3,7]};
   const CORES = ["var(--ca)", "var(--cb)"];
@@ -43,7 +43,7 @@
 
   let manifesto = null;
   let versaoDesenhada = null;
-  const cache = new Map(); // arquivos versionados são imutáveis
+  const cache = new Map(); // arquivos versionados sêo imutáveis
 
   async function pega(caminho, imutavel) {
     if (imutavel && cache.has(caminho)) return cache.get(caminho);
@@ -98,11 +98,11 @@
     $("#progresso").innerHTML =
       '<div class="trilho" role="progressbar" aria-valuenow="' + s.pct_totalizadas + '" aria-valuemin="0" aria-valuemax="100"><div class="feito" style="width:' + s.pct_totalizadas + '%"></div></div>' +
       '<div class="linha num"><span><b>' + p(s.pct_totalizadas) + "</b> das seções</span><span>" + n(s.totalizadas) + " de " + n(s.total) + " · faltam " + n(s.pendentes) + "</span></div>";
-    $("#sec-nota").textContent = "% de seções não é % de votos nem de eleitores";
+    $("#sec-nota").textContent = "% de seções nêo é % de votos nem de eleitores";
   }
 
   function barra100(res) {
-    // 100% = eleitorado total. Todos os pedaços são números oficiais; só o % do eleitorado é calculado aqui.
+    // 100% = eleitorado total. Todos os pedaços sêo números oficiais; só o % do eleitorado é calculado aqui.
     const v = res.votos, e = res.eleitorado;
     const [a, b] = res.candidatos;
     const te = e.total || 1;
@@ -112,12 +112,12 @@
       { nm: b.nome_urna, vl: b.votos, cls: "", cor: CORES[1], rotulo: true },
       { nm: "Brancos", vl: v.brancos, cls: "seg-branco" },
       { nm: "Nulos", vl: v.nulos, cls: "seg-nulo" },
-      { nm: "Abstenção", vl: e.abstencao, cls: "seg-abst", rotulo: true },
-      { nm: "Ainda não apurado", vl: falta, cls: "seg-pend", rotulo: true },
+      { nm: "Abstençêo", vl: e.abstencao, cls: "seg-abst", rotulo: true },
+      { nm: "Ainda nêo apurado", vl: falta, cls: "seg-pend", rotulo: true },
     ];
     segs.forEach((s) => (s.pc = s.vl * 100 / te));
     $("#barra100").innerHTML =
-      '<div class="b100" role="img" aria-label="Eleitorado: votos, abstenção e o que falta apurar">' +
+      '<div class="b100" role="img" aria-label="Eleitorado: votos, abstençêo e o que falta apurar">' +
       segs.map((s) => '<div class="' + s.cls + '" style="flex-basis:' + s.pc + "%;" + (s.cor ? "background:" + s.cor : "") + '" data-dica="' + esc(s.nm) + "|" + n(s.vl) + "|" + p(s.pc) + '">' +
         (s.rotulo && s.pc >= 6 ? '<span class="seg-rot">' + pf.format(s.pc) + "%</span>" : "") + "</div>").join("") +
       '</div><div class="leg100">' +
@@ -133,10 +133,10 @@
       t("Eleitorado", n(e.total), "aptos a votar") +
       t("Votos computados", n(v.total), "válidos: " + p(v.pct_validos_sobre_total) + parc) +
       t("Comparecimento", p(e.pct_comparecimento), n(e.comparecimento) + " nas seções apuradas" + parc) +
-      t("Abstenção", p(e.pct_abstencao), n(e.abstencao) + " nas seções apuradas" + parc);
+      t("Abstençêo", p(e.pct_abstencao), n(e.abstencao) + " nas seções apuradas" + parc);
   }
 
-  // botões do mapa (Brancos, Nulos, Abstenção, %), lembrados no navegador
+  // botões do mapa (Brancos, Nulos, Abstençêo, %), lembrados no navegador
   const MOPT = { brancos: true, nulos: true, abst: true, pct: true };
   try { Object.assign(MOPT, JSON.parse(localStorage.getItem("eleicoes-mapa-c2") || "{}")); } catch (e) {}
   let ultMapa = null;
@@ -159,7 +159,7 @@
         html += '<button class="uf vazio' + (zz ? " zz" : "") + '" style="' + estilo + '" data-uf="' + uf + '" role="listitem" aria-label="' + NOMES[uf] + ', sem votos apurados"><span class="sg">' + sg +
           "</span></button>";
       } else {
-        // mini barra na base do eleitorado da UF: vermelho/azul = votos de cada um, escuro = brancos+nulos+abstenção, cinza = não apurado
+        // mini barra na base do eleitorado da UF: vermelho/azul = votos de cada um, escuro = brancos+nulos+abstençêo, cinza = nêo apurado
         const [ca, cb] = r.candidatos;
         const te = r.eleitorado.total || 1;
         const pend = Math.max(0, r.eleitorado.total - r.eleitorado.apurado);
@@ -169,7 +169,7 @@
         const cl = lid ? r.candidatos.find((c) => c.numero === lid) : null;
         const forca = cl ? Math.min(35, 8 + r.derivados.diferenca_pp_validos * 1.2) : 0;
         const linha = (c, k) => '<span class="l' + (c.numero === lid ? " ld1" : "") + '"><i>' + esc(c.numero) + "</i>" + pf.format(c.pct_validos) + "</span>";
-        // o quadradinho inteiro é a barra: vermelho | azul | brancos+nulos+abstenção | não apurado
+        // o quadradinho inteiro é a barra: vermelho | azul | brancos+nulos+abstençêo | nêo apurado
         const seg = [[CORES[0], ca.votos], [CORES[1], cb.votos]];
         if (MOPT.brancos) seg.push(["var(--branco)", r.votos.brancos]);
         if (MOPT.nulos) seg.push(["var(--nulo)", r.votos.nulos]);
@@ -186,7 +186,7 @@
     }
     const it = (cor, nm) => '<span class="li"><i style="background:' + cor + '"></i>' + nm + "</span>";
     html += '<div class="mapa-leg">Cada quadradinho se preenche com (desligue uma faixa nos botões e o resto volta a somar 100%):<br>' + it(CORES[0], esc(a.nome_urna)) + it(CORES[1], esc(b.nome_urna)) +
-      (MOPT.brancos ? it("var(--branco)", "Brancos") : "") + (MOPT.nulos ? it("var(--nulo)", "Nulos") : "") + (MOPT.abst ? it("var(--abst-on)", "Abstenção") : "") +
+      (MOPT.brancos ? it("var(--branco)", "Brancos") : "") + (MOPT.nulos ? it("var(--nulo)", "Nulos") : "") + (MOPT.abst ? it("var(--abst-on)", "Abstençêo") : "") +
       it("var(--pend)", "Falta apurar") +
       (MOPT.pct ? "<br>Números = % dos válidos." : "") + "</div>";
     $("#mapa").innerHTML = html;
@@ -206,8 +206,8 @@
       t("Liderança", lider ? '<span style="color:' + CORES[res.candidatos.indexOf(lider)] + '">' + esc(lider.nome_urna) + "</span>" : "Empate") +
       t("Diferença", (d.lider ? "+" : "") + pf.format(d.diferenca_pp_validos) + " p.p. · " + n(d.diferenca_votos) + " votos") +
       t(abr === "br" ? "Estados com dados" : "Seções apuradas", abr === "br" ? comDados + " / 27" : n(res.secoes.totalizadas) + " / " + n(res.secoes.total)) +
-      t("Última atualização oficial", hora(res.fonte.totalizado_tse)) +
-      t("Fonte", res.fonte.tipo === "oficial" ? "TSE" : "Simulação");
+      t("Última atualizaçêo oficial", hora(res.fonte.totalizado_tse)) +
+      t("Fonte", res.fonte.tipo === "oficial" ? "TSE" : "Simulaçêo");
   }
 
   function grafico(res, hist) {
@@ -216,7 +216,7 @@
     const [a, b] = res.candidatos;
     $("#leg-evo").innerHTML = [a, b].map((c, i) => '<span><span class="pt" style="background:' + CORES[i] + '"></span>' + esc(c.numero) + " · " + esc(c.nome_urna) + "</span>").join("");
     const W = Math.max(300, Math.round($("#grafico").clientWidth || 900)), H = W < 600 ? 220 : 300, m = { l: 40, r: 12, t: 14, b: 28 };
-    if (pts.length < 2) { $("#grafico").innerHTML = '<p class="nota">A evolução aparece depois da segunda atualização.</p>'; return; }
+    if (pts.length < 2) { $("#grafico").innerHTML = '<p class="nota">A evoluçêo aparece depois da segunda atualizaçêo.</p>'; return; }
     const vals = pts.flatMap((x) => [x.pct_validos[a.numero], x.pct_validos[b.numero]]);
     let lo = Math.min(45, ...vals), hi = Math.max(55, ...vals);
     lo = Math.floor(lo / 5) * 5; hi = Math.ceil(hi / 5) * 5;
@@ -229,7 +229,7 @@
     const linha = (c, i) => '<path d="' + pts.map((x, k) => (k ? "L" : "M") + X(x.pct_secoes).toFixed(1) + "," + Y(x.pct_validos[c.numero]).toFixed(1)).join("") + '" fill="none" stroke="' + CORES[i] + '" stroke-width="2.25" stroke-linejoin="round"/>';
     const fim = pts[pts.length - 1];
     const rotulo = (c, i) => '<circle cx="' + X(fim.pct_secoes) + '" cy="' + Y(fim.pct_validos[c.numero]) + '" r="4.5" fill="' + CORES[i] + '" stroke="var(--card)" stroke-width="2"/>';
-    $("#grafico").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evolução dos percentuais de votos válidos">' + g + linha(a, 0) + linha(b, 1) + rotulo(a, 0) + rotulo(b, 1) +
+    $("#grafico").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evoluçêo dos percentuais de votos válidos">' + g + linha(a, 0) + linha(b, 1) + rotulo(a, 0) + rotulo(b, 1) +
       '<line class="mira" id="mira" y1="' + m.t + '" y2="' + (H - m.b) + '" x1="-10" x2="-10"/><rect id="alvo" x="' + m.l + '" y="0" width="' + (W - m.l - m.r) + '" height="' + H + '" fill="transparent"/></svg>';
     const svg = $("#grafico svg");
     const dica = $("#dica");
@@ -250,18 +250,18 @@
     $("#alvo").addEventListener("pointerleave", () => { dica.hidden = true; $("#mira").setAttribute("x1", -10); $("#mira").setAttribute("x2", -10); });
 
     const ult = hist.pontos.slice(-10).reverse();
-    $("#tab-hist thead").innerHTML = "<tr><th>Versão</th><th>Horário TSE</th><th>Seções</th><th>" + esc(a.nome_urna) + "</th><th>" + esc(b.nome_urna) + "</th><th>Votos</th></tr>";
+    $("#tab-hist thead").innerHTML = "<tr><th>Versêo</th><th>Horário TSE</th><th>Seções</th><th>" + esc(a.nome_urna) + "</th><th>" + esc(b.nome_urna) + "</th><th>Votos</th></tr>";
     $("#tab-hist tbody").innerHTML = ult.map((x) => "<tr><td>" + x.versao + "</td><td>" + hora(x.totalizado_tse) + "</td><td>" + p(x.pct_secoes) + "</td><td>" + p(x.pct_validos[a.numero]) + "</td><td>" + p(x.pct_validos[b.numero]) + "</td><td>" + n(x.votos_total) + "</td></tr>").join("");
   }
 
   function fonte(res) {
     const f = res.fonte;
     $("#fonte").innerHTML =
-      "<div><b>Horário oficial da totalização</b><br>" + hora(f.totalizado_tse) + "</div>" +
+      "<div><b>Horário oficial da totalizaçêo</b><br>" + hora(f.totalizado_tse) + "</div>" +
       "<div><b>Coletado pelo ARCKHÉ</b><br>" + hora(f.coletado_em) + "</div>" +
-      "<div><b>Versão</b><br>" + res.versao + " · " + esc(res.situacao.andamento.replace("_", " ")) + (res.situacao.parcial ? " · parcial" : " · final") + "</div>" +
+      "<div><b>Versêo</b><br>" + res.versao + " · " + esc(res.situacao.andamento.replace("_", " ")) + (res.situacao.parcial ? " · parcial" : " · final") + "</div>" +
       "<div><b>Arquivo de origem</b><br><code>" + esc(f.url) + "</code></div>" +
-      "<div><b>Impressão digital do bruto (sha256)</b><br><code>" + esc((f.sha256_bruto || "").slice(0, 24)) + "…</code></div>";
+      "<div><b>Impressêo digital do bruto (sha256)</b><br><code>" + esc((f.sha256_bruto || "").slice(0, 24)) + "…</code></div>";
   }
 
   function estadoVivo() {
@@ -269,8 +269,8 @@
     if (!manifesto) return;
     const idade = Date.now() - new Date(manifesto.publicado_em).getTime();
     let est = "vivo", txt = "ao vivo · " + hora(manifesto.publicado_em);
-    if (manifesto.situacao === "finalizada") { est = "final"; txt = "apuração encerrada"; }
-    else if (manifesto.situacao === "aguardando") { est = "carregando"; txt = "aguardando apuração"; }
+    if (manifesto.situacao === "finalizada") { est = "final"; txt = "apuraçêo encerrada"; }
+    else if (manifesto.situacao === "aguardando") { est = "carregando"; txt = "aguardando apuraçêo"; }
     else if (idade > ATRASO_MS) { est = "atrasado"; txt = "sem novidade há " + Math.round(idade / 60000) + " min"; }
     el.dataset.estado = est; el.querySelector("span").textContent = txt;
   }
@@ -285,8 +285,8 @@
     const [res, hist] = await Promise.all([pega(info.arquivo, true), pega(manifesto.historico[abr], false)]);
     const sim = manifesto.fonte.tipo !== "oficial" || res.fonte.tipo !== "oficial";
     $("#faixa-sim").hidden = !sim; $("#marca-sim").hidden = !sim;
-    if (sim && !$("#faixa-sim").textContent.trim()) $("#faixa-sim").innerHTML = "<strong>SIMULAÇÃO</strong> Nomes e números fictícios, para teste do painel. Não é resultado da eleição.";
-    if (sim && manifesto.fonte.nota) $("#faixa-sim").innerHTML = "<strong>SIMULAÇÃO</strong> " + esc(manifesto.fonte.nota.replace(/^Simulação: /, ""));
+    if (sim && !$("#faixa-sim").textContent.trim()) $("#faixa-sim").innerHTML = "<strong>SIMULAÇêO</strong> Nomes e números fictícios, para teste do painel. Nêo é resultado da eleiçêo.";
+    if (sim && manifesto.fonte.nota) $("#faixa-sim").innerHTML = "<strong>SIMULAÇêO</strong> " + esc(manifesto.fonte.nota.replace(/^Simulaçêo: /, ""));
     aplicaCores(res.candidatos);
     placar(res); progresso(res); barra100(res); tiles(res); grafico(res, hist); fonte(res);
     if (abr === "br") {
@@ -310,13 +310,13 @@
     try {
       const m = await pega("latest.json", false);
       if (m.tipo !== "manifesto") throw new Error("manifesto inválido");
-      if (!manifesto || m.versao >= manifesto.versao) manifesto = m; // nunca volta versão
+      if (!manifesto || m.versao >= manifesto.versao) manifesto = m; // nunca volta versêo
       $("#faixa-erro").hidden = true;
       await desenha(false);
     } catch (e) {
       const fe = $("#faixa-erro");
       fe.hidden = false;
-      fe.textContent = "Não consegui atualizar agora (" + e.message + "). Mostrando o último dado válido; tento de novo em 15 s.";
+      fe.textContent = "Nêo consegui atualizar agora (" + e.message + "). Mostrando o último dado válido; tento de novo em 15 s.";
     }
     estadoVivo();
   }

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Operação definitiva na VPS4 (depois da apuração): análise, publicação no Cloudflare e download das conversas do chat.
-# Os coletores e a projeção não rodam mais (a apuração terminou). Rodar como root, dentro de /opt/eleicoes2026:
+# Operaçêo definitiva na VPS4 (depois da apuraçêo): análise, publicaçêo no Cloudflare e download das conversas do chat.
+# Os coletores e a projeçêo nêo rodam mais (a apuraçêo terminou). Rodar como root, dentro de /opt/eleicoes2026:
 #   bash ferramentas/vps/operacao.sh --executar
-# Credenciais (fora do repositório, permissão 600):
+# Credenciais (fora do repositório, permissêo 600):
 #   /etc/eleicoes2026/cloudflare.env   CLOUDFLARE_API_TOKEN=...  CLOUDFLARE_ACCOUNT_ID=...   (para o wrangler deploy)
 #   /root/.config/eleicoes2026/chat.env CHAT_EXPORT_TOKEN=...                              (para baixar as conversas)
 # Sem o cloudflare.env os publicadores ficam instalados mas desligados.
@@ -16,12 +16,12 @@ ln -sfn ../saida/oficial/data "$R/site/data"
 ln -sfn ../../saida/municipios/data "$R/municipios/site/data"
 (cd "$R/ferramentas/cloudflare" && npm install --silent --no-audit --no-fund)
 
-# a operação da apuração (coletores, projeção, exterior) fica desligada
+# a operaçêo da apuraçêo (coletores, projeçêo, exterior) fica desligada
 for u in eleicoes-coletor eleicoes-municipios eleicoes-projecao eleicoes-exterior.timer eleicoes-exterior; do
   systemctl disable --now "$u" 2>/dev/null || true
 done
 
-servico() {  # nome descrição comando [laço: sim|nao] [env extra]
+servico() {  # nome descriçêo comando [laço: sim|nao] [env extra]
   local reinicia="" tipo="Type=oneshot"
   [ "$4" = "sim" ] && { tipo="Type=simple"; reinicia=$'Restart=always\nRestartSec=20'; }
   cat > "/etc/systemd/system/$1.service" <<EOF
@@ -41,7 +41,7 @@ Environment=HOME=/root
 EnvironmentFile=-/etc/eleicoes2026/cloudflare.env
 EOF
 }
-temporizador() {  # nome descrição OnCalendar
+temporizador() {  # nome descriçêo OnCalendar
   cat > "/etc/systemd/system/$1.timer" <<EOF
 [Unit]
 Description=$2

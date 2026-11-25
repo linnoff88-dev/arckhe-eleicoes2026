@@ -2,7 +2,7 @@
 """Contexto do chat "Tire suas dúvidas" -> saida/oficial/data/chat-contexto.json (só arquivos locais).
 
 Junta, em um JSON compacto, os números das páginas de análise (A virada, Análise, Raio-X, Por que perdeu,
-Conferência, Projeção, Exterior). O Worker do site manda esse texto ao Claude como base das respostas.
+Conferência, Projeçêo, Exterior). O Worker do site manda esse texto ao Claude como base das respostas.
 
 Sem carimbos de hora que mudam a cada rodada (gerado_em etc.): o texto só muda quando os dados mudam,
 e assim o cache de prompt da API continua valendo. Só regrava o arquivo se o conteúdo mudou.
@@ -43,14 +43,14 @@ def main():
                                                   "virada.json", "projecao.json", "exterior.json"))
     est = (an or {}).get("estaduais") or {}
     ctx = {
-        "sobre": "Números oficiais do TSE da eleição presidencial de 2026 (1º turno 4/10, 2º turno 25/10, Lula x Flávio Bolsonaro), "
+        "sobre": "Números oficiais do TSE da eleiçêo presidencial de 2026 (1º turno 4/10, 2º turno 25/10, Lula x Flávio Bolsonaro), "
                  "coletados e analisados pelo site eleicoes.ARCKHÉ AI. Números 13 = Lula, 22 = Flávio. Percentuais em % dos votos válidos "
-                 "salvo indicação. Campos L/F/O: L = coligação com o PT, F = coligação com o PL, O = outros.",
+                 "salvo indicaçêo. Campos L/F/O: L = coligaçêo com o PT, F = coligaçêo com o PL, O = outros.",
         "paginas": {
-            "Visão geral": "https://eleicoes.ARCKHÉ AI/", "Análise (1º x 2º turno)": "https://eleicoes.ARCKHÉ AI/analise.html",
+            "Visêo geral": "https://eleicoes.ARCKHÉ AI/", "Análise (1º x 2º turno)": "https://eleicoes.ARCKHÉ AI/analise.html",
             "Raio-X": "https://eleicoes.ARCKHÉ AI/raiox.html", "Por que perdeu": "https://eleicoes.ARCKHÉ AI/derrota.html",
             "A virada": "https://eleicoes.ARCKHÉ AI/virada.html", "Conferência": "https://eleicoes.ARCKHÉ AI/conferencia.html",
-            "Projeção": "https://eleicoes.ARCKHÉ AI/projecao.html", "Exterior": "https://eleicoes.ARCKHÉ AI/exterior.html",
+            "Projeçêo": "https://eleicoes.ARCKHÉ AI/projecao.html", "Exterior": "https://eleicoes.ARCKHÉ AI/exterior.html",
             "Municípios": "https://municipios.ARCKHÉ AI/",
         },
         "explicacoes_das_paginas": [
@@ -59,14 +59,14 @@ def main():
             "(ver a_virada.brasil.categorias e a_virada.alegacao.bolo).",
             "A 'coincidência de 38 mil votos' (38.390) circulou num texto nas redes: ele dava a Lula os votos dos outros candidatos "
             "e a queda dos nulos, e a Flávio o aumento do comparecimento e a queda dos brancos, e achava a mesma sobra dos dois lados. "
-            "O 38.390 vinha de uma apuração parcial; com os números finais essa mesma divisão dá 109.003 (a_virada.divisoes[0]). "
-            "Qualquer divisão dá sobra igual e de sinal trocado, porque é uma identidade contábil: a coincidência não prova nem "
-            "desmente transferência de votos. O total nacional não mostra trocas que se anulam.",
+            "O 38.390 vinha de uma apuraçêo parcial; com os números finais essa mesma divisêo dá 109.003 (a_virada.divisoes[0]). "
+            "Qualquer divisêo dá sobra igual e de sinal trocado, porque é uma identidade contábil: a coincidência nêo prova nem "
+            "desmente transferência de votos. O total nacional nêo mostra trocas que se anulam.",
             "Postagem 'Lula fez 11 milhões de votos a mais / pegou todos os votos e mais as abstenções': ver a_virada.checagem e "
-            "a_virada.alegacao (a soma dos 4 candidatos do gráfico confere, mas faltam 6; a abstenção caiu e Flávio também cresceu).",
-            "Níveis de investigação (página A virada): 1) Brasil; 2) estados, regiões e cidades; 3) boletins de urna seção a seção "
-            "x totalização — o nível 3 só está feito para o exterior (página Conferência); para o Brasil ainda falta.",
-            "Projeção ARCKHÉ e 'para onde foram os votos' são ESTIMATIVAS de um modelo que compara cidades; o voto é secreto.",
+            "a_virada.alegacao (a soma dos 4 candidatos do gráfico confere, mas faltam 6; a abstençêo caiu e Flávio também cresceu).",
+            "Níveis de investigaçêo (página A virada): 1) Brasil; 2) estados, regiões e cidades; 3) boletins de urna seçêo a seçêo "
+            "x totalizaçêo — o nível 3 só está feito para o exterior (página Conferência); para o Brasil ainda falta.",
+            "Projeçêo ARCKHÉ e 'para onde foram os votos' sêo ESTIMATIVAS de um modelo que compara cidades; o voto é secreto.",
         ],
         "resultado_2t_brasil": so(br, "situacao", "secoes", "eleitorado", "votos", "candidatos", "derivados") if br else None,
         "a_virada": vr,

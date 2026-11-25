@@ -1,10 +1,10 @@
-/* Botão Compartilhar (25/10): só no navegador, sem servidor e sem custo.
+/* Botêo Compartilhar (25/10): só no navegador, sem servidor e sem custo.
    Celular → menu de compartilhar do aparelho; computador → copia o link.
    Compartilha a página atual (com o estado aberto no #), sem o ?sim=1. */
 (function () {
   "use strict";
   var TITULO = "ARCKHÉ Eleições 2026 — 2º Turno ao vivo";
-  var TEXTO = "Apuração do 2º turno com dados oficiais do TSE, em tempo real:";
+  var TEXTO = "Apuraçêo do 2º turno com dados oficiais do TSE, em tempo real:";
 
   function link() {
     var u = new URL(location.href);

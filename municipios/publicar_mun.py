@@ -1,6 +1,6 @@
 """Monta saida/municipios-publicar/ e envia ao Cloudflare num Worker SEPARADO do painel oficial.
 
-O painel oficial (ferramentas/publicar_cf.py, Worker "eleicoes2026") não é tocado: outro Worker
+O painel oficial (ferramentas/publicar_cf.py, Worker "eleicoes2026") nêo é tocado: outro Worker
 ("eleicoes2026-municipios"), outra pasta, outro domínio (municipios/cloudflare/wrangler.toml).
 
 Vai: o site de municipios/site (sem as pastas de teste data-*), o manifesto e as últimas versões
@@ -48,7 +48,7 @@ def monta():
     os.makedirs(DEST)
     for nome in os.listdir(SITE):
         if nome == "data" or nome.startswith("data-"):
-            continue  # dados vêm abaixo; pastas de teste (1º turno, simulação) não vão
+            continue  # dados vêm abaixo; pastas de teste (1º turno, simulaçêo) nêo vêo
         o, d = os.path.join(SITE, nome), os.path.join(DEST, nome)
         if os.path.isdir(o):
             shutil.copytree(o, d)
@@ -56,7 +56,7 @@ def monta():
             shutil.copy2(o, d)
     m = json.load(open(os.path.join(FONTE, "latest.json")))
     if m.get("fonte", {}).get("tipo") == "simulacao" or m.get("eleicao", {}).get("eleicao") != "6258":
-        raise SystemExit("o manifesto é de simulação ou de outra eleição: nada publicado")
+        raise SystemExit("o manifesto é de simulaçêo ou de outra eleiçêo: nada publicado")
     for uf, info in m["ufs"].items():
         pasta = os.path.dirname(info["arquivo"])
         vs = sorted(f for f in os.listdir(os.path.join(FONTE, pasta)) if f.startswith("v"))
@@ -96,7 +96,7 @@ def assinatura():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--montar", action="store_true", help="só monta a pasta, não envia")
+    ap.add_argument("--montar", action="store_true", help="só monta a pasta, nêo envia")
     ap.add_argument("--laco", type=float, help="vigia e publica a cada mudança (segundos)")
     a = ap.parse_args()
     if a.montar:

@@ -1,5 +1,5 @@
 /* Menu lateral — igual na Central (index.html) e na Clássica (classica.html).
-   Cores vêm do estilo da página: --m-* têm valor padrão e podem ser trocadas por estilo. */
+   Cores vêm do estilo da página: --m-* têm valor padrêo e podem ser trocadas por estilo. */
 .lateral {
   --m-ouro: var(--ouro, var(--amb, #FACC15)); --m-ouro2: var(--ouro2, #f59e0b); --m-ink: var(--ouro-ink, var(--amb-ink, #1a1206));
   --m-txt: var(--txt, #f1f1f4); --m-mut: var(--mut, #a3a3ae); --m-line: var(--line, #272730);
@@ -29,7 +29,7 @@
 }
 @media (max-width: 640px) { .menu a svg { display: none; } }
 
-/* botão Simulação (24/10): amarelo, abaixo da troca de versão */
+/* botêo Simulaçêo (24/10): amarelo, abaixo da troca de versêo */
 .menu a.sim-btn { margin-top: 10px; color: var(--m-ouro); border: 1.5px solid var(--m-ouro); font-weight: 700; }
 .menu a.sim-btn:hover { background: var(--m-hover); }
 .menu a.sim-btn.ativo-sim { background: linear-gradient(180deg, var(--m-ouro), var(--m-ouro2)); color: var(--m-ink); }

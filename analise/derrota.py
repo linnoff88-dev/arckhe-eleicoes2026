@@ -4,12 +4,12 @@
 Junta, sobre os resultados do TSE já coletados:
   - placar dos aliados: governadores e senadores eleitos por campo, votos de cada campo x presidente;
   - onde o voto se dividiu: estado a estado e cidade a cidade (governador de um campo, presidente do outro);
-  - a conta que decidiu: de onde veio a diferença do 1º para o 2º turno (fatos + estimativa da Projeção);
+  - a conta que decidiu: de onde veio a diferença do 1º para o 2º turno (fatos + estimativa da Projeçêo);
   - onde a virada aconteceu no mapa (cidades e estados que trocaram de líder);
   - indicadores simples para testar hipóteses (sem provar nada: o voto é secreto).
 
-Campo: a função `campo` de analise/gerar.py (L = coligação com o PT, F = coligação com o PL, O = outros).
-Grava <oficial>/derrota.json (padrão: saida/oficial/data/derrota.json), de forma atômica.
+Campo: a funçêo `campo` de analise/gerar.py (L = coligaçêo com o PT, F = coligaçêo com o PL, O = outros).
+Grava <oficial>/derrota.json (padrêo: saida/oficial/data/derrota.json), de forma atômica.
 """
 import argparse
 import glob
@@ -119,7 +119,7 @@ def main():
         gov1, gv1, _, _ = soma_cargo(dados, "g1")
         gov2, gv2, gp2, gn2 = soma_cargo(dados, "g2")
         sen, sv, _, _ = soma_cargo(dados, "s1")
-        # governador: se houve 2º turno, vale o mais votado nele; senão o eleito do 1º turno
+        # governador: se houve 2º turno, vale o mais votado nele; senêo o eleito do 1º turno
         if gov2 and gv2:
             nm, e = max(gov2.items(), key=lambda kv: kv[1][2])
             status = "eleito" if e[3] else ("liderando" if gp2 else "eleito")
@@ -243,14 +243,14 @@ def main():
             "faltou": round(precisa - b["ganho_flavio"]) if precisa is not None else None,
             "virar_meia_margem": round(b["margem_2t"] / 2), "virar_margem": b["margem_2t"],
             "livres_br": sum(o["votos_1t"] for o in trans.get("BR", []) if o["para"].get(A, 0) < 90 and o["para"].get(B, 0) < 90
-                             and o["origem"] not in ("Brancos e nulos", "Não votou")),
+                             and o["origem"] not in ("Brancos e nulos", "Nêo votou")),
         }
     est = an.get("estimativa") or {}
     casc = est.get("cascata") or {}
     grupos = {}
     for num in (A, B):
         for p in (casc.get(num) or {}).get("partes", []):
-            k = "terceiros" if p["origem"] not in ("Brancos e nulos", "Não votou") and not p["origem"].startswith("Eleitores dele") else p["origem"]
+            k = "terceiros" if p["origem"] not in ("Brancos e nulos", "Nêo votou") and not p["origem"].startswith("Eleitores dele") else p["origem"]
             grupos.setdefault(k, {A: 0, B: 0})[num] += p["votos"]
     conta["estimativa"] = {"grupos": grupos, "transferencias_br": trans.get("BR"), "cascata": casc,
                            "calculada_em": est.get("projecao_calculada_em")}
@@ -312,9 +312,9 @@ def main():
                 "pct_validos": {c["numero"]: c["pct_validos"] for c in br["candidatos"]},
                 "validos": br["votos"]["validos"], "eleitorado": br["eleitorado"]["total"]},
         "candidatos": an.get("candidatos"),
-        "campos": {"L": "campo de Lula: candidato de coligação com o PT (ou da federação dele)",
-                   "F": "campo de Flávio: candidato de coligação com o PL", "O": "outros: sem PT nem PL na coligação",
-                   "M": "coligação com PT e PL juntos"},
+        "campos": {"L": "campo de Lula: candidato de coligaçêo com o PT (ou da federaçêo dele)",
+                   "F": "campo de Flávio: candidato de coligaçêo com o PL", "O": "outros: sem PT nem PL na coligaçêo",
+                   "M": "coligaçêo com PT e PL juntos"},
         "placar": placar, "ufs": ufs, "divisao": divisao, "conta": conta, "virada": virada, "hipoteses": hip,
         "analise_gerada_em": an.get("gerado_em"),
     }

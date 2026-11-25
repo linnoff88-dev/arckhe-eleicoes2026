@@ -1,9 +1,9 @@
 # Contrato de dados — schema 1
 
-Única ligação entre `coleta/` (produz) e `site/` (consome).
-O site **nunca** acessa o TSE e **não recalcula** o que o TSE publica pronto.
+Única ligaçêo entre `coleta/` (produz) e `site/` (consome).
+O site **nunca** acessa o TSE e **nêo recalcula** o que o TSE publica pronto.
 
-Escopo deste projeto: **Presidente, 2º turno 2026** (pleito 3221, eleição 6258, cargo 1).
+Escopo deste projeto: **Presidente, 2º turno 2026** (pleito 3221, eleiçêo 6258, cargo 1).
 
 ## Arquivos publicados
 
@@ -12,7 +12,7 @@ data/
 ├── latest.json                 manifesto (cache curto, ~10 s) — publicado POR ÚLTIMO
 ├── br/v00012.json              resultado imutável (cache longo)
 ├── uf/<uf>/v00012.json         27 UFs + zz (exterior)
-└── historico/<abr>.json        série da evolução (cache curto)
+└── historico/<abr>.json        série da evoluçêo (cache curto)
 ```
 
 `<abr>` = `br`, sigla da UF em minúsculo (`rs`, `sp`, …) ou `zz` (exterior).
@@ -36,9 +36,9 @@ data/
 }
 ```
 
-- `versao` do manifesto sobe a cada publicação. **Um número de versão nunca é reaproveitado**, nem depois de apagar os dados ou recomeçar: o site guarda cada versão como imutável. Cada abrangência tem sua própria versão (só sobe quando o TSE mudou aquela abrangência).
+- `versao` do manifesto sobe a cada publicaçêo. **Um número de versêo nunca é reaproveitado**, nem depois de apagar os dados ou recomeçar: o site guarda cada versêo como imutável. Cada abrangência tem sua própria versêo (só sobe quando o TSE mudou aquela abrangência).
 - `situacao`: `aguardando` (nada apurado) · `em_andamento` · `finalizada`.
-- `fonte.tipo`: `oficial` ou `simulacao`. **O site mostra uma faixa "SIMULAÇÃO" sempre que não for `oficial`.**
+- `fonte.tipo`: `oficial` ou `simulacao`. **O site mostra uma faixa "SIMULAÇêO" sempre que nêo for `oficial`.**
 - `lider`: número do candidato com mais votos, ou `null` se empate/zero. É `derivado` (vem de `derivados.lider`).
 - Ordem dos candidatos: sempre pelo número, crescente. A cor segue essa ordem (1º = A verde-água `#0fa89a`, 2º = B violeta `#8e6cf0`) e nunca muda com quem lidera.
 
@@ -87,7 +87,7 @@ data/
 | `secoes.total/totalizadas/pendentes` | `s.ts / s.st / s.snt` | `st + snt = ts` |
 | `eleitorado.total` | `e.te` | — |
 | `eleitorado.apurado` | `e.esa` | eleitorado das seções já apuradas |
-| `comparecimento / abstencao` | `e.c / e.a` | `c + a = esa` (**não** `te`) |
+| `comparecimento / abstencao` | `e.c / e.a` | `c + a = esa` (**nêo** `te`) |
 | `pct_comparecimento / pct_abstencao` | `e.pcn / e.pan` | denominador = `esa` |
 | `votos.total` | `v.tv` | `tv = e.c` |
 | `votos.validos` | `v.vv` | `vv = Σ votos dos candidatos` |
@@ -98,13 +98,13 @@ data/
 | `candidatos[].pct_validos` | `pvapn` | denominador = `vv` |
 | `br` | arquivo `br` | `br = Σ 27 UFs + zz` em todos os totais |
 
-Percentuais vêm do valor oficial de alta precisão (`…n`, vírgula decimal) convertido para número, arredondado a 2 casas. **Nunca** recalculados.
+Percentuais vêm do valor oficial de alta precisêo (`…n`, vírgula decimal) convertido para número, arredondado a 2 casas. **Nunca** recalculados.
 
-Duas métricas que o site não pode confundir:
-- **% dos votos válidos** (`pct_validos`): o número que decide a eleição.
+Duas métricas que o site nêo pode confundir:
+- **% dos votos válidos** (`pct_validos`): o número que decide a eleiçêo.
 - **% do total computado** (`derivados.pct_sobre_total` + brancos + nulos): usado só na barra 100%.
 
-Horários: o TSE publica data e hora sem fuso; tratamos como horário de Brasília (`-03:00`). ⚠️ Premissa a confirmar na documentação.
+Horários: o TSE publica data e hora sem fuso; tratamos como horário de Brasília (`-03:00`). ⚠️ Premissa a confirmar na documentaçêo.
 
 ## histórico (`historico/<abr>.json`)
 
@@ -116,19 +116,19 @@ Horários: o TSE publica data e hora sem fuso; tratamos como horário de Brasíl
   ] }
 ```
 
-Um ponto por versão publicada daquela abrangência. Só cresce.
+Um ponto por versêo publicada daquela abrangência. Só cresce.
 
-## Bloqueios (a coleta não publica a versão se falhar)
+## Bloqueios (a coleta nêo publica a versêo se falhar)
 
-1. Alguma regra da tabela acima não fecha.
-2. `secoes.totalizadas` ou `votos.total` diminuiu em relação à versão anterior.
+1. Alguma regra da tabela acima nêo fecha.
+2. `secoes.totalizadas` ou `votos.total` diminuiu em relaçêo à versêo anterior.
 3. `totalizado_tse` voltou no tempo.
-4. Eleição, turno ou cargo diferente do esperado.
-5. `br` deixa de bater com a soma das UFs **na totalização final**. Durante a apuração isso é só aviso no log: o TSE não publica BR e UFs ao mesmo tempo (no 1º turno, `idg`/`hg` do BR e do índice já diferem).
+4. Eleiçêo, turno ou cargo diferente do esperado.
+5. `br` deixa de bater com a soma das UFs **na totalizaçêo final**. Durante a apuraçêo isso é só aviso no log: o TSE nêo publica BR e UFs ao mesmo tempo (no 1º turno, `idg`/`hg` do BR e do índice já diferem).
 
 Falhou → mantém o último resultado válido publicado e registra o motivo no log.
 
 ## Compatibilidade
 
-- Campo novo é aditivo e não muda o `schema`.
-- Mudança que remove ou muda o significado de um campo → `schema: 2`. O site recusa schema que não conhece e mostra "dados em formato novo, atualize a página".
+- Campo novo é aditivo e nêo muda o `schema`.
+- Mudança que remove ou muda o significado de um campo → `schema: 2`. O site recusa schema que nêo conhece e mostra "dados em formato novo, atualize a página".

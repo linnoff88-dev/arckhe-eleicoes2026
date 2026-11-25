@@ -13,7 +13,7 @@
   var smi = function (x, nd) { return (x > 0 ? "+" : "") + mi(x, nd); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var COR = { "13": "var(--c13, #e5484d)", "22": "var(--c22, #5fb3f0)" };
-  var UF = { ac: "Acre", al: "Alagoas", am: "Amazonas", ap: "Amapá", ba: "Bahia", ce: "Ceará", df: "Distrito Federal", es: "Espírito Santo", go: "Goiás", ma: "Maranhão", mg: "Minas Gerais", ms: "Mato Grosso do Sul", mt: "Mato Grosso", pa: "Pará", pb: "Paraíba", pe: "Pernambuco", pi: "Piauí", pr: "Paraná", rj: "Rio de Janeiro", rn: "Rio Grande do Norte", ro: "Rondônia", rr: "Roraima", rs: "Rio Grande do Sul", sc: "Santa Catarina", se: "Sergipe", sp: "São Paulo", to: "Tocantins", zz: "Exterior" };
+  var UF = { ac: "Acre", al: "Alagoas", am: "Amazonas", ap: "Amapá", ba: "Bahia", ce: "Ceará", df: "Distrito Federal", es: "Espírito Santo", go: "Goiás", ma: "Maranhêo", mg: "Minas Gerais", ms: "Mato Grosso do Sul", mt: "Mato Grosso", pa: "Pará", pb: "Paraíba", pe: "Pernambuco", pi: "Piauí", pr: "Paraná", rj: "Rio de Janeiro", rn: "Rio Grande do Norte", ro: "Rondônia", rr: "Roraima", rs: "Rio Grande do Sul", sc: "Santa Catarina", se: "Sergipe", sp: "Sêo Paulo", to: "Tocantins", zz: "Exterior" };
 
   function bonito(s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLowerCase().replace(/ (\S+)/g, function (m, w) { return " " + (/^(de|da|do|das|dos|e|d')$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)); }); }
   function nome(num) { var c = (d.candidatos || []).filter(function (x) { return x.numero === num; })[0]; return bonito(c ? c.nome_urna : num); }
@@ -61,10 +61,10 @@
     $("rx-casc").innerHTML = html;
     var dif = S.margem_br - S.soma_ufs;
     $("rx-saldo-fonte").textContent = "Fonte: " + S.fonte + ". Dado do TSE: " + hora(S.totalizado_tse) + ". Cobertura: " + S.cobertura.finalizadas + " de " + S.cobertura.abrangencias + " (27 estados + exterior) finalizados." +
-      (dif ? " A soma dos estados difere da margem do Brasil em " + n(Math.abs(dif)) + " votos porque os arquivos são atualizados em horários um pouco diferentes." : "");
+      (dif ? " A soma dos estados difere da margem do Brasil em " + n(Math.abs(dif)) + " votos porque os arquivos sêo atualizados em horários um pouco diferentes." : "");
   }
 
-  // ---------- 2. concentração ----------
+  // ---------- 2. concentraçêo ----------
   function concentracao() {
     var C = d.concentracao, a = C.por[A], b = C.por[B];
     $("rx-conc-sub").textContent = "Somamos, em cada cidade, a diferença a favor de quem venceu ali (o “saldo bruto”). Quantas cidades, das maiores para as menores em saldo, bastam para chegar à metade desse total?";
@@ -80,7 +80,7 @@
     $("rx-top-b-tit").textContent = "As 10 cidades que mais deram saldo a " + curto(B);
     tabela("rx-top-a", cab, a.top.map(lin(A)));
     tabela("rx-top-b", cab, b.top.map(lin(B)));
-    $("rx-conc-nota").textContent = "Atenção: uma cidade não vale o mesmo que outra. Uma capital com milhões de eleitores pesa mais que centenas de cidades pequenas juntas; por isso poucas cidades grandes concentram boa parte do saldo. A soma dos saldos brutos dos dois (" + mi(a.saldo_bruto - b.saldo_bruto, 2) + " de diferença) só bate com a margem nacional quando todas as cidades e o exterior estiverem finalizados.";
+    $("rx-conc-nota").textContent = "Atençêo: uma cidade nêo vale o mesmo que outra. Uma capital com milhões de eleitores pesa mais que centenas de cidades pequenas juntas; por isso poucas cidades grandes concentram boa parte do saldo. A soma dos saldos brutos dos dois (" + mi(a.saldo_bruto - b.saldo_bruto, 2) + " de diferença) só bate com a margem nacional quando todas as cidades e o exterior estiverem finalizados.";
     $("rx-conc-fonte").textContent = "Fonte: " + C.fonte + ". Dado das cidades: " + hora(C.totalizado) + ". Cobertura: " + n(C.cobertura.fin) + " de " + n(C.cobertura.total) + " cidades finalizadas (" + mi(C.cobertura.eleitores_fin) + " de eleitores)." + (C.empates ? " " + n(C.empates) + " cidade(s) empatada(s) ficaram fora." : "");
   }
 
@@ -89,13 +89,13 @@
     var E = d.cenario, L = E.lider, O = L === A ? B : A;
     $("rx-cen-cards").innerHTML =
       card("Margem final", mi(E.margem, 2), n(E.margem) + " votos · " + pp(E.pp_validos).replace("+", "") + " dos válidos", COR[L]) +
-      card("Votos que teriam que trocar de lado", mi(E.troca_virar, 2), "metade da margem (+1 para virar): " + p2(E.troca_pct_eleitorado) + " do eleitorado, " + p2(E.troca_pct_comparecimento) + " de quem votou · cerca de " + E.troca_por_secao.toLocaleString("pt-BR") + " por seção") +
-      card("Abstenções a mais de um lado", mi(E.abst_virar, 2), "eleitores de " + esc(curto(L)) + " que teriam que ficar em casa (ou faltosos que teriam que votar em " + esc(curto(O)) + "): " + p1(E.abst_pct_abstencao) + " dos " + mi(E.abstencao) + " que não votaram") +
-      card("Brancos e nulos", mi(E.brancos_nulos, 2), E.bn_pct_bn > 100 ? "mesmo se todos tivessem votado em " + esc(curto(O)) + ", não bastaria: cobririam " + p1(100 * E.brancos_nulos / E.margem) + " da margem" : "teriam que ir " + p1(E.bn_pct_bn) + " para " + esc(curto(O)));
+      card("Votos que teriam que trocar de lado", mi(E.troca_virar, 2), "metade da margem (+1 para virar): " + p2(E.troca_pct_eleitorado) + " do eleitorado, " + p2(E.troca_pct_comparecimento) + " de quem votou · cerca de " + E.troca_por_secao.toLocaleString("pt-BR") + " por seçêo") +
+      card("Abstenções a mais de um lado", mi(E.abst_virar, 2), "eleitores de " + esc(curto(L)) + " que teriam que ficar em casa (ou faltosos que teriam que votar em " + esc(curto(O)) + "): " + p1(E.abst_pct_abstencao) + " dos " + mi(E.abstencao) + " que nêo votaram") +
+      card("Brancos e nulos", mi(E.brancos_nulos, 2), E.bn_pct_bn > 100 ? "mesmo se todos tivessem votado em " + esc(curto(O)) + ", nêo bastaria: cobririam " + p1(100 * E.brancos_nulos / E.margem) + " da margem" : "teriam que ir " + p1(E.bn_pct_bn) + " para " + esc(curto(O)));
     var vL = 100 * (E.validos / 2 + E.margem / 2) / E.validos, vO = 100 - vL;
     var barra = function (rot, a, b) { return '<div class="rx-cb"><div>' + rot + '</div><div class="bx"><span style="flex-basis:' + a + "%;background:" + COR[L] + '">' + esc(curto(L)) + " " + p2(a) + '</span><span style="flex-basis:' + b + "%;background:" + COR[O] + '">' + esc(curto(O)) + " " + p2(b) + '</span><i class="meio"></i></div></div>'; };
     $("rx-cen-barra").innerHTML = barra("Resultado real (válidos)", vL, vO) + barra("Se " + mi(E.troca_virar, 2) + " trocassem", 100 * (E.validos / 2 - 0.5) / E.validos, 100 * (E.validos / 2 + 0.5) / E.validos);
-    $("rx-cen-fonte").textContent = "Fonte: " + E.fonte + ". Dado do TSE: " + hora(E.totalizado_tse) + " (" + p2(E.pct_secoes) + " das seções). Cada voto que troca de lado tira 1 de um e dá 1 ao outro, por isso basta metade da margem. Uma abstenção a mais só tira 1 de um lado, por isso precisa da margem inteira. A linha amarela marca 50%.";
+    $("rx-cen-fonte").textContent = "Fonte: " + E.fonte + ". Dado do TSE: " + hora(E.totalizado_tse) + " (" + p2(E.pct_secoes) + " das seções). Cada voto que troca de lado tira 1 de um e dá 1 ao outro, por isso basta metade da margem. Uma abstençêo a mais só tira 1 de um lado, por isso precisa da margem inteira. A linha amarela marca 50%.";
   }
 
   // ---------- 4. comparecimento ----------
@@ -104,20 +104,20 @@
     $("rx-comp-sub").textContent = "Mais gente votou no 2º turno: o comparecimento passou de " + p2(N.pc1) + " para " + p2(N.pc2) + " dos eleitores aptos.";
     $("rx-comp-cards").innerHTML =
       card("Comparecimento", pp(N.dpp), p2(N.pc1) + " → " + p2(N.pc2) + " · " + smi(N.dcomp, 2) + " eleitores", "var(--ouro)") +
-      card("Abstenção", mi(N.abst2, 1), "eram " + mi(N.abst1, 1) + " no 1º turno (" + smi(N.abst2 - N.abst1, 2) + ")") +
+      card("Abstençêo", mi(N.abst2, 1), "eram " + mi(N.abst1, 1) + " no 1º turno (" + smi(N.abst2 - N.abst1, 2) + ")") +
       card("Brancos e nulos", mi(N.bn2, 2), "eram " + mi(N.bn1, 2) + " no 1º turno (" + smi(N.dbn, 2) + ")") +
       card("Cidades com mais votantes", n(K.cidades.subiu), "e " + n(K.cidades.caiu) + " com menos, de " + n(cv.cidades_comparadas) + " comparadas");
     var U = {}; K.ufs.forEach(function (r) { U[r.uf] = r; });
     var est = K.ufs.filter(function (r) { return r.uf !== "zz"; }), amp = Math.max.apply(null, est.map(function (r) { return Math.abs(r.dpp || 0); }).concat([0.5]));
     if (mapa) {
-      $("rx-mapa").innerHTML = '<svg viewBox="' + mapa.viewBox + '" role="img" aria-label="Mapa: variação do comparecimento em pontos percentuais">' + Object.keys(mapa.ufs).map(function (uf) {
+      $("rx-mapa").innerHTML = '<svg viewBox="' + mapa.viewBox + '" role="img" aria-label="Mapa: variaçêo do comparecimento em pontos percentuais">' + Object.keys(mapa.ufs).map(function (uf) {
         var r = U[uf], v = r ? r.dpp : null, op = v == null ? 0 : 0.1 + 0.9 * Math.min(1, Math.abs(v) / amp);
         var fill = v == null ? "var(--pend)" : v >= 0 ? "rgba(250,204,21," + op.toFixed(2) + ")" : "rgba(214,214,220," + op.toFixed(2) + ")";
         return '<path d="' + mapa.ufs[uf].d + '" fill="' + fill + '" stroke="var(--bg)" stroke-width="1"><title>' + UF[uf] + ": " + (r ? pp(v) + " (" + p1(r.pc1) + " → " + p1(r.pc2) + "), " + sn(r.dcomp) + " votantes" : "sem dados") + "</title></path>";
       }).join("") + "</svg>";
       $("rx-escala").innerHTML = "<span>caiu " + pp(-amp).replace("−", "") + "</span><i></i><span>subiu " + pp(amp) + "</span>";
     }
-    tabela("rx-comp-uf", ["Estado", "1º turno", "2º turno", "Variação", "Votantes", "Brancos e nulos"], K.ufs.map(function (r) {
+    tabela("rx-comp-uf", ["Estado", "1º turno", "2º turno", "Variaçêo", "Votantes", "Brancos e nulos"], K.ufs.map(function (r) {
       return "<tr><td>" + UF[r.uf] + "</td><td>" + p1(r.pc1) + "</td><td>" + p1(r.pc2) + '</td><td class="' + (r.dpp >= 0 ? "rx-pos" : "rx-neg") + '">' + pp(r.dpp) + "</td><td>" + sn(r.dcomp) + "</td><td>" + p1(r.pbn1) + " → " + p1(r.pbn2) + "</td></tr>";
     }));
     botoes($("rx-comp-modo"), [["votos", "Em votos"], ["pp", "Em pontos percentuais"]], modoCid, function (v) { modoCid = v; comparecimento(); });
@@ -128,7 +128,7 @@
     $("rx-cid-a-tit").textContent = "Maior aumento";
     $("rx-cid-b-tit").textContent = "Maior queda";
     var lin = function (c, i) { return "<tr><td>" + (i + 1) + ". " + cid(c) + "</td><td>" + n(c.te) + "</td><td>" + p1(c.pc1) + " → " + p1(c.pc2) + '</td><td class="' + ((vt ? c.dcomp : c.dpp) >= 0 ? "rx-pos" : "rx-neg") + '">' + (vt ? sn(c.dcomp) : pp(c.dpp)) + "</td></tr>"; };
-    var cab = ["Cidade", "Eleitores", "Comparecimento", vt ? "Votantes" : "Variação"];
+    var cab = ["Cidade", "Eleitores", "Comparecimento", vt ? "Votantes" : "Variaçêo"];
     tabela("rx-cid-a", cab, ca.map(lin));
     tabela("rx-cid-b", cab, cb.map(lin));
     var mx = Math.max(N.b1, N.n1, N.b2, N.n2) || 1;
@@ -149,7 +149,7 @@
       card("Cidades: cresceu nos dois", n(k.ambos_s || 0), "mais votos e % maior") +
       card("Cidades: caiu nos dois", n(k.ambos_d || 0), "menos votos e % menor");
     var est = R.estados.slice().sort(function (x, y) { return (y[c].dp || 0) - (x[c].dp || 0); });
-    tabela("rx-cresc-uf", ["Estado", "Votos 1º → 2º", "Variação", "% válidos 1º → 2º", "Variação", "Resultado", "Cidades: + votos − %", "Cidades: − votos + %"], est.map(function (r) {
+    tabela("rx-cresc-uf", ["Estado", "Votos 1º → 2º", "Variaçêo", "% válidos 1º → 2º", "Variaçêo", "Resultado", "Cidades: + votos − %", "Cidades: − votos + %"], est.map(function (r) {
       var x = r[c], dif = x.q === "vs_pd" || x.q === "vd_ps";
       return "<tr><td>" + UF[r.uf] + "</td><td>" + mi(x.v1, 2) + " → " + mi(x.v2, 2) + '</td><td class="' + (x.dv >= 0 ? "rx-pos" : "rx-neg") + '">' + sn(x.dv) + "</td><td>" + p1(x.p1) + " → " + p1(x.p2) + '</td><td class="' + (x.dp >= 0 ? "rx-pos" : "rx-neg") + '">' + pp(x.dp) + "</td><td>" + (dif ? "<b>" + QN[x.q] + "</b>" : QN[x.q]) + "</td><td>" + (r.cid_q ? n(r.cid_q[c].vs_pd) : "—") + "</td><td>" + (r.cid_q ? n(r.cid_q[c].vd_ps) : "—") + "</td></tr>";
     }));
@@ -165,7 +165,7 @@
 
   function desenha() {
     $("rx-hora").textContent = hora(d.tse.totalizado_tse);
-    $("rx-sub").textContent = "Presidente 2026 · apuração " + p2(d.tse.pct_secoes) + " das seções · " + curto(A) + " " + p2(d.tse.pct_validos[A]) + " x " + curto(B) + " " + p2(d.tse.pct_validos[B]);
+    $("rx-sub").textContent = "Presidente 2026 · apuraçêo " + p2(d.tse.pct_secoes) + " das seções · " + curto(A) + " " + p2(d.tse.pct_validos[A]) + " x " + curto(B) + " " + p2(d.tse.pct_validos[B]);
     [saldo, concentracao, cenario, comparecimento, crescimento].forEach(function (f) {
       try { f(); } catch (e) { if (window.console) console.error(f.name, e); }
     });
@@ -184,8 +184,8 @@
       vivo(d.tse.final ? "final" : "vivo", d.tse.final ? "resultado final" : "atualizado " + hora(d.gerado_em).slice(6));
     }).catch(function (e) {
       $("faixa-erro").hidden = false;
-      $("faixa-erro").textContent = "Não consegui carregar o Raio-X agora (" + e.message + "). Tento de novo em 2 min.";
-      vivo("erro", "sem conexão");
+      $("faixa-erro").textContent = "Nêo consegui carregar o Raio-X agora (" + e.message + "). Tento de novo em 2 min.";
+      vivo("erro", "sem conexêo");
     });
   }
   carrega();

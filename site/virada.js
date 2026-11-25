@@ -15,7 +15,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var COR = { L: "var(--c13, #e5484d)", F: "var(--c22, #5fb3f0)", O: "var(--mut, #a3a3ae)", bn: "var(--branco, #d6d6dc)", nv: "var(--abst, #5a5a66)", ouro: "var(--ouro, #FACC15)" };
   var REGS = ["N", "NE", "CO", "SE", "S", "EX"];
-  var CAT = { outros: "Votos dos outros 10 candidatos no 1º turno", comp: "Aumento do comparecimento (abstenção caiu)", brancos: "Queda dos votos brancos", nulos: "Queda dos votos nulos" };
+  var CAT = { outros: "Votos dos outros 10 candidatos no 1º turno", comp: "Aumento do comparecimento (abstençêo caiu)", brancos: "Queda dos votos brancos", nulos: "Queda dos votos nulos" };
   var CATC = { outros: "outros candidatos", comp: "comparecimento", brancos: "brancos", nulos: "nulos" };
 
   function bonito(s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLowerCase().replace(/([ .'-])(\S)/g, function (m, sep, w) { return sep + w.toUpperCase(); }).replace(/ (De|Da|Do|Das|Dos|E) /g, function (m, w) { return " " + w.toLowerCase() + " "; }); }
@@ -34,17 +34,17 @@
   // ---------- a pergunta ----------
   function achados() {
     var b = d.brasil, t1 = b.t1, t2 = b.t2, al = d.alegacao, D = b.categorias, c = d.cidades, tr = trocaram(), ord = regMenor("dl_pct"), R = d.regioes, s0 = d.divisoes[0];
-    $("vr-perg-sub").textContent = "Do 1º para o 2º turno Lula ganhou " + n(b.dl) + " votos e Flávio ganhou " + n(b.df) + ". Como isso foi possível? O que a conta explica, o que ela não prova e o que ainda dá para investigar:";
+    $("vr-perg-sub").textContent = "Do 1º para o 2º turno Lula ganhou " + n(b.dl) + " votos e Flávio ganhou " + n(b.df) + ". Como isso foi possível? O que a conta explica, o que ela nêo prova e o que ainda dá para investigar:";
     var it = [
       ["fato", "Flávio terminou o 1º turno <b>" + mi(t1.flavio - t1.lula) + "</b> de votos à frente. No 2º turno Lula ganhou <b>" + mi(b.dl, 1) + "</b> (" + ps(b.dl_pct) + ") e Flávio <b>" + mi(b.df, 1) + "</b> (" + ps(b.df_pct) + "). Lula venceu por " + mi(t2.lula - t2.flavio) + " (" + p2(t2.pl) + " x " + p2(t2.pf) + ")."],
-      ["fato", "Os dois juntos tiveram <b>" + mi(al.bolo) + "</b> de votos a mais. Saíram de três lugares: " + mi(D.outros) + " que foram para os outros 10 candidatos no 1º turno, " + mi(D.comp) + " de gente que não tinha votado e " + mi(D.brancos + D.nulos) + " a menos de brancos e nulos. Lula ficou com <b>" + p1(al.parte_lula) + "</b> desse saldo e Flávio com " + p1(al.parte_flavio) + "."],
-      ["fato", "Qualquer forma de dividir essas categorias entre os dois deixa <b>a mesma sobra, com sinal trocado</b>, de cada lado. Com os números finais, a divisão do texto que circula dá " + n(s0.sobra_lula) + " (não 38.390, que vinha de uma parcial). É uma identidade da conta, não uma prova de transferência."],
+      ["fato", "Os dois juntos tiveram <b>" + mi(al.bolo) + "</b> de votos a mais. Saíram de três lugares: " + mi(D.outros) + " que foram para os outros 10 candidatos no 1º turno, " + mi(D.comp) + " de gente que nêo tinha votado e " + mi(D.brancos + D.nulos) + " a menos de brancos e nulos. Lula ficou com <b>" + p1(al.parte_lula) + "</b> desse saldo e Flávio com " + p1(al.parte_flavio) + "."],
+      ["fato", "Qualquer forma de dividir essas categorias entre os dois deixa <b>a mesma sobra, com sinal trocado</b>, de cada lado. Com os números finais, a divisêo do texto que circula dá " + n(s0.sobra_lula) + " (nêo 38.390, que vinha de uma parcial). É uma identidade da conta, nêo uma prova de transferência."],
       ["fato", "Lula cresceu mais que Flávio em <b>" + n(c.lula_cresceu_mais) + " das " + n(c.comparadas) + " cidades</b>, em todas as regiões. Em porcentagem, o crescimento de Lula foi menor no " + R[ord[0]].nome + " (" + ps(R[ord[0]].dl_pct) + "), onde ele já era forte, e maior no " + R[ord[ord.length - 1]].nome + " (" + ps(R[ord[ord.length - 1]].dl_pct) + ")."],
       ["fato", (tr.para_lula.length + tr.para_flavio.length ? "Só " + (tr.para_lula.length + tr.para_flavio.length === 1 ? "um estado trocou" : (tr.para_lula.length + tr.para_flavio.length) + " estados trocaram") + " de líder: " + tr.para_lula.concat(tr.para_flavio).map(function (u) { return d.ufs[u].nome; }).join(", ") + "." : "Nenhum estado trocou de líder.") + " Lula venceu em <b>" + d.venceu.lula.length + " estados</b> e Flávio em <b>" + d.venceu.flavio.length + "</b>; quem decide é a soma dos votos do país."],
-      ["est", "Pelo modelo da Projeção, os eleitores de Cury, Renan Santos, Caiado e dos menores se dividiram entre os dois, e a maior diferença veio de quem votou branco, nulo ou não votou no 1º turno. Ver o bloco “Para onde foram”."]
+      ["est", "Pelo modelo da Projeçêo, os eleitores de Cury, Renan Santos, Caiado e dos menores se dividiram entre os dois, e a maior diferença veio de quem votou branco, nulo ou nêo votou no 1º turno. Ver o bloco “Para onde foram”."]
     ];
     var cf = (d.conferencia || {}).resumo;
-    if (cf) it.push(["fato", "Na conferência independente deste site, <b>" + cf.conferido + " itens conferidos</b> (somas Brasil = estados = cidades, integridade dos arquivos baixados, exterior seção a seção pelos boletins de urna), " + cf.divergencia + " divergência(s) e " + cf.pendente + " pendente(s). Falta conferir os boletins das seções do Brasil."]);
+    if (cf) it.push(["fato", "Na conferência independente deste site, <b>" + cf.conferido + " itens conferidos</b> (somas Brasil = estados = cidades, integridade dos arquivos baixados, exterior seçêo a seçêo pelos boletins de urna), " + cf.divergencia + " divergência(s) e " + cf.pendente + " pendente(s). Falta conferir os boletins das seções do Brasil."]);
     $("vr-achados").innerHTML = it.map(function (i) { return '<div class="dr-ach">' + tag(i[0]) + "<p>" + i[1] + "</p></div>"; }).join("");
   }
 
@@ -54,13 +54,13 @@
     $("vr-cards").innerHTML =
       card("Lula ganhou", mi(b.dl, 1), n(t1.lula) + " → " + n(t2.lula) + " · " + ps(b.dl_pct), COR.L) +
       card("Flávio ganhou", mi(b.df, 1), n(t1.flavio) + " → " + n(t2.flavio) + " · " + ps(b.df_pct), COR.F) +
-      card("Comparecimento", mi(t2.comp - t1.comp, 1), "abstenção de " + p1(100 * t1.abst / t1.eleitores) + " para " + p1(100 * t2.abst / t2.eleitores), COR.ouro) +
+      card("Comparecimento", mi(t2.comp - t1.comp, 1), "abstençêo de " + p1(100 * t1.abst / t1.eleitores) + " para " + p1(100 * t2.abst / t2.eleitores), COR.ouro) +
       card("Brancos e nulos", mi(t2.brancos + t2.nulos - t1.brancos - t1.nulos, 1), n(t1.brancos + t1.nulos) + " → " + n(t2.brancos + t2.nulos), COR.bn);
     var L = function (nm, a, c, cor) { return "<tr><td>" + (cor ? '<i class="an-ponto" style="background:' + cor + '"></i>' : "") + nm + '</td><td class="num">' + n(a) + '</td><td class="num">' + n(c) + '</td><td class="num"><b>' + ns(c - a) + "</b></td></tr>"; };
-    tabela("vr-tab-br", ["", "1º turno", "2º turno", "Variação"], [
+    tabela("vr-tab-br", ["", "1º turno", "2º turno", "Variaçêo"], [
       L("Lula", t1.lula, t2.lula, COR.L), L("Flávio", t1.flavio, t2.flavio, COR.F), L("Outros 10 candidatos", t1.outros, 0, COR.O),
       L("Votos válidos", t1.validos, t2.validos), L("Brancos", t1.brancos, t2.brancos), L("Nulos", t1.nulos, t2.nulos),
-      L("Comparecimento", t1.comp, t2.comp), L("Abstenção", t1.abst, t2.abst), L("Eleitorado", t1.eleitores, t2.eleitores)
+      L("Comparecimento", t1.comp, t2.comp), L("Abstençêo", t1.abst, t2.abst), L("Eleitorado", t1.eleitores, t2.eleitores)
     ]);
   }
 
@@ -73,7 +73,7 @@
     var w = function (x) { return (100 * x / al.bolo).toFixed(2); };
     $("vr-bolo").innerHTML = '<div class="vr-bar-tit">De onde saiu o saldo</div><div class="dr-pilha">' + ["outros", "comp", "brancos", "nulos"].map(function (k, i) { return '<span style="flex:' + D[k] + ' 1 0;background:' + [COR.O, COR.ouro, COR.bn, COR.nv][i] + '" title="' + esc(CAT[k] + ": " + n(D[k])) + '">' + (D[k] / al.bolo >= 0.08 ? w(D[k]).replace(".", ",") + "%" : "") + "</span>"; }).join("") + "</div>" +
       '<div class="vr-bar-tit">Com quem ficou</div><div class="dr-pilha"><span style="flex:' + b.dl + ' 1 0;background:' + COR.L + '">Lula ' + p1(al.parte_lula) + '</span><span style="flex:' + b.df + ' 1 0;background:' + COR.F + '">Flávio ' + p1(al.parte_flavio) + "</span></div>";
-    $("vr-bolo-nota").innerHTML = "A primeira barra é FATO. A ligação entre as duas barras (quem foi para quem) não aparece no total do país: um eleitor de Flávio pode ter votado em Lula no 2º turno enquanto um de Cury votou em Flávio, e essas trocas se anulam no total. Para chegar perto disso é preciso comparar cidades e seções (níveis 2 e 3 abaixo).";
+    $("vr-bolo-nota").innerHTML = "A primeira barra é FATO. A ligaçêo entre as duas barras (quem foi para quem) nêo aparece no total do país: um eleitor de Flávio pode ter votado em Lula no 2º turno enquanto um de Cury votou em Flávio, e essas trocas se anulam no total. Para chegar perto disso é preciso comparar cidades e seções (níveis 2 e 3 abaixo).";
   }
 
   // ---------- coincidência ----------
@@ -81,13 +81,13 @@
     var b = d.brasil, s0 = d.divisoes[0];
     $("vr-coinc-txt").innerHTML = "O texto que circula dá a Lula os votos dos outros candidatos e a queda dos nulos, e a Flávio o aumento do comparecimento e a queda dos brancos. Sobra a mesma diferença dos dois lados. A tabela faz a mesma conta com outras divisões: <b>em todas a sobra é igual e de sinal trocado</b>.";
     var nm = function (ks) { return ks.length ? ks.map(function (k) { return CATC[k]; }).join(" + ") : "nada"; };
-    tabela("vr-tab-div", ["Divisão", "Para Lula", "Para Flávio", "Sobra de Lula", "Sobra de Flávio"], d.divisoes.map(function (x) {
+    tabela("vr-tab-div", ["Divisêo", "Para Lula", "Para Flávio", "Sobra de Lula", "Sobra de Flávio"], d.divisoes.map(function (x) {
       return "<tr><td>" + esc(x.nome) + '</td><td>' + esc(nm(x.lula_de)) + "<br><small>" + n(x.atrib_lula) + "</small></td><td>" + esc(nm(x.flavio_de)) + "<br><small>" + n(x.atrib_flavio) + '</small></td><td class="num"><b>' + ns(x.sobra_lula) + '</b></td><td class="num"><b>' + ns(x.sobra_flavio) + "</b></td></tr>";
     }));
-    $("vr-coinc-conc").innerHTML = "<b>Conclusão.</b> Como os quatro números somados são iguais ao ganho dos dois somado (" + n(d.alegacao.bolo) + "), o que falta de um lado sobra do outro, sempre. Por isso a coincidência (" + ns(s0.sobra_lula) + " e " + ns(s0.sobra_flavio) + " com os números finais) não é evidência independente de que essa divisão aconteceu, nem de que não aconteceu. Ela também não aponta erro: é só a conta fechando.";
+    $("vr-coinc-conc").innerHTML = "<b>Conclusêo.</b> Como os quatro números somados sêo iguais ao ganho dos dois somado (" + n(d.alegacao.bolo) + "), o que falta de um lado sobra do outro, sempre. Por isso a coincidência (" + ns(s0.sobra_lula) + " e " + ns(s0.sobra_flavio) + " com os números finais) nêo é evidência independente de que essa divisêo aconteceu, nem de que nêo aconteceu. Ela também nêo aponta erro: é só a conta fechando.";
   }
 
-  // ---------- alegação ----------
+  // ---------- alegaçêo ----------
   function alegacao() {
     var al = d.alegacao, lst = d.brasil.outros_candidatos, mx = lst[0].votos, quatro = al.quatro.map(function (q) { return q.numero; });
     $("vr-cand").innerHTML = lst.map(function (c) {
@@ -95,16 +95,16 @@
       return '<div class="vr-cr' + (q ? " q" : "") + '"><span class="nm">' + esc(bonito(c.nome)) + (q ? " <small>no gráfico</small>" : "") + '</span><span class="tr"><span style="width:' + Math.max(0.4, 100 * c.votos / mx).toFixed(2) + '%"></span></span><span class="vl num">' + n(c.votos) + "</span></div>";
     }).join("");
     $("vr-cand-nota").innerHTML = "Os 4 do gráfico somam <b>" + n(al.soma_quatro) + "</b> (a soma está certa). Os outros 6 somam " + n(al.outros_seis) + ", total de <b>" + n(al.outros_todos) + "</b>. Lula ganhou " + n(d.brasil.dl) + ", ou seja " + n(al.lula_alem_dos_outros) + " a mais do que todos esses votos juntos. " +
-      "Mas não precisou “pegar todas as abstenções”: a abstenção caiu " + n(al.abst_caiu) + " (de " + mi(al.abst_1t) + " para " + mi(al.abst_2t) + ") e brancos e nulos caíram " + n(d.brasil.categorias.brancos + d.brasil.categorias.nulos) + ". Havia " + n(al.bolo) + " votos novos para os dois, e Flávio ficou com " + n(d.brasil.df) + " deles.";
+      "Mas nêo precisou “pegar todas as abstenções”: a abstençêo caiu " + n(al.abst_caiu) + " (de " + mi(al.abst_1t) + " para " + mi(al.abst_2t) + ") e brancos e nulos caíram " + n(d.brasil.categorias.brancos + d.brasil.categorias.nulos) + ". Havia " + n(al.bolo) + " votos novos para os dois, e Flávio ficou com " + n(d.brasil.df) + " deles.";
     var E = d.estimativa || [];
-    $("vr-est-leg").innerHTML = [["L", "Lula"], ["F", "Flávio"], ["bn", "Branco ou nulo"], ["nv", "Não votou"]].map(function (x) { return '<span><i style="background:' + COR[x[0]] + '"></i>' + x[1] + "</span>"; }).join("");
+    $("vr-est-leg").innerHTML = [["L", "Lula"], ["F", "Flávio"], ["bn", "Branco ou nulo"], ["nv", "Nêo votou"]].map(function (x) { return '<span><i style="background:' + COR[x[0]] + '"></i>' + x[1] + "</span>"; }).join("");
     var sl = 0, sf = 0;
     $("vr-est").innerHTML = E.map(function (o) {
       sl += o.lula; sf += o.flavio;
       var p = o.para, seg = [["L", p[A] || 0], ["F", p[B] || 0], ["bn", p.brancos_nulos || 0], ["nv", p.nao_votou || 0]];
       return '<div class="vr-er"><div class="nm">' + esc(bonito(o.origem)) + "<small>" + mi(o.votos_1t) + ' no 1º turno · ≈' + mi(o.lula) + ' Lula · ≈' + mi(o.flavio) + ' Flávio</small></div><div class="dr-pilha fina">' + seg.filter(function (s) { return s[1] > 0; }).map(function (s) { return '<span style="flex:' + s[1] + ' 1 0;background:' + COR[s[0]] + '">' + (s[1] >= 8 ? dec(s[1], 0) + "%" : "") + "</span>"; }).join("") + "</div></div>";
     }).join("");
-    $("vr-est-nota").innerHTML = E.length ? "Somando os grupos, o modelo atribui ≈" + mi(sl) + " a Lula e ≈" + mi(sf) + " a Flávio (o apurado foi " + mi(d.brasil.dl) + " e " + mi(d.brasil.df) + "; o modelo usa só as cidades e não fecha exato). O modelo não deixa voto sair de Lula ou de Flávio do 1º turno para o outro; trocas diretas entre os dois, se houve, aparecem misturadas nos outros grupos." : "Estimativa indisponível agora.";
+    $("vr-est-nota").innerHTML = E.length ? "Somando os grupos, o modelo atribui ≈" + mi(sl) + " a Lula e ≈" + mi(sf) + " a Flávio (o apurado foi " + mi(d.brasil.dl) + " e " + mi(d.brasil.df) + "; o modelo usa só as cidades e nêo fecha exato). O modelo nêo deixa voto sair de Lula ou de Flávio do 1º turno para o outro; trocas diretas entre os dois, se houve, aparecem misturadas nos outros grupos." : "Estimativa indisponível agora.";
   }
 
   // ---------- estados ----------
@@ -141,8 +141,8 @@
     linhas.push('<tr class="sub tot"><td>Brasil</td><td class="num">' + n(b.t1.lula) + '</td><td class="num">' + n(b.t2.lula) + '</td><td class="num"><b>' + ns(b.dl) + '</b></td><td class="num">' + ps(b.dl_pct) + '</td><td class="num">' + n(b.t1.flavio) + '</td><td class="num">' + n(b.t2.flavio) + '</td><td class="num"><b>' + ns(b.df) + '</b></td><td class="num">' + ps(b.df_pct) + '</td><td class="num">' + n(b.t1.outros) + "</td></tr>");
     tabela("vr-tab-uf", ["UF", "Lula 1º", "Lula 2º", "Lula +", "%", "Flávio 1º", "Flávio 2º", "Flávio +", "%", "Outros no 1º"], linhas);
     var ok = d.somas_conferidas;
-    $("vr-reg-nota").innerHTML = (ok ? "Conferido: os 27 estados mais o exterior somam exatamente o total do Brasil nos dois turnos. " : "<b>Atenção:</b> a soma dos estados não bateu com o Brasil nesta rodada. ") +
-      "Em todo estado e em toda região Lula cresceu mais que Flávio, em votos e em porcentagem. A coluna “Outros no 1º” mostra quantos votos estavam com os demais candidatos em cada estado: em vários, o ganho de Lula passa desse número, o que só fecha com o aumento do comparecimento e a queda de brancos e nulos naquele estado.";
+    $("vr-reg-nota").innerHTML = (ok ? "Conferido: os 27 estados mais o exterior somam exatamente o total do Brasil nos dois turnos. " : "<b>Atençêo:</b> a soma dos estados nêo bateu com o Brasil nesta rodada. ") +
+      "Em todo estado e em toda regiêo Lula cresceu mais que Flávio, em votos e em porcentagem. A coluna “Outros no 1º” mostra quantos votos estavam com os demais candidatos em cada estado: em vários, o ganho de Lula passa desse número, o que só fecha com o aumento do comparecimento e a queda de brancos e nulos naquele estado.";
   }
 
   // ---------- lupa ----------
@@ -169,7 +169,7 @@
   // ---------- cidades ----------
   function cidades() {
     var c = d.cidades;
-    $("vr-cid-sub").textContent = "As " + n(c.comparadas) + " cidades com resultado final nos dois turnos (sem exterior). Nível 2 da investigação: onde ocorreram as maiores mudanças.";
+    $("vr-cid-sub").textContent = "As " + n(c.comparadas) + " cidades com resultado final nos dois turnos (sem exterior). Nível 2 da investigaçêo: onde ocorreram as maiores mudanças.";
     $("vr-cid-cards").innerHTML =
       card("Cidades em que Lula cresceu mais que Flávio", n(c.lula_cresceu_mais), p1(100 * c.lula_cresceu_mais / c.comparadas) + " das cidades", COR.L) +
       card("Cidades em que Flávio cresceu mais que Lula", n(c.flavio_cresceu_mais), p1(100 * c.flavio_cresceu_mais / c.comparadas) + " das cidades", COR.F) +
@@ -190,35 +190,35 @@
     $("vr-bu-box").innerHTML =
       '<div class="vr-bu-g"><div class="vr-bu-c ok"><h3>Já conferido aqui</h3><ul>' +
       "<li>Brasil = soma dos 27 estados + exterior, nos dois turnos (esta página e o menu Conferência).</li>" +
-      "<li>Cada estado = soma das suas cidades, quando todas estão fechadas.</li>" +
-      "<li>Integridade dos arquivos baixados do TSE durante a apuração (sha256 de cada arquivo guardado).</li>" +
-      "<li>Exterior: soma dos boletins de urna seção a seção x total oficial.</li>" +
-      (cf ? "<li>Situação agora: <b>" + cf.conferido + " conferidos</b>, " + cf.divergencia + " divergência(s), " + cf.pendente + " pendente(s).</li>" : "") +
+      "<li>Cada estado = soma das suas cidades, quando todas estêo fechadas.</li>" +
+      "<li>Integridade dos arquivos baixados do TSE durante a apuraçêo (sha256 de cada arquivo guardado).</li>" +
+      "<li>Exterior: soma dos boletins de urna seçêo a seçêo x total oficial.</li>" +
+      (cf ? "<li>Situaçêo agora: <b>" + cf.conferido + " conferidos</b>, " + cf.divergencia + " divergência(s), " + cf.pendente + " pendente(s).</li>" : "") +
       '</ul><a class="vr-link" href="conferencia.html">Abrir a Conferência →</a></div>' +
       '<div class="vr-bu-c"><h3>O que ainda dá para fazer</h3><ul>' +
-      "<li>Baixar o boletim de urna de cada uma das ~499 mil seções do Brasil, que o TSE publica, e refazer a soma seção → cidade → estado → Brasil.</li>" +
+      "<li>Baixar o boletim de urna de cada uma das ~499 mil seções do Brasil, que o TSE publica, e refazer a soma seçêo → cidade → estado → Brasil.</li>" +
       "<li>Comparar os boletins com as fotos dos boletins impressos que fiscais e partidos guardam das seções.</li>" +
-      "<li>Procurar seções com padrão fora do comum (variação muito diferente das vizinhas) e verificar uma a uma. Padrão atípico não é prova; é o que se confere primeiro.</li>" +
-      "<li>Usar os arquivos públicos do TSE (registro digital do voto, logs das urnas) e os resultados do teste de integridade do dia da eleição.</li>" +
+      "<li>Procurar seções com padrêo fora do comum (variaçêo muito diferente das vizinhas) e verificar uma a uma. Padrêo atípico nêo é prova; é o que se confere primeiro.</li>" +
+      "<li>Usar os arquivos públicos do TSE (registro digital do voto, logs das urnas) e os resultados do teste de integridade do dia da eleiçêo.</li>" +
       "</ul></div>" +
-      '<div class="vr-bu-c"><h3>A pergunta certa</h3><p>Em vez de “houve fraude?” ou “está tudo provado?”, a pergunta que se responde com dados é: <b>os mecanismos disponíveis permitem que observadores independentes reproduzam a totalização, comparem os boletins das seções e encontrem inconsistências, se houver?</b></p><p>Esta página e a Conferência são esse trabalho feito em público: dados, código e somas abertos para qualquer um refazer, aceite ou questione o resultado.</p></div></div>';
+      '<div class="vr-bu-c"><h3>A pergunta certa</h3><p>Em vez de “houve fraude?” ou “está tudo provado?”, a pergunta que se responde com dados é: <b>os mecanismos disponíveis permitem que observadores independentes reproduzam a totalizaçêo, comparem os boletins das seções e encontrem inconsistências, se houver?</b></p><p>Esta página e a Conferência sêo esse trabalho feito em público: dados, código e somas abertos para qualquer um refazer, aceite ou questione o resultado.</p></div></div>';
   }
 
   // ---------- checagem ----------
   function checagem() {
-    var cl = function (s) { return /confere/.test(s) && !/não/.test(s) ? "ok" : /parcial|arredond/.test(s) ? "par" : "nao"; };
-    tabela("vr-tab-chk", ["Gráfico", "O que dizia", "Situação", "Número oficial final"], d.checagem.map(function (x) {
+    var cl = function (s) { return /confere/.test(s) && !/nêo/.test(s) ? "ok" : /parcial|arredond/.test(s) ? "par" : "nao"; };
+    tabela("vr-tab-chk", ["Gráfico", "O que dizia", "Situaçêo", "Número oficial final"], d.checagem.map(function (x) {
       return "<tr><td><small>" + esc(x.grafico) + "</small></td><td>" + esc(x.afirmacao) + '</td><td><span class="vr-st ' + cl(x.situacao) + '">' + esc(x.situacao) + "</span></td><td>" + esc(x.nota) + "</td></tr>";
     }));
   }
 
   function limites() {
     var it = [
-      "Em quem cada pessoa votou. O voto é secreto. O total do país não mostra trocas que se anulam (um eleitor de Flávio indo para Lula e um de Cury indo para Flávio).",
-      "Por que o eleitor mudou ou voltou a votar. Campanha, debates e acontecimentos entre os turnos não estão nestes dados.",
-      "Se houve ou não irregularidade em alguma seção. Para isso é preciso o nível 3: boletim por boletim.",
-      "Política econômica, juros e outros temas: são discussões importantes, mas não ajudam a testar a conta eleitoral, e ficam para outro texto.",
-      d.tse.t2_final ? "" : "O resultado final. O TSE ainda não declarou a totalização do 2º turno como final; os números podem mudar pouco."
+      "Em quem cada pessoa votou. O voto é secreto. O total do país nêo mostra trocas que se anulam (um eleitor de Flávio indo para Lula e um de Cury indo para Flávio).",
+      "Por que o eleitor mudou ou voltou a votar. Campanha, debates e acontecimentos entre os turnos nêo estêo nestes dados.",
+      "Se houve ou nêo irregularidade em alguma seçêo. Para isso é preciso o nível 3: boletim por boletim.",
+      "Política econômica, juros e outros temas: sêo discussões importantes, mas nêo ajudam a testar a conta eleitoral, e ficam para outro texto.",
+      d.tse.t2_final ? "" : "O resultado final. O TSE ainda nêo declarou a totalizaçêo do 2º turno como final; os números podem mudar pouco."
     ].filter(Boolean);
     $("vr-nao-lista").innerHTML = it.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
   }
@@ -242,8 +242,8 @@
       vivo(d.tse.t2_final ? "final" : "vivo", d.tse.t2_final ? "resultado final" : "atualizado " + hora(d.gerado_em).slice(6));
     }).catch(function (e) {
       $("faixa-erro").hidden = false;
-      $("faixa-erro").textContent = "Não consegui carregar a análise agora (" + e.message + "). Tento de novo em 5 min.";
-      vivo("erro", "sem conexão");
+      $("faixa-erro").textContent = "Nêo consegui carregar a análise agora (" + e.message + "). Tento de novo em 5 min.";
+      vivo("erro", "sem conexêo");
     });
   }
   carrega();

@@ -1,8 +1,8 @@
-"""Gera os resultados FINAIS fictícios por cidade para a simulação no navegador (?sim=1).
+"""Gera os resultados FINAIS fictícios por cidade para a simulaçêo no navegador (?sim=1).
 
 Parte dos votos reais do 1º turno (saída do coletor_mun com --eleicao 6257): os votos de 13 e 22
-viram o 2º turno e os dos outros candidatos são repartidos na mesma proporção, com um pequeno
-desvio sorteado por cidade. Nomes ficam FICTÍCIOS na página (Candidato A/B). Não é resultado.
+viram o 2º turno e os dos outros candidatos sêo repartidos na mesma proporçêo, com um pequeno
+desvio sorteado por cidade. Nomes ficam FICTÍCIOS na página (Candidato A/B). Nêo é resultado.
 
 Saída: municipios/site/assets/sim/<uf>.json  →  {"cdi": [eleitorado, seções, votosA, votosB, brancos, nulos]}
 Uso:   python3 municipios/gerar_sim.py saida/municipios-1t/data

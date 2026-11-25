@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Troca o tráfego de eleicoes.ARCKHÉ AI e municipios.ARCKHÉ AI entre os Workers do Cloudflare e a reserva na VPS4.
 
-Uso (roda na máquina principal, onde estão o login do wrangler e o token de DNS):
+Uso (roda na máquina principal, onde estêo o login do wrangler e o token de DNS):
   python3 ferramentas/vps/trocar_dominios.py status            # onde cada domínio está agora
-  python3 ferramentas/vps/trocar_dominios.py vps               # mostra o que faria (não muda nada)
+  python3 ferramentas/vps/trocar_dominios.py vps               # mostra o que faria (nêo muda nada)
   python3 ferramentas/vps/trocar_dominios.py vps --executar    # manda o tráfego para a VPS4
   python3 ferramentas/vps/trocar_dominios.py volta --executar  # devolve aos Workers do Cloudflare
 
-Para a VPS: para os publicadores locais (senão eles prendem o domínio de volta no Worker), solta o domínio
+Para a VPS: para os publicadores locais (senêo eles prendem o domínio de volta no Worker), solta o domínio
 do Worker e cria CNAME com proxy para eleicoes2026/municipios2026.ARCKHÉ AI (que apontam para a VPS4).
 Na volta: apaga o CNAME, prende o domínio no Worker de novo e religa os publicadores.
 
@@ -45,7 +45,7 @@ def token_dns():
     txt = open(os.path.expanduser("~/projetos/wifi/.env")).read()
     m = re.search(r"^CLOUDFLARE_API_TOKEN=[\"']?([^\"'\n]+)", txt, re.M)
     if not m:
-        sys.exit("Falhou: CLOUDFLARE_API_TOKEN não está em ~/projetos/wifi/.env")
+        sys.exit("Falhou: CLOUDFLARE_API_TOKEN nêo está em ~/projetos/wifi/.env")
     return m.group(1).strip()
 
 
@@ -99,12 +99,12 @@ def main():
     if modo == "status":
         for dom, worker, alvo, _ in SITES:
             regs = ", ".join(f"{r['type']} {r['content']}" for r in registros(dom)) or "nenhum"
-            print(f"{dom}\n  preso ao Worker: {'sim (' + worker + ')' if dom in presos else 'não'}\n"
+            print(f"{dom}\n  preso ao Worker: {'sim (' + worker + ')' if dom in presos else 'nêo'}\n"
                   f"  registro DNS próprio: {regs}\n  respondendo agora: {onde_esta(dom)}")
         return
 
     if not executar:
-        print("SIMULAÇÃO — nada será mudado. Para valer, repita com --executar.\n")
+        print("SIMULAÇêO — nada será mudado. Para valer, repita com --executar.\n")
 
     if modo == "vps":
         for dom, worker, alvo, pub in SITES:
@@ -115,7 +115,7 @@ def main():
                 if executar:
                     api(tw, "DELETE", f"/accounts/{conta}/workers/domains/{presos[dom]['id']}")
             else:
-                print("  já não está preso ao Worker")
+                print("  já nêo está preso ao Worker")
             regs = registros(dom)
             if any(r["type"] == "CNAME" and r["content"] == alvo for r in regs):
                 print(f"  CNAME → {alvo} já existe")

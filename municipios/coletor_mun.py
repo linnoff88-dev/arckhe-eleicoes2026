@@ -1,22 +1,22 @@
 """Coletor de MUNICÍPIOS do TSE — sistema à parte do painel oficial.
 
-Roda separado do coletor oficial (coleta/coletor.py) e não lê nada do que ele grava.
+Roda separado do coletor oficial (coleta/coletor.py) e nêo lê nada do que ele grava.
 Reaproveita só o leitor do formato do TSE e as conferências (coleta/nucleo.py).
 
-Ciclo (a cada --intervalo s, padrão 15):
+Ciclo (a cada --intervalo s, padrêo 15):
   1. Pede os 27 índices por estado (dados/<uf>/<uf>-e<ele>-ab.json) com ETag (só o que mudou).
-     Cada índice diz, por cidade: hora da totalização, seções apuradas e eleitorado.
-  2. Cidade com apuração nova vira "pendente". Cidade ainda com 0 seções não é baixada
+     Cada índice diz, por cidade: hora da totalizaçêo, seções apuradas e eleitorado.
+  2. Cidade com apuraçêo nova vira "pendente". Cidade ainda com 0 seções nêo é baixada
      (o índice já diz tudo: cinza no mapa).
   3. Baixa no máximo --max-por-ciclo cidades por ciclo, em --paralelo conexões: primeiro as que
      esperam há mais tempo e, entre as que entraram juntas, as de MAIOR eleitorado. O resto fica
-     para o próximo ciclo (uma cidade que muda de novo enquanto espera não perde o lugar).
+     para o próximo ciclo (uma cidade que muda de novo enquanto espera nêo perde o lugar).
   4. Cada cidade passa pelas mesmas regras do contrato (nucleo.conferir). Cidade com problema
      fica travada com o último valor bom; o estado e as outras cidades seguem.
-     Liberar à mão: crie <saida>/aceitar/<código TSE da cidade> (vale 1 vez).
+     Liberar à mêo: crie <saida>/aceitar/<código TSE da cidade> (vale 1 vez).
   5. Grava UM arquivo por estado com todas as cidades (versões imutáveis) e o manifesto por último.
 
-Soma das cidades ≠ estado: só aviso (os arquivos do TSE não saem juntos).
+Soma das cidades ≠ estado: só aviso (os arquivos do TSE nêo saem juntos).
 
 Uso:
   python3 municipios/coletor_mun.py --saida saida/municipios                    # 2º turno
@@ -68,14 +68,14 @@ class ColetorMun:
         self.paralelo = a.paralelo
         self.ufs = [u.lower() for u in a.ufs] if a.ufs else list(N.UFS)
         self.simulacao = a.simulacao
-        self.a_versao_inicial = a.versao_inicial  # outra máquina (reserva) começa noutra faixa: arquivos imutáveis não colidem
+        self.a_versao_inicial = a.versao_inicial  # outra máquina (reserva) começa noutra faixa: arquivos imutáveis nêo colidem
         os.makedirs(self.dados, exist_ok=True)
         self.est_arq = os.path.join(self.saida, "coletor-estado.json")
         try:
             self.est = json.load(open(self.est_arq))
         except (FileNotFoundError, json.JSONDecodeError):
             self.est = {"etag_ab": {}, "mun": {}, "uf": {}, "versao": a.versao_inicial}
-        # as pendências não ficam salvas: depois de reiniciar, relê os 27 índices inteiros
+        # as pendências nêo ficam salvas: depois de reiniciar, relê os 27 índices inteiros
         # (sem ETag) para remontar a fila. Custa ~27 pedidos pequenos.
         self.est["etag_ab"] = {}
         self.cidades = {}      # uf -> cd -> registro (o que vai no arquivo)
@@ -107,7 +107,7 @@ class ColetorMun:
                 st, corpo, _, _ = http_get(url_cm())
                 json.loads(corpo)
                 open(arq, "wb").write(corpo)
-            except Exception as e:  # noqa: BLE001 — sem a lista não dá para começar: tenta de novo
+            except Exception as e:  # noqa: BLE001 — sem a lista nêo dá para começar: tenta de novo
                 self.log("ERRO", erro=f"lista de municípios: {type(e).__name__}: {e}", seguidos=1)
                 time.sleep(15)
         cm = json.load(open(arq))
@@ -130,7 +130,7 @@ class ColetorMun:
             self.est["candidatos_base"] = [{"numero": c["n"], "nome_urna": c.get("nmu", c["nm"]), "partido": sg}
                                            for c, sg in N.candidatos_tse(json.loads(corpo))]
         except Exception as e:  # noqa: BLE001 — sem isso a legenda só espera a 1ª cidade
-            self.log("AVISO", msg="não leu os candidatos do arquivo do Brasil", erro=f"{type(e).__name__}: {e}")
+            self.log("AVISO", msg="nêo leu os candidatos do arquivo do Brasil", erro=f"{type(e).__name__}: {e}")
 
     def carrega_publicado(self):
         """Depois de reiniciar: volta com o último arquivo publicado de cada estado."""
@@ -173,7 +173,7 @@ class ColetorMun:
 
     def aplica_indice(self, uf, ab):
         if ab.get("ele") != N.ELEICAO["eleicao"]:
-            raise N.Bloqueio(f"índice de {uf} é de outra eleição: {ab.get('ele')}")
+            raise N.Bloqueio(f"índice de {uf} é de outra eleiçêo: {ab.get('ele')}")
         for item in ab.get("abr", []):
             s, e = item.get("s", {}), item.get("e", {})
             if item.get("tpabr") == "uf":
@@ -189,7 +189,7 @@ class ColetorMun:
             if r is None:
                 continue
             te = N._i(e.get("te"))
-            # eleitorado e seções do índice só valem enquanto a cidade não tem arquivo:
+            # eleitorado e seções do índice só valem enquanto a cidade nêo tem arquivo:
             # depois, quem manda é o arquivo da cidade (o índice pode ser preliminar)
             if r["st"] == 0 and not r["tv"] and (r["te"] != te or r["ts"] != N._i(s.get("ts"))):
                 r["te"], r["ts"] = te, N._i(s.get("ts"))
@@ -198,7 +198,7 @@ class ColetorMun:
             info = self.est["mun"].setdefault(cd, {})
             if N._i(s.get("st")) == 0 and not item.get("dt"):
                 self.pendentes.pop(cd, None)
-                continue  # nada apurado ainda: cinza, não precisa baixar
+                continue  # nada apurado ainda: cinza, nêo precisa baixar
             if info.get("chave_ab") == k:
                 self.pendentes.pop(cd, None)
                 continue
@@ -241,8 +241,8 @@ class ColetorMun:
         if st != 304:
             info["etag"] = etag
         if sha and sha == info.get("sha"):
-            # mesmo arquivo que já publicamos. Se ele já é tão novo quanto o índice (o TSE só
-            # atualizou o índice), está resolvido; senão o CDN ainda manda a cópia velha: espera.
+            # mesmo arquivo que já publicamos. Se ele já é têo novo quanto o índice (o TSE só
+            # atualizou o índice), está resolvido; senêo o CDN ainda manda a cópia velha: espera.
             h_pub = datetime.fromisoformat(info["hora_pub"]) if info.get("hora_pub") else None
             if (h_pub and p["hora"] and h_pub >= p["hora"]) or p["tent"] >= 8:
                 info["chave_ab"] = p["chave"]
@@ -269,7 +269,7 @@ class ColetorMun:
         problemas = N.conferir(raw, res, anterior)
         liberar = os.path.join(self.saida, "aceitar", cd)
         if problemas and os.path.exists(liberar):
-            self.log("AVISO", cd=cd, nm=r["nm"], msg="liberado à mão (arquivo aceitar)", problemas=problemas)
+            self.log("AVISO", cd=cd, nm=r["nm"], msg="liberado à mêo (arquivo aceitar)", problemas=problemas)
             os.remove(liberar)
             problemas = []
         if problemas:
@@ -331,7 +331,7 @@ class ColetorMun:
             self.publica()
         self.ultimo_ok = N.agora()
 
-    # ---------- publicação ----------
+    # ---------- publicaçêo ----------
     def arquivo_uf(self, uf):
         cid = self.cidades[uf]
         cands = list(self.est["uf"].get(uf, {}).get("candidatos", []))
@@ -364,7 +364,7 @@ class ColetorMun:
         }
 
     def historico(self, uf, d):
-        """Um ponto por versão com votos novos: % de seções do estado e % dos válidos de cada um."""
+        """Um ponto por versêo com votos novos: % de seções do estado e % dos válidos de cada um."""
         arq = os.path.join(self.dados, "historico", uf + ".json")
         try:
             h = json.load(open(arq))
@@ -408,7 +408,7 @@ class ColetorMun:
             "schema": 1, "tipo": "manifesto_municipios", "versao": self.est["versao"], "publicado_em": N.agora(),
             "eleicao": dict(N.ELEICAO),
             "fonte": ({"tipo": "simulacao", "orgao": "TSE falso (teste local)", "base": N.BASE_TSE,
-                       "nota": "Simulação com nomes fictícios e números inventados a partir do 1º turno. Não é resultado."}
+                       "nota": "Simulaçêo com nomes fictícios e números inventados a partir do 1º turno. Nêo é resultado."}
                       if self.simulacao else {"tipo": "oficial", "orgao": "TSE", "base": N.BASE_TSE}),
             "ufs": {uf: {"versao": i["versao"], "arquivo": i["arquivo"],
                          "cidades": i["resumo"]["cidades"], "iniciadas": i["resumo"]["iniciadas"],
@@ -448,14 +448,14 @@ def main():
     ap.add_argument("--turno", type=int, default=2)
     ap.add_argument("--pleito", default="3221")
     ap.add_argument("--ciclo", default="ele2026")
-    ap.add_argument("--n-cand", type=int, default=2, help="0 = não confere a quantidade")
+    ap.add_argument("--n-cand", type=int, default=2, help="0 = nêo confere a quantidade")
     ap.add_argument("--base", help="outra origem (teste com TSE falso local)")
     ap.add_argument("--max-por-ciclo", type=int, default=300, help="cidades baixadas por ciclo, no máximo")
     ap.add_argument("--paralelo", type=int, default=8, help="conexões ao mesmo tempo")
     ap.add_argument("--ufs", nargs="*", help="só estas UFs (teste)")
-    ap.add_argument("--simulacao", action="store_true", help="marca os dados como SIMULAÇÃO (TSE falso)")
+    ap.add_argument("--simulacao", action="store_true", help="marca os dados como SIMULAÇêO (TSE falso)")
     ap.add_argument("--uma-vez", action="store_true")
-    ap.add_argument("--versao-inicial", type=int, default=0, help="primeira versão menos 1 (reserva na VPS: 500000)")
+    ap.add_argument("--versao-inicial", type=int, default=0, help="primeira versêo menos 1 (reserva na VPS: 500000)")
     a = ap.parse_args()
     N.configurar(a.eleicao, a.turno, a.ciclo, a.pleito, a.n_cand, a.base)
     ColetorMun(a).rodar(a.uma_vez)

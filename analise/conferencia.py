@@ -2,14 +2,14 @@
 """Conferência independente dos resultados (fase inicial) -> saida/oficial/data/conferencia.json
 
 Lê só arquivos locais (nada de rede):
-  1. Conciliação das somas: Brasil = 27 UFs + exterior (arquivos mais recentes e momentos da noite guardados
-     em bruto/), e cada UF = soma das suas cidades (2º turno), quando todas as cidades e a UF estão fechadas.
+  1. Conciliaçêo das somas: Brasil = 27 UFs + exterior (arquivos mais recentes e momentos da noite guardados
+     em bruto/), e cada UF = soma das suas cidades (2º turno), quando todas as cidades e a UF estêo fechadas.
   2. Integridade da coleta: sha256 de cada arquivo bruto guardado x nome; log x disco; bloqueios do coletor.
   3. Exterior: soma dos boletins de urna (exterior.json) x total oficial do TSE (abrangência zz).
-  4. Auditoria da Projeção ARCKHÉ: histórico da noite x resultado apurado.
+  4. Auditoria da Projeçêo ARCKHÉ: histórico da noite x resultado apurado.
 
-Classificação de cada item: conferido / pendente / divergencia / insuficiente.
-Um padrão atípico não é prova de nada; diferença entre arquivos de horários diferentes é esperada.
+Classificaçêo de cada item: conferido / pendente / divergencia / insuficiente.
+Um padrêo atípico nêo é prova de nada; diferença entre arquivos de horários diferentes é esperada.
 
   python3 analise/conferencia.py
 """
@@ -37,13 +37,13 @@ A, B = "13", "22"
 VERSAO = "1.0"
 
 NOMES = {"ac": "Acre", "al": "Alagoas", "am": "Amazonas", "ap": "Amapá", "ba": "Bahia", "ce": "Ceará",
-         "df": "Distrito Federal", "es": "Espírito Santo", "go": "Goiás", "ma": "Maranhão", "mg": "Minas Gerais",
+         "df": "Distrito Federal", "es": "Espírito Santo", "go": "Goiás", "ma": "Maranhêo", "mg": "Minas Gerais",
          "ms": "Mato Grosso do Sul", "mt": "Mato Grosso", "pa": "Pará", "pb": "Paraíba", "pe": "Pernambuco",
          "pi": "Piauí", "pr": "Paraná", "rj": "Rio de Janeiro", "rn": "Rio Grande do Norte", "ro": "Rondônia",
-         "rr": "Roraima", "rs": "Rio Grande do Sul", "sc": "Santa Catarina", "se": "Sergipe", "sp": "São Paulo",
+         "rr": "Roraima", "rs": "Rio Grande do Sul", "sc": "Santa Catarina", "se": "Sergipe", "sp": "Sêo Paulo",
          "to": "Tocantins", "zz": "Exterior", "br": "Brasil"}
 
-# campos comparados na conciliação (rótulo, função que extrai do resultado do contrato)
+# campos comparados na conciliaçêo (rótulo, funçêo que extrai do resultado do contrato)
 def _cand(res, num):
     return next((c["votos"] for c in res["candidatos"] if c["numero"] == num), 0)
 
@@ -211,17 +211,17 @@ def conciliacao_brasil(man, integ):
         horas = sorted(atual[a]["fonte"]["totalizado_tse"] or "" for a in abrs)
         mesma_geracao = soma["secoes"]["totalizadas"] == br["secoes"]["totalizadas"]
         if bate:
-            st, motivo = "conferido", "Todos os campos do arquivo Brasil são iguais à soma das 27 UFs + exterior."
+            st, motivo = "conferido", "Todos os campos do arquivo Brasil sêo iguais à soma das 27 UFs + exterior."
         elif not mesma_geracao:
             st = "pendente"
-            motivo = (f"Os arquivos são de horários diferentes: o do Brasil tem {mil(br['secoes']['totalizadas'])} seções "
-                      f"totalizadas e a soma das UFs, {mil(soma['secoes']['totalizadas'])}. Durante a apuração o TSE "
+            motivo = (f"Os arquivos sêo de horários diferentes: o do Brasil tem {mil(br['secoes']['totalizadas'])} seções "
+                      f"totalizadas e a soma das UFs, {mil(soma['secoes']['totalizadas'])}. Durante a apuraçêo o TSE "
                       "atualiza o arquivo do Brasil antes de alguns estados; a conta só fecha quando todos estiverem "
-                      "na mesma atualização.")
+                      "na mesma atualizaçêo.")
         else:
             st = "divergencia"
             motivo = ("Mesma quantidade de seções, mas algum campo diferente. Precisa ser reproduzido com arquivos "
-                      "da mesma atualização antes de qualquer conclusão.")
+                      "da mesma atualizaçêo antes de qualquer conclusêo.")
         out["atual"] = {"status": st, "motivo": motivo, "campos": campos,
                         "br_totalizado": br["fonte"]["totalizado_tse"], "br_versao": br["versao"],
                         "ufs_totalizado_de": horas[0] or None, "ufs_totalizado_ate": horas[-1] or None,
@@ -341,13 +341,13 @@ def conciliacao_ufs(atual):
         elif not uf_fechada:
             lin.update(status="pendente",
                        motivo=f"Todas as cidades fecharam, mas o arquivo do estado ainda tem "
-                              f"{u['secoes']['totalizadas']} de {u['secoes']['total']} seções (atualização mais antiga).")
+                              f"{u['secoes']['totalizadas']} de {u['secoes']['total']} seções (atualizaçêo mais antiga).")
         elif all(c["dif"] == 0 for c in campos):
             lin.update(status="conferido", motivo="Soma das cidades igual ao total do estado em todos os campos.")
         else:
             lin.update(status="divergencia",
                        motivo="Cidades e estado fechados, mas algum campo difere. Precisa reprocessar e conferir "
-                              "as versões dos arquivos antes de qualquer conclusão.")
+                              "as versões dos arquivos antes de qualquer conclusêo.")
         linhas.append(lin)
     return linhas
 
@@ -388,14 +388,14 @@ def exterior(atual):
             "oficial_secoes": zz["secoes"]["totalizadas"], "oficial_secoes_total": zz["secoes"]["total"]}
 
 
-# ---------------------------------------------------------------- 4. projeção
+# ---------------------------------------------------------------- 4. projeçêo
 
 def projecao(atual):
     h = le(os.path.join(DATA, "projecao-historico.json")) or {}
     E = [x for x in (h.get("entradas") or []) if x.get("a") is not None]
     br = atual.get("br")
     if not E or not br:
-        return {"status": "insuficiente", "motivo": "Sem histórico da projeção ou sem resultado do Brasil."}
+        return {"status": "insuficiente", "motivo": "Sem histórico da projeçêo ou sem resultado do Brasil."}
     cand = h.get("candidato_a", A)
     vv = br["votos"]["validos"]
     final = round(100 * _cand(br, cand) / vv, 4) if vv else None
@@ -405,7 +405,7 @@ def projecao(atual):
         return round(100 * _cand(r, cand) / v, 4) if v else None
 
     vence_a = final > 50
-    # desde quando apontou o vencedor e não mudou mais
+    # desde quando apontou o vencedor e nêo mudou mais
     desde = desde_faixa = desde_tse = None
     for i in range(len(E) - 1, -1, -1):
         if (E[i]["a"] > 50) == vence_a:
@@ -505,14 +505,14 @@ def main():
     m = brasil["momentos"]
     item("somas", "Brasil = 27 UFs + exterior (momentos guardados da noite)", m["status"], m["conferidos"], m["comparaveis"],
          (m["ultimo_conferido"] or {}).get("t"),
-         "Momentos em que todos os arquivos estavam na mesma atualização (mesma soma de seções); conferido = todos os campos iguais.")
+         "Momentos em que todos os arquivos estavam na mesma atualizaçêo (mesma soma de seções); conferido = todos os campos iguais.")
     for u in ufs:
         item("somas", f"{u['nome']} = soma das cidades", u["status"],
              u.get("finalizadas"), u.get("cidades"), u.get("uf_totalizado"),
              "Numerador/denominador = cidades com resultado final / cidades da UF. Compara só com tudo fechado.")
     cad_ok = sum(1 for u in ufs if u.get("cadastro_ok"))
     item("somas", "Eleitorado e seções previstas: cidades x estado", "conferido" if cad_ok == len(ufs) else "divergencia",
-         cad_ok, len(ufs), t0, "Soma do eleitorado e das seções previstas das cidades igual ao do estado (não depende da apuração).")
+         cad_ok, len(ufs), t0, "Soma do eleitorado e das seções previstas das cidades igual ao do estado (nêo depende da apuraçêo).")
     item("integridade", "Arquivos guardados: sha256 confere com o nome",
          "conferido" if not integ["sha_errados"] else "divergencia", integ["sha_conferidos"], integ["arquivos"], t0,
          "sha256 recalculado agora de cada arquivo bruto; os 8 primeiros caracteres precisam ser os do nome.")

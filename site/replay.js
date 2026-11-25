@@ -1,15 +1,15 @@
-/* Simulação acelerada (botão "Simulação"): com ?sim=1, entrega ao painel os dados de
+/* Simulaçêo acelerada (botêo "Simulaçêo"): com ?sim=1, entrega ao painel os dados de
    assets/sim-1turno.json como se viessem do servidor, um passo a cada PASSO_MS.
-   O painel (app.js / central.js) não muda: só o fetch de "data/..." é atendido daqui.
-   Nomes fictícios; tudo sai marcado como simulação. */
+   O painel (app.js / central.js) nêo muda: só o fetch de "data/..." é atendido daqui.
+   Nomes fictícios; tudo sai marcado como simulaçêo. */
 (function () {
   "use strict";
   const q = new URLSearchParams(location.search);
   const ativo = q.has("sim");
-  // botão do menu: liga/desliga a simulação mantendo a página e o estado aberto
+  // botêo do menu: liga/desliga a simulaçêo mantendo a página e o estado aberto
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("a.sim-btn").forEach((a) => {
-      if (ativo) { a.classList.add("ativo-sim"); a.lastChild.textContent = "Sair da simulação"; a.href = location.pathname + location.hash; }
+      if (ativo) { a.classList.add("ativo-sim"); a.lastChild.textContent = "Sair da simulaçêo"; a.href = location.pathname + location.hash; }
       else a.href = location.pathname + "?sim=1" + location.hash;
     });
   });
@@ -39,7 +39,7 @@
     return {
       schema: 1, tipo: "manifesto", versao: 900000 + tick(), // sempre sobe, até quando recomeça
       publicado_em: new Date().toISOString(), eleicao: pacote.eleicao,
-      fonte: { tipo: "simulacao", orgao: "TSE", nota: "Simulação acelerada: andamento inventado; eleitorado, comparecimento, brancos, nulos e proporção entre os dois tirados do 1º turno (04/10). Nomes fictícios. Não é resultado do 2º turno." },
+      fonte: { tipo: "simulacao", orgao: "TSE", nota: "Simulaçêo acelerada: andamento inventado; eleitorado, comparecimento, brancos, nulos e proporçêo entre os dois tirados do 1º turno (04/10). Nomes fictícios. Nêo é resultado do 2º turno." },
       situacao: br ? br.situacao.andamento : "aguardando",
       abrangencias: ab,
       historico: Object.fromEntries(Object.keys(ab).map((a) => [a, "historico/" + a + ".json"])),

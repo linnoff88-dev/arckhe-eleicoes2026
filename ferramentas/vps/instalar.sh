@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Reserva operacional numa VPS (Ubuntu): coletores + projeção + nginx servindo os dois sites.
+# Reserva operacional numa VPS (Ubuntu): coletores + projeçêo + nginx servindo os dois sites.
 # Em pane da máquina principal, basta apontar eleicoes.inema.club e municipios.inema.club para o IP da VPS
 # no Cloudflare (ferramentas/vps/trocar_dominios.sh). Sem argumento: mostra os comandos.
-# - versões a partir de 500000 (não colidem com os arquivos imutáveis já publicados pela máquina principal)
+# - versões a partir de 500000 (nêo colidem com os arquivos imutáveis já publicados pela máquina principal)
 # - coletores só consultam o TSE a partir de ABERTURA (horário de Brasília, fuso explícito: a VPS fica em UTC)
-# - sem publicador (Cloudflare) e sem simulação
+# - sem publicador (Cloudflare) e sem simulaçêo
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"
 ABERTURA="${ABERTURA:-2026-10-25 17:00:00 -0300}"
@@ -14,7 +14,7 @@ DIR_VPS=/opt/eleicoes2026
 
 ajuda() {
   cat <<EOF
-Reserva na VPS4 ($VPS, $DIR_VPS) — coletores + projeção + nginx
+Reserva na VPS4 ($VPS, $DIR_VPS) — coletores + projeçêo + nginx
 
 Daqui (máquina principal):
   $0 vps        atualiza a VPS4 (git pull) e reinstala tudo lá
@@ -33,7 +33,7 @@ EOF
 }
 
 case "${1:-}" in
-  --executar) ;;  # segue para a instalação abaixo
+  --executar) ;;  # segue para a instalaçêo abaixo
   vps)
     echo "\$ ssh $VPS 'cd $DIR_VPS && git pull && bash ferramentas/vps/instalar.sh --executar'"
     exec ssh "$VPS" "cd $DIR_VPS && git pull -q && bash ferramentas/vps/instalar.sh --executar" ;;
@@ -53,7 +53,7 @@ ln -sfn ../saida/oficial/data "$R/site/data"
 ln -sfn ../../saida/municipios/data "$R/municipios/site/data"
 chmod +x "$R/ferramentas/espera_ate.sh"
 
-unit() {  # nome descrição comando
+unit() {  # nome descriçêo comando
   cat > "/etc/systemd/system/$1.service" <<EOF
 [Unit]
 Description=$2
@@ -77,9 +77,9 @@ unit eleicoes-coletor "Eleições 2026 INEMA (reserva) — coletor oficial do TS
   "/usr/bin/python3 $R/coleta/coletor.py --saida $R/saida/oficial --intervalo 15 --versao-inicial $BASE" 300M
 unit eleicoes-municipios "Eleições 2026 INEMA (reserva) — coletor de municípios do TSE" \
   "/usr/bin/python3 $R/municipios/coletor_mun.py --saida $R/saida/municipios --intervalo 15 --versao-inicial $BASE" 400M
-unit eleicoes-projecao "Eleições 2026 INEMA (reserva) — Projeção (só lê arquivos locais)" \
+unit eleicoes-projecao "Eleições 2026 INEMA (reserva) — Projeçêo (só lê arquivos locais)" \
   "/usr/bin/python3 $R/projecao/projetar.py --laco 60" 800M
-# Exterior (boletins de urna por seção): uma rodada na hora cheia e na meia hora
+# Exterior (boletins de urna por seçêo): uma rodada na hora cheia e na meia hora
 cat > /etc/systemd/system/eleicoes-exterior.service <<EOF
 [Unit]
 Description=Eleições 2026 INEMA (reserva) — exterior por país (boletins de urna)
@@ -121,7 +121,7 @@ AccuracySec=20s
 WantedBy=timers.target
 EOF
 
-# HTTPS: usa o certificado do Let's Encrypt se já existir; senão, um autoassinado (vale no modo Full do Cloudflare)
+# HTTPS: usa o certificado do Let's Encrypt se já existir; senêo, um autoassinado (vale no modo Full do Cloudflare)
 mkdir -p /var/www/certbot /etc/ssl/eleicoes
 LE=/etc/letsencrypt/live/eleicoes2026.inema.club
 if [ -f "$LE/fullchain.pem" ]; then CERT="$LE/fullchain.pem"; CHAVE="$LE/privkey.pem"

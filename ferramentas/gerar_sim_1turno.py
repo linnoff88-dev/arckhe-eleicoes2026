@@ -1,7 +1,7 @@
-"""Gera site/assets/sim-1turno.json: a simulação inteira (0% → 100%) num arquivo só,
-para o botão "Simulação" tocar acelerado no navegador (site/replay.js), sem servidor.
+"""Gera site/assets/sim-1turno.json: a simulaçêo inteira (0% → 100%) num arquivo só,
+para o botêo "Simulaçêo" tocar acelerado no navegador (site/replay.js), sem servidor.
 
-Base: simular.py (eleitorado, comparecimento, brancos, nulos e proporção entre os dois do
+Base: simular.py (eleitorado, comparecimento, brancos, nulos e proporçêo entre os dois do
 1º turno real, andamento inventado), sempre com nomes FICTÍCIOS (o site é público).
 
 Uso: python3 ferramentas/gerar_sim_1turno.py
@@ -29,7 +29,7 @@ def main():
     for f in glob.glob(os.path.join(dados, "**", "v*.json"), recursive=True):
         rel = os.path.relpath(f, dados)
         arquivos[rel] = json.load(open(f))
-    # um passo por ponto do histórico do Brasil; cada abrangência usa a última versão até aquele horário
+    # um passo por ponto do histórico do Brasil; cada abrangência usa a última versêo até aquele horário
     passos = []
     for pt in hist["br"]["pontos"]:
         t = pt["totalizado_tse"] or ""

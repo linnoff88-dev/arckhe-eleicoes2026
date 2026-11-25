@@ -1,5 +1,5 @@
-/* Contador de acessos: soma 1 na primeira visita da sessão do navegador (POST) e só lê nas outras (GET).
-   Sem polling. Se /api/acessos não responder (ex.: servidor local), o contador fica escondido. */
+/* Contador de acessos: soma 1 na primeira visita da sessêo do navegador (POST) e só lê nas outras (GET).
+   Sem polling. Se /api/acessos nêo responder (ex.: servidor local), o contador fica escondido. */
 (function () {
   "use strict";
   var CHAVE = "ARCKHÉ-acesso-contado", ja = false;

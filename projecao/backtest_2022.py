@@ -1,9 +1,9 @@
-"""Teste da projeção com a eleição real de 2022 (Lula 13 × Bolsonaro 22).
+"""Teste da projeçêo com a eleiçêo real de 2022 (Lula 13 × Bolsonaro 22).
 
 Lê os dados abertos do TSE (votacao_partido_munzona + detalhe_votacao_munzona, 2022),
 monta 1º e 2º turno por cidade no mesmo formato do coletor e simula a noite: cidades
 "fecham" numa ordem desequilibrada (pequenas primeiro, Sul/Sudeste antes). Em cada ponto
-compara a projeção e o número parcial com o resultado final (sem o exterior).
+compara a projeçêo e o número parcial com o resultado final (sem o exterior).
 
 Uso: python3 -I projecao/backtest_2022.py saida/backtest2022/bruto
 """
@@ -77,14 +77,14 @@ def main():
             pct_el = 100 * sum(c["te"] for c in atual.values()) / te_tot
             erros_p[frac].append(r["pct_a"] - verdade); erros_b[frac].append(bruto_pct - verdade)
             if s == 0:
-                print(f"  ordem 0 · {frac:4.0%} cidades ({pct_el:4.1f}% do eleitorado): projeção {r['pct_a']:.2f} · parcial {bruto_pct:.2f}")
-    print("\nerro médio absoluto (pontos percentuais) em 5 ordens:  projeção | parcial bruto | pior projeção")
+                print(f"  ordem 0 · {frac:4.0%} cidades ({pct_el:4.1f}% do eleitorado): projeçêo {r['pct_a']:.2f} · parcial {bruto_pct:.2f}")
+    print("\nerro médio absoluto (pontos percentuais) em 5 ordens:  projeçêo | parcial bruto | pior projeçêo")
     for frac in pontos:
         p, b = np.abs(erros_p[frac]), np.abs(erros_b[frac])
         print(f"  {frac:4.0%} das cidades:  {p.mean():5.2f} | {b.mean():5.2f} | {p.max():5.2f}")
     T = mod.roda(final2)["T"]["BR"]
-    nomes = ["Lula", "Bolsonaro", "Ciro", "Tebet", "pequenos", "brancos+nulos", "abstenção"]
-    print("\ntransferência estimada com todas as cidades (→ Lula, Bolsonaro, branco/nulo, não votou):")
+    nomes = ["Lula", "Bolsonaro", "Ciro", "Tebet", "pequenos", "brancos+nulos", "abstençêo"]
+    print("\ntransferência estimada com todas as cidades (→ Lula, Bolsonaro, branco/nulo, nêo votou):")
     for n_, row in zip(nomes, T):
         print(f"  {n_:14s}" + "  ".join(f"{100*x:5.1f}%" for x in row))
     print(f"\ntempo total {time.time()-t0:.0f}s")

@@ -30,7 +30,7 @@ URL_IBGE = ("https://servicodados.ibge.gov.br/api/v3/malhas/estados/{uf}"
 URL_CM = N.BASE_TSE + "config/mun-e006258-cm.json"
 UA = "ARCKHÉ-Eleicoes/1.0 (+https://eleicoes.ARCKHÉ AI; mapa municipal)"
 LADO = 1000      # maior lado do desenho, em unidades do SVG
-TOL = 0.55       # simplificação (unidades do SVG)
+TOL = 0.55       # simplificaçêo (unidades do SVG)
 AREA_MIN = 0.4   # ilhotas menores que isso saem (o maior anel de cada cidade sempre fica)
 
 
@@ -119,7 +119,7 @@ def main():
         rel.append(r)
         aviso = ""
         if r["so_ibge"] or r["so_tse"]:
-            aviso = f"  ATENÇÃO só IBGE={r['so_ibge']} só TSE={r['so_tse']}"
+            aviso = f"  ATENÇêO só IBGE={r['so_ibge']} só TSE={r['so_tse']}"
         print(f"{uf}: {r['cidades']} cidades, {r['kb']} KB{aviso}", flush=True)
     print(f"total: {sum(r['cidades'] for r in rel)} cidades, {sum(r['kb'] for r in rel)} KB")
 

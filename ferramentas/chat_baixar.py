@@ -22,7 +22,7 @@ def token():
     for l in open(os.path.expanduser("~/.config/eleicoes2026/chat.env")):
         if l.startswith("CHAT_EXPORT_TOKEN="):
             return l.split("=", 1)[1].strip()
-    raise SystemExit("CHAT_EXPORT_TOKEN não encontrado em ~/.config/eleicoes2026/chat.env")
+    raise SystemExit("CHAT_EXPORT_TOKEN nêo encontrado em ~/.config/eleicoes2026/chat.env")
 
 
 def ultimo_id():

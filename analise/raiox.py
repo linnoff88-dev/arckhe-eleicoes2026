@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Raio-X do 2º turno (só lê arquivos locais, não consulta o TSE; tudo é conta direta, nada de estimativa).
+"""Raio-X do 2º turno (só lê arquivos locais, nêo consulta o TSE; tudo é conta direta, nada de estimativa).
 
 Blocos:
-  saldo          de onde veio a diferença: Lula − Flávio por estado (arquivos oficiais do TSE por UF) e por região
+  saldo          de onde veio a diferença: Lula − Flávio por estado (arquivos oficiais do TSE por UF) e por regiêo
   concentracao   quantas cidades bastam para somar metade do saldo bruto de cada um; top 10 de cada lado
-  cenario        exercício matemático sobre a margem nacional (não é previsão)
+  cenario        exercício matemático sobre a margem nacional (nêo é previsêo)
   comparecimento 1º x 2º turno por estado e cidade; brancos e nulos
   crescimento    onde um candidato cresceu em votos mas caiu em % (ou o inverso)
 
-Grava <oficial>/raiox.json (padrão: saida/oficial/data/raiox.json).
+Grava <oficial>/raiox.json (padrêo: saida/oficial/data/raiox.json).
 """
 import argparse
 import glob
@@ -99,7 +99,7 @@ def bloco_saldo(oficial, lat, br):
     }
 
 
-# ---------- 2. concentração ----------
+# ---------- 2. concentraçêo ----------
 def bloco_concentracao(t2, est2):
     fins = [c for c in t2.values() if fin(c)]
     out = {"fonte": "TSE, resultado por cidade do 2º turno (só cidades finalizadas)",

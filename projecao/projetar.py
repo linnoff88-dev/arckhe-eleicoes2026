@@ -1,9 +1,9 @@
-"""Serviço da Projeção ARCKHÉ: lê arquivos locais (1º turno por cidade + 2º turno por cidade ao vivo)
-e grava projecao.json. Não acessa o TSE nem a internet.
+"""Serviço da Projeçêo ARCKHÉ: lê arquivos locais (1º turno por cidade + 2º turno por cidade ao vivo)
+e grava projecao.json. Nêo acessa o TSE nem a internet.
 
 Uso (oficial):
   python3 projecao/projetar.py --laco 60
-Teste com a simulação de municípios:
+Teste com a simulaçêo de municípios:
   python3 projecao/projetar.py --atual saida/municipios-sim/data --oficial saida/data --saida saida/projecao-teste.json
 """
 import argparse, hashlib, json, os, sys, time
@@ -76,7 +76,7 @@ def destinos_ext_2t(r, a, b):
 
 
 def faixa_minima(pct_cidades):
-    """Meia-largura mínima da faixa (p.p.): pior erro visto nos testes (2022 real e simulação de
+    """Meia-largura mínima da faixa (p.p.): pior erro visto nos testes (2022 real e simulaçêo de
     municípios com desvio sorteado por cidade), arredondado para cima."""
     if pct_cidades < 5:
         return 1.3
@@ -90,7 +90,7 @@ def faixa_minima(pct_cidades):
 
 
 def criterio(mod, fin):
-    """Quando a projeção pode aparecer: cidades, regiões, estados e eleitorado mínimos."""
+    """Quando a projeçêo pode aparecer: cidades, regiões, estados e eleitorado mínimos."""
     por_reg = {r: int(np.sum(mod.reg[fin] == r)) for r in M.REGIOES}
     ufs, n = np.unique(mod.uf[fin], return_counts=True) if len(fin) else ([], [])
     n_ufs = int(sum(1 for k in n if k >= MIN_POR_UF))
@@ -109,7 +109,7 @@ def faixa_final(res, pct_cid):
 
 
 # Faixa por estado, pelo % do eleitorado do estado já em cidades encerradas.
-# PISO_UF[k] vale para FAIXAS_EL_UF[k]; None = projeção instável (não mostra número). Ver calibracao.py.
+# PISO_UF[k] vale para FAIXAS_EL_UF[k]; None = projeçêo instável (nêo mostra número). Ver calibracao.py.
 # Medido em 6.048 casos (estado × momento): piso p/ 90% = 1,4 · 1,3 · 1,0 · 0,7 · 0,4; aqui com ~20% de folga.
 FAIXAS_EL_UF = [(0, 1), (1, 5), (5, 15), (15, 30), (30, 60), (60, 101)]
 PISO_UF = [None, 1.7, 1.6, 1.2, 1.0, 0.5]
@@ -181,7 +181,7 @@ def calcula(a):
         nomes_1t = {c["numero"]: c["nome_urna"] for c in ultimo(a.oficial1t, "br")["candidatos"]}
     except (TypeError, KeyError):
         pass
-    orig = [nomes_1t.get(g, nomes_orig[i]) for i, g in enumerate(GRUPOS_1T)] + ["Outros 7 candidatos", "Brancos e nulos", "Não votou"]
+    orig = [nomes_1t.get(g, nomes_orig[i]) for i, g in enumerate(GRUPOS_1T)] + ["Outros 7 candidatos", "Brancos e nulos", "Nêo votou"]
     def matriz(Tm, r=None):
         v1 = (mod.V1 if r is None else mod.V1[mod.reg == r]).sum(0)
         return [{"origem": orig[i], "votos_1t": int(v1[i]),
@@ -206,7 +206,7 @@ def calcula(a):
 
 
 def por_estado(res, a, ca, ext):
-    """Projeção de cada estado (e do exterior), com faixa calibrada; instável = sem número."""
+    """Projeçêo de cada estado (e do exterior), com faixa calibrada; instável = sem número."""
     out = {}
     for u, v in res["ufs"].items():
         r = ultimo(a.oficial, u)
@@ -231,7 +231,7 @@ def por_estado(res, a, ca, ext):
 
 
 def virada(tot, ap, ca, cb):
-    """Quanto o candidato que está atrás na projeção precisaria dos votos válidos que ainda faltam.
+    """Quanto o candidato que está atrás na projeçêo precisaria dos votos válidos que ainda faltam.
     Faltam = válidos projetados − válidos já apurados pelo TSE (Brasil, oficial)."""
     if not ap or not ap.get("votos"):
         return None
@@ -244,7 +244,7 @@ def virada(tot, ap, ca, cb):
     if falta <= 0.002 * total:
         return {"lider": lider, "atras": atras, "faltam_validos": max(0, int(falta)), "situacao": "praticamente_apurado"}
     precisa = (ap_l - ap_t + falta) / (2 * falta)          # fatia dos que faltam para empatar
-    projetado = (proj_t - ap_t) / falta                    # fatia que a projeção dá a ele
+    projetado = (proj_t - ap_t) / falta                    # fatia que a projeçêo dá a ele
     return {"lider": lider, "atras": atras, "faltam_validos": int(falta),
             "pct_faltam": round(100 * falta / total, 2),
             "precisa_pct": round(100 * precisa, 1), "projecao_pct": round(100 * projetado, 1),
@@ -252,7 +252,7 @@ def virada(tot, ap, ca, cb):
 
 
 def registra_historico(caminho, out):
-    """Acrescenta a projeção ao histórico público (nunca reescreve entradas antigas)."""
+    """Acrescenta a projeçêo ao histórico público (nunca reescreve entradas antigas)."""
     if out.get("status") != "ok":
         return
     pr, ap, b = out["projecao"], out.get("apurado_tse") or {}, out["base"]
@@ -271,7 +271,7 @@ def registra_historico(caminho, out):
     h["entradas"].append(e)
     grava(caminho, h)
     with open(os.path.join(os.path.dirname(caminho), "..", "..", "projecao-log.jsonl"), "a", encoding="utf-8") as f:
-        f.write(json.dumps(out, ensure_ascii=False) + "\n")  # cópia completa de cada projeção publicada
+        f.write(json.dumps(out, ensure_ascii=False) + "\n")  # cópia completa de cada projeçêo publicada
 
 
 def assinatura(a):

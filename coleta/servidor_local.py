@@ -1,5 +1,5 @@
 """Servidor só para teste na rede local. Manda 'no-cache' em tudo para o navegador
-sempre pegar a versão nova do site e dos dados. Em produção quem serve é o Cloudflare.
+sempre pegar a versêo nova do site e dos dados. Em produçêo quem serve é o Cloudflare.
 
 Uso: python3 servidor_local.py --pasta ../site --porta 8470
 """

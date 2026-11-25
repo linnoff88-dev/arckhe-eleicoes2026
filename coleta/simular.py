@@ -1,12 +1,12 @@
-"""Simulador da apuração do 2º turno — SÓ PARA TESTE E DEMONSTRAÇÃO.
+"""Simulador da apuraçêo do 2º turno — SÓ PARA TESTE E DEMONSTRAÇêO.
 
 Gera arquivos no formato bruto do TSE (-u.json) com números FICTÍCIOS e passa
 pelo mesmo consolidador/publicador da coleta real. Tudo sai marcado
-fonte.tipo = "simulacao" e o site mostra a faixa SIMULAÇÃO.
+fonte.tipo = "simulacao" e o site mostra a faixa SIMULAÇêO.
 
 Base usada (real, 1º turno 6257): eleitorado, seções, taxa de comparecimento,
-brancos e nulos por UF. A divisão de votos entre os dois candidatos é inventada
-a partir da proporção entre eles no 1º turno, com ruído.
+brancos e nulos por UF. A divisêo de votos entre os dois candidatos é inventada
+a partir da proporçêo entre eles no 1º turno, com ruído.
 
 Uso:
   python3 simular.py --saida ../saida/data --intervalo 15 --inicio 14
@@ -103,9 +103,9 @@ def main():
     else:  # nomes reais do arquivo oficial do 2º turno; números reais
         cands2 = [(c["n"], sg, c["nm"], c.get("nmu", c["nm"]), c["n"]) for c, sg in N.candidatos_tse(c2)]
     global NOTA
-    NOTA = ("Simulação: andamento inventado. Proporção entre os dois candidatos, eleitorado, "
+    NOTA = ("Simulaçêo: andamento inventado. Proporçêo entre os dois candidatos, eleitorado, "
             "comparecimento, brancos e nulos de cada estado tirados do 1º turno (04/10). "
-            "Não é resultado do 2º turno.")
+            "Nêo é resultado do 2º turno.")
 
     while True:
         rnd = random.Random(args.semente)
@@ -115,7 +115,7 @@ def main():
         if os.path.exists(est):
             os.remove(est)
         pub = N.Publicador(args.saida)
-        # versões nunca se repetem entre rodadas (o site trata cada versão como imutável)
+        # versões nunca se repetem entre rodadas (o site trata cada versêo como imutável)
         rod_arq = os.path.join(os.path.dirname(os.path.abspath(args.saida)), "rodada.txt")
         try:
             rodada = int(open(rod_arq).read()) + 1
@@ -176,7 +176,7 @@ def escreve_tse(pasta, brutos, passo, intervalo):
     3) passo 6: arquivo de SP corrompido; 4) passo 8: RJ com seções diminuindo."""
     base = os.path.join(pasta, "dados")
     if passo % 2 == 1 and _BR_ANT:
-        brutos = dict(brutos, br=_BR_ANT["raw"])  # br atrasado em relação às UFs
+        brutos = dict(brutos, br=_BR_ANT["raw"])  # br atrasado em relaçêo às UFs
     else:
         _BR_ANT["raw"] = brutos["br"]
     rj_ant = _BR_ANT.get("rj_st")

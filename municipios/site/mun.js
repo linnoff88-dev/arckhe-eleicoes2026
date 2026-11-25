@@ -1,7 +1,7 @@
 /* Municípios — Eleições 2026 ARCKHÉ.
    Lê data/latest.json (manifesto) e data/uf/<uf>/vNNNNN.json (todas as cidades do estado),
    e o desenho do IBGE em assets/malha/<uf>.json. Só carrega o estado escolhido.
-   Cinza = nenhuma seção apurada. Cor = quem lidera na cidade; mais forte = mais apurada. */
+   Cinza = nenhuma seçêo apurada. Cor = quem lidera na cidade; mais forte = mais apurada. */
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -9,9 +9,9 @@
   const DADOS = /^[a-z0-9-]+$/.test(q.get("dados") || "") ? q.get("dados") : "data";
   const INTERVALO = 15000;
   const NOMES = { ac: "Acre", al: "Alagoas", am: "Amazonas", ap: "Amapá", ba: "Bahia", ce: "Ceará", df: "Distrito Federal",
-    es: "Espírito Santo", go: "Goiás", ma: "Maranhão", mg: "Minas Gerais", ms: "Mato Grosso do Sul", mt: "Mato Grosso",
+    es: "Espírito Santo", go: "Goiás", ma: "Maranhêo", mg: "Minas Gerais", ms: "Mato Grosso do Sul", mt: "Mato Grosso",
     pa: "Pará", pb: "Paraíba", pe: "Pernambuco", pi: "Piauí", pr: "Paraná", rj: "Rio de Janeiro", rn: "Rio Grande do Norte",
-    ro: "Rondônia", rr: "Roraima", rs: "Rio Grande do Sul", sc: "Santa Catarina", se: "Sergipe", sp: "São Paulo", to: "Tocantins" };
+    ro: "Rondônia", rr: "Roraima", rs: "Rio Grande do Sul", sc: "Santa Catarina", se: "Sergipe", sp: "Sêo Paulo", to: "Tocantins" };
   const UFS = Object.keys(NOMES);
   const n = new Intl.NumberFormat("pt-BR");
   const p1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -20,11 +20,11 @@
   const semAcento = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const COR = (num) => (num === "13" ? "var(--c13)" : num === "22" ? "var(--c22)" : "var(--coutro)");
 
-  // ---------- simulação no navegador (?sim=1): nomes fictícios, números inventados ----------
+  // ---------- simulaçêo no navegador (?sim=1): nomes fictícios, números inventados ----------
   const SIM = q.has("sim");
   const SIM_T = 90000, SIM_PAUSA = 10000, SIM_PASSO = 1500; // 0% → 100% em 90 s, para 10 s e recomeça
   const CANDS_SIM = [{ numero: "13", nome_urna: "CANDIDATO A", partido: "PARTIDO A" }, { numero: "22", nome_urna: "CANDIDATO B", partido: "PARTIDO B" }];
-  const SIM_NOTA = "Simulação acelerada com nomes fictícios e números inventados a partir do 1º turno. Não é resultado.";
+  const SIM_NOTA = "Simulaçêo acelerada com nomes fictícios e números inventados a partir do 1º turno. Nêo é resultado.";
   let simBase = null, simT0 = 0;
   const h32 = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
   const simTempo = () => Math.min((Date.now() - simT0) % (SIM_T + SIM_PAUSA), SIM_T);
@@ -85,7 +85,7 @@
       const i = E.man && E.man.ufs[u];
       const fr = i && i.cidades ? (i.iniciadas / i.cidades) * 100 : 0;
       return '<button type="button" data-uf="' + u + '" aria-pressed="' + (u === E.uf) + '" title="' + esc(NOMES[u]) +
-        (i ? " — " + i.iniciadas + " de " + i.cidades + " cidades com apuração" : "") + '">' + u.toUpperCase() +
+        (i ? " — " + i.iniciadas + " de " + i.cidades + " cidades com apuraçêo" : "") + '">' + u.toUpperCase() +
         '<i style="width:' + fr.toFixed(1) + '%"></i></button>';
     }).join("");
   }
@@ -140,7 +140,7 @@
     $("#mapa-leg").innerHTML = principais.map((c) => '<span><i style="background:' + COR(c.numero) + '"></i>' + esc(c.nome_urna) + " lidera</span>").join("") +
       (outros ? '<span><i style="background:var(--coutro)"></i>Outro candidato lidera</span>' : "") +
       '<span><i style="background:var(--empate)"></i>Empate</span>' +
-      '<span><i style="background:var(--semdado)"></i>Sem apuração</span>' +
+      '<span><i style="background:var(--semdado)"></i>Sem apuraçêo</span>' +
       '<span>Pouco apurado <i class="escala" style="background:linear-gradient(90deg,rgba(229,72,77,.35),rgba(229,72,77,1))"></i> 100%</span>';
   }
 
@@ -257,7 +257,7 @@
     $("#cid-pst").textContent = p2.format(r.pst) + "%";
     if (!r.st) {
       $("#cid-barra").innerHTML = "";
-      $("#cid-itens").innerHTML = '<div class="di"><div class="vt">Nenhuma seção apurada ainda. A cidade fica cinza no mapa até a primeira apuração.</div></div>';
+      $("#cid-itens").innerHTML = '<div class="di"><div class="vt">Nenhuma seçêo apurada ainda. A cidade fica cinza no mapa até a primeira apuraçêo.</div></div>';
       $("#cid-ext").innerHTML = "";
       return;
     }
@@ -266,7 +266,7 @@
     $("#cid-itens").innerHTML = top.map((c) => '<div class="di"><div class="nm"><i style="background:' + COR(c.numero) + '"></i>' + esc(c.nome_urna) +
       '</div><div class="pc num">' + p2.format(r.p[c.numero] || 0) + '%</div><div class="vt num">' + n.format(r.c[c.numero] || 0) + " votos</div></div>").join("");
     const ext = [["Votos válidos", n.format(r.vv)], ["Brancos", n.format(r.vb)], ["Nulos", n.format(r.vn)],
-      ["Comparecimento", n.format(r.comp)], ["Abstenção", n.format(r.abst)], ["Situação", r.and === "finalizada" ? "Finalizada" : r.and === "em_andamento" ? "Em andamento" : "Aguardando"]];
+      ["Comparecimento", n.format(r.comp)], ["Abstençêo", n.format(r.abst)], ["Situaçêo", r.and === "finalizada" ? "Finalizada" : r.and === "em_andamento" ? "Em andamento" : "Aguardando"]];
     $("#cid-ext").innerHTML = ext.map(([t, v]) => '<div><div class="t">' + t + '</div><div class="v num">' + v + "</div></div>").join("");
   }
 
@@ -281,11 +281,11 @@
     $("#lista-sub").textContent = sub;
     const top = l.slice(0, 10);
     if (!top.length) {
-      $("#lista").innerHTML = '<li class="vazio">' + (E.modo === "completas" ? "Nenhuma cidade com 100% apurado ainda." : "Nenhuma cidade com apuração ainda.") + "</li>";
+      $("#lista").innerHTML = '<li class="vazio">' + (E.modo === "completas" ? "Nenhuma cidade com 100% apurado ainda." : "Nenhuma cidade com apuraçêo ainda.") + "</li>";
       return;
     }
     $("#lista").innerHTML = top.map(([cdi, r], i) => {
-      let mini = "", ld = '<span>Sem apuração ainda</span>';
+      let mini = "", ld = '<span>Sem apuraçêo ainda</span>';
       if (r.st) {
         const { top: t2, seg } = barraCands(r);
         mini = seg.map(([cor, x]) => '<div style="flex-basis:' + x + "%;background:" + cor + '"></div>').join("");
@@ -303,15 +303,15 @@
     const k = (rot, vl, sub) => '<div class="kpi"><div class="rot">' + rot + '</div><div class="vl num">' + vl + '</div><div class="sub">' + sub + "</div></div>";
     $("#kpis").innerHTML =
       k("Seções apuradas no estado", e.pst != null ? p2.format(e.pst) + "%" : "—", e.ts ? n.format(e.st) + " de " + n.format(e.ts) + " seções" : "índice do TSE") +
-      k("Cidades com apuração", n.format(rs.iniciadas) + "<small>de " + n.format(rs.cidades) + "</small>", "pelo menos 1 seção apurada") +
+      k("Cidades com apuraçêo", n.format(rs.iniciadas) + "<small>de " + n.format(rs.cidades) + "</small>", "pelo menos 1 seçêo apurada") +
       k("Cidades 100% apuradas", n.format(rs.completas), rs.cidades ? p1.format((rs.completas / rs.cidades) * 100) + "% das cidades" : "") +
       '<div class="kpi"><div class="rot">Cidades onde cada um lidera</div><div class="vl lid">' +
       (lid.length ? lid.map((c) => '<span><i style="background:' + COR(c.numero) + '"></i>' + n.format(rs.lider_cidades[c.numero]) + "</span>").join("") : "—") +
-      '</div><div class="sub">' + (lid.length ? lid.map((c) => esc(c.nome_urna)).join(" · ") : "ainda sem apuração") + "</div></div>";
+      '</div><div class="sub">' + (lid.length ? lid.map((c) => esc(c.nome_urna)).join(" · ") : "ainda sem apuraçêo") + "</div></div>";
     $("#cab-hora").textContent = d.publicado_em ? d.publicado_em.slice(11, 19) : "—";
     const f = d.fonte || {};
-    $("#fonte").innerHTML = "Fonte: TSE, arquivos públicos de resultados (<a href=\"" + esc(f.indice) + "\" rel=\"noopener\">índice do estado</a>), versão " +
-      n.format(d.versao) + ". Mapa: IBGE, malha municipal. Totais por cidade lidos do TSE sem recalcular; contagens de cidades são do ARCKHÉ." +
+    $("#fonte").innerHTML = "Fonte: TSE, arquivos públicos de resultados (<a href=\"" + esc(f.indice) + "\" rel=\"noopener\">índice do estado</a>), versêo " +
+      n.format(d.versao) + ". Mapa: IBGE, malha municipal. Totais por cidade lidos do TSE sem recalcular; contagens de cidades sêo do ARCKHÉ." +
       (d.bloqueadas && d.bloqueadas.length ? " Cidades com conferência pendente (mostram o último valor válido): " + d.bloqueadas.length + "." : "");
   }
 
@@ -322,7 +322,7 @@
     const top = cands.slice(0, 2), outros = cands.slice(2).reduce((t, c) => t + (sc.votos[c.numero] || 0), 0);
     const tot = sc.total || 0, vv = sc.validos || 1;
     $("#dist-total").textContent = n.format(tot);
-    $("#dist-sub").textContent = "Soma das " + n.format(E.dados.resumo.iniciadas) + " cidades com apuração · cálculo ARCKHÉ";
+    $("#dist-sub").textContent = "Soma das " + n.format(E.dados.resumo.iniciadas) + " cidades com apuraçêo · cálculo ARCKHÉ";
     if (!tot) {
       $("#dist-barra").innerHTML = ""; $("#dif").innerHTML = "";
       $("#dist-itens").innerHTML = '<div class="di"><div class="vt">Nenhum voto apurado ainda neste estado.</div></div>';
@@ -344,7 +344,7 @@
       (va !== vb ? "+" : "") + p1.format(((va - vb) * 100) / vv) + ' p.p.</div><div class="s num">(' + n.format(va - vb) + " votos)</div>";
   }
 
-  // ---------- evolução no estado ----------
+  // ---------- evoluçêo no estado ----------
   function simHist(uf, t) {
     const pts = [];
     for (let tt = SIM_PASSO; tt <= t + 1; tt += SIM_PASSO * 2) {
@@ -364,7 +364,7 @@
     const d = E.dados, sc = d.resumo.soma_cidades || { votos: {} };
     const cands = d.candidatos.slice().sort((a, b) => (sc.votos[b.numero] || 0) - (sc.votos[a.numero] || 0)).slice(0, 2);
     $("#evo-leg").innerHTML = cands.map((c) => '<span><i style="background:' + COR(c.numero) + '"></i>' + esc(c.nome_urna) + "</span>").join("") + '<span><i class="trac"></i>% de seções apuradas</span>';
-    if (pts.length < 2) { el.innerHTML = "<p>A evolução aparece depois da segunda atualização com votos.</p>"; return; }
+    if (pts.length < 2) { el.innerHTML = "<p>A evoluçêo aparece depois da segunda atualizaçêo com votos.</p>"; return; }
     const W = Math.max(300, Math.round(el.clientWidth || 520)), H = W < 460 ? 200 : 220, m = { l: 36, r: 58, t: 10, b: 24 };
     const tm = (x) => new Date(/Z|[+-]\d\d:\d\d$/.test(x.t) ? x.t : x.t + "-03:00").getTime();
     const t0 = tm(pts[0]), t1 = tm(pts[pts.length - 1]);
@@ -380,7 +380,7 @@
     marcas.sort((u, w) => u.y - w.y);
     for (let k = 1; k < marcas.length; k++) if (marcas[k].y - marcas[k - 1].y < 21) marcas[k].y = marcas[k - 1].y + 21;
     const tag = (o) => '<g><rect x="' + (W - m.r + 5) + '" y="' + (o.y - 10) + '" width="50" height="20" rx="4" style="fill:' + o.c + '"/><text x="' + (W - m.r + 30) + '" y="' + (o.y + 4) + '" text-anchor="middle" style="fill:#0b0b0e;font:700 11px Sora">' + p1.format(o.v) + "%</text></g>";
-    el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evolução da apuração no estado">' + g +
+    el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evoluçêo da apuraçêo no estado">' + g +
       linha((x) => x.pst, "var(--ouro)", true) + cands.map((c) => linha((x) => x.pv[c.numero] || 0, COR(c.numero))).join("") +
       marcas.map(tag).join("") + '<line id="mira" stroke="var(--mut)" y1="' + m.t + '" y2="' + (H - m.b) + '" x1="-9" x2="-9"/><rect id="alvo" x="' + m.l + '" y="0" width="' + (W - m.l - m.r) + '" height="' + H + '" fill="transparent"/></svg>';
     const svg = el.querySelector("svg"), dc = $("#dica");
@@ -421,18 +421,18 @@
       const sim = E.man.fonte && E.man.fonte.tipo === "simulacao";
       $("#marca-sim").hidden = !sim;
       $("#faixa-sim").hidden = !sim;
-      if (sim) $("#faixa-sim").innerHTML = "<strong>SIMULAÇÃO</strong>" + esc(E.man.fonte.nota || "Dados fictícios para teste. Não é resultado.");
+      if (sim) $("#faixa-sim").innerHTML = "<strong>SIMULAÇêO</strong>" + esc(E.man.fonte.nota || "Dados fictícios para teste. Nêo é resultado.");
       chips();
       await atualizaUF(false);
       E.ultimoOk = Date.now();
       $("#faixa-erro").hidden = true;
       const fim = E.dados && E.dados.estado && E.dados.estado.and === "finalizada";
-      vivo(fim ? "final" : "vivo", fim ? "apuração finalizada" : "ao vivo");
+      vivo(fim ? "final" : "vivo", fim ? "apuraçêo finalizada" : "ao vivo");
     } catch (e) {
       if (Date.now() - E.ultimoOk > 60000) {
-        vivo("atrasado", "sem atualização");
+        vivo("atrasado", "sem atualizaçêo");
         $("#faixa-erro").hidden = false;
-        $("#faixa-erro").textContent = "Não foi possível atualizar agora. Mostrando os últimos dados recebidos. Nova tentativa em 15 s.";
+        $("#faixa-erro").textContent = "Nêo foi possível atualizar agora. Mostrando os últimos dados recebidos. Nova tentativa em 15 s.";
       }
     }
   }
@@ -455,7 +455,7 @@
   async function inicio() {
     ligaMapa();
     document.querySelectorAll("a.sim-btn").forEach((a) => {
-      if (SIM) { a.classList.add("ativo-sim"); a.lastChild.textContent = "Sair da simulação"; a.href = location.pathname + (DADOS !== "data" ? "?dados=" + DADOS : ""); }
+      if (SIM) { a.classList.add("ativo-sim"); a.lastChild.textContent = "Sair da simulaçêo"; a.href = location.pathname + (DADOS !== "data" ? "?dados=" + DADOS : ""); }
       else a.href = location.pathname + "?sim=1";
       a.addEventListener("click", () => { a.href += location.hash; });
     });

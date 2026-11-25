@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Simulação LOCAL do mapa de municípios (nomes fictícios, números inventados a partir do 1º turno).
-#   municipios/simulacao.sh [minutos]   → recomeça do zero (padrão 20 min de apuração)
-#   municipios/simulacao.sh parar       → desliga os 3 serviços da simulação
+# Simulaçêo LOCAL do mapa de municípios (nomes fictícios, números inventados a partir do 1º turno).
+#   municipios/simulacao.sh [minutos]   → recomeça do zero (padrêo 20 min de apuraçêo)
+#   municipios/simulacao.sh parar       → desliga os 3 serviços da simulaçêo
 # Ver em: http://localhost:8471/?dados=data-sim
 # Precisa de saida/municipios-1t/ (coletor_mun rodado com --eleicao 6257 --turno 1 --n-cand 0).
 set -e
@@ -11,7 +11,7 @@ for u in eleicoes-mun-tsefalso eleicoes-mun-tseweb eleicoes-mun-sim; do
   systemctl --user stop "$u" 2>/dev/null || true
   systemctl --user reset-failed "$u" 2>/dev/null || true
 done
-[ "${1:-}" = parar ] && { echo "simulação parada"; exit 0; }
+[ "${1:-}" = parar ] && { echo "simulaçêo parada"; exit 0; }
 rm -rf "$P/saida/mun-tsefalso" "$P/saida/municipios-sim"
 mkdir -p "$P/saida/mun-tsefalso"
 ln -sfn ../../saida/municipios-sim/data "$P/municipios/site/data-sim"
@@ -23,4 +23,4 @@ sleep 3
 systemd-run --user --unit eleicoes-mun-sim -p MemoryMax=400M -E PYTHONUNBUFFERED=1 --working-directory="$P" \
   python3 municipios/coletor_mun.py --saida saida/municipios-sim --base "http://127.0.0.1:$PORTA/oficial/ele2026/6258/" \
   --intervalo 10 --simulacao >/dev/null
-echo "simulação ligada (${1:-20} min). Abra http://localhost:8471/?dados=data-sim"
+echo "simulaçêo ligada (${1:-20} min). Abra http://localhost:8471/?dados=data-sim"

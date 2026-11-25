@@ -3,7 +3,7 @@
   "use strict";
   const SCHEMA = 1, INTERVALO = window.ELEICOES_INTERVALO || 15000, ATRASO_MS = 3 * 60 * 1000;
   const UFS = ["ac","al","am","ap","ba","ce","df","es","go","ma","mg","ms","mt","pa","pb","pe","pi","pr","rj","rn","ro","rr","rs","sc","se","sp","to"];
-  const NOMES = {br:"Brasil",zz:"Exterior",ac:"Acre",al:"Alagoas",am:"Amazonas",ap:"Amapá",ba:"Bahia",ce:"Ceará",df:"Distrito Federal",es:"Espírito Santo",go:"Goiás",ma:"Maranhão",mg:"Minas Gerais",ms:"Mato Grosso do Sul",mt:"Mato Grosso",pa:"Pará",pb:"Paraíba",pe:"Pernambuco",pi:"Piauí",pr:"Paraná",rj:"Rio de Janeiro",rn:"Rio Grande do Norte",ro:"Rondônia",rr:"Roraima",rs:"Rio Grande do Sul",sc:"Santa Catarina",se:"Sergipe",sp:"São Paulo",to:"Tocantins"};
+  const NOMES = {br:"Brasil",zz:"Exterior",ac:"Acre",al:"Alagoas",am:"Amazonas",ap:"Amapá",ba:"Bahia",ce:"Ceará",df:"Distrito Federal",es:"Espírito Santo",go:"Goiás",ma:"Maranhêo",mg:"Minas Gerais",ms:"Mato Grosso do Sul",mt:"Mato Grosso",pa:"Pará",pb:"Paraíba",pe:"Pernambuco",pi:"Piauí",pr:"Paraná",rj:"Rio de Janeiro",rn:"Rio Grande do Norte",ro:"Rondônia",rr:"Roraima",rs:"Rio Grande do Sul",sc:"Santa Catarina",se:"Sergipe",sp:"Sêo Paulo",to:"Tocantins"};
   const SEM_SIGLA = ["df", "se", "al", "pb", "rn", "pe", "es", "rj"]; // pequenos demais para letreiro
   const COR = (c, i) => "var(--c" + String(c.numero).replace(/\D/g, "") + ", " + (i ? "#8e6cf0" : "#0fa89a") + ")";
 
@@ -60,12 +60,12 @@
     $("#kpis").innerHTML =
       k("gente", "Eleitorado total", n(e.total), "aptos a votar") +
       k("pizza", "Comparecimento" + parc, pc(e.pct_comparecimento), n(e.comparecimento) + " eleitores") +
-      k("ausente", "Abstenção" + parc, pc(e.pct_abstencao), n(e.abstencao) + " eleitores") +
+      k("ausente", "Abstençêo" + parc, pc(e.pct_abstencao), n(e.abstencao) + " eleitores") +
       k("doc", "Seções apuradas", pc(s.pct_totalizadas), n(s.totalizadas) + " de " + n(s.total)) +
       k("ampulheta", "Falta apurar", pc(100 - s.pct_totalizadas), n(s.pendentes) + " seções");
   }
 
-  // ---------- distribuição dos votos apurados ----------
+  // ---------- distribuiçêo dos votos apurados ----------
   function distribuicao(res, px) {
     px = px || "dist";
     const Q = (k) => $("#" + px + "-" + k);
@@ -92,13 +92,13 @@
     (px === "dist" ? $("#dif") : Q("dif")).innerHTML = '<div class="t">Diferença atual' + (lider ? " · " + esc(lider.nome_urna.split(" ")[0]) : "") + '</div><div class="v num">' + (d.lider ? "+" : "") + p1.format(d.diferenca_pp_validos) + ' p.p.</div><div class="s num">(' + n(d.diferenca_votos) + " votos) · calculado</div>";
   }
 
-  // ---------- participação ----------
+  // ---------- participaçêo ----------
   function participacao(res) {
     const e = res.eleitorado, s = res.secoes;
     $("#part-sub").textContent = "Nas seções já apuradas de " + NOMES[res.abrangencia.cd] + " (" + n(e.apurado) + " de " + n(e.total) + " eleitores)";
     $("#part-barra").innerHTML =
       '<div class="s-ouro" style="flex-basis:' + e.pct_comparecimento + '%">Compareceram<span class="num">' + pc(e.pct_comparecimento) + " <small>(" + n(e.comparecimento) + ")</small></span></div>" +
-      '<div class="s-abst" style="flex-basis:' + e.pct_abstencao + '%">Abstenção<span class="num">' + pc(e.pct_abstencao) + " <small>(" + n(e.abstencao) + ")</small></span></div>";
+      '<div class="s-abst" style="flex-basis:' + e.pct_abstencao + '%">Abstençêo<span class="num">' + pc(e.pct_abstencao) + " <small>(" + n(e.abstencao) + ")</small></span></div>";
   }
   // ---------- votos válidos: só os dois candidatos (100%), com o risco dos 50% ----------
   function validos(res, alvo) {
@@ -130,7 +130,7 @@
   try { Object.assign(OPT, JSON.parse(localStorage.getItem("eleicoes-mapa-v2") || "{}")); } catch (e) {}
   let ultMapa = null;
   function enche(r) {
-    // eleitorado da UF = Lula + Flávio + brancos + nulos + abstenção + não apurado (partição exata)
+    // eleitorado da UF = Lula + Flávio + brancos + nulos + abstençêo + nêo apurado (partiçêo exata)
     const [a, b] = r.candidatos, v = r.votos;
     const pend = Math.max(0, r.eleitorado.total - r.eleitorado.apurado);
     const seg = [[COR(a, 0), a.votos], [COR(b, 1), b.votos]];
@@ -170,13 +170,13 @@
     const ref = Object.values(ufs).find((r) => r && r.candidatos) || null;
     const cands = ref ? ref.candidatos : [];
     $("#mapa-leg").innerHTML = cands.map((c, i) => '<span><i style="background:' + COR(c, i) + '"></i>' + esc(c.nome_urna) + "</span>").join("") +
-      (OPT.brancos ? '<span><i style="background:var(--branco)"></i>Brancos</span>' : "") + (OPT.nulos ? '<span><i style="background:var(--nulo)"></i>Nulos</span>' : "") + (OPT.abst ? '<span><i style="background:var(--abst-on)"></i>Abstenção</span>' : "") +
+      (OPT.brancos ? '<span><i style="background:var(--branco)"></i>Brancos</span>' : "") + (OPT.nulos ? '<span><i style="background:var(--nulo)"></i>Nulos</span>' : "") + (OPT.abst ? '<span><i style="background:var(--abst-on)"></i>Abstençêo</span>' : "") +
 '<span><i style="background:var(--pend)"></i>Falta apurar</span>' +
       (OPT.pct ? '<span>Números: % dos válidos ('+ esc((cands[0]||{}).nome_urna||'') +' em cima, '+ esc((cands[1]||{}).nome_urna||'') +' embaixo)</span>' : "");
     document.querySelectorAll("#map-opts button").forEach((bt) => bt.setAttribute("aria-pressed", OPT[bt.dataset.opt]));
   }
 
-  // ---------- evolução ----------
+  // ---------- evoluçêo ----------
   let ultGraf = null;
   function grafico(res, hist) {
     ultGraf = [res, hist];
@@ -184,7 +184,7 @@
     const [a, b] = res.candidatos;
     $("#evo-leg").innerHTML = '<span><i style="background:' + COR(a, 0) + '"></i>' + esc(a.nome_urna) + '</span><span><i style="background:' + COR(b, 1) + '"></i>' + esc(b.nome_urna) + '</span><span><i class="trac"></i>% de seções apuradas</span>';
     const el = $("#grafico");
-    if (pts.length < 2) { el.innerHTML = '<p style="color:var(--mut)">A evolução aparece depois da segunda atualização.</p>'; return; }
+    if (pts.length < 2) { el.innerHTML = '<p style="color:var(--mut)">A evoluçêo aparece depois da segunda atualizaçêo.</p>'; return; }
     const W = Math.max(320, Math.round(el.clientWidth || 600)), H = W < 500 ? 220 : 250, m = { l: 40, r: 64, t: 12, b: 26 };
     const t = (x) => new Date(x.totalizado_tse).getTime();
     const t0 = t(pts[0]), t1 = t(pts[pts.length - 1]) || t0 + 1;
@@ -201,11 +201,11 @@
     const linha = (f, cor, tr) => '<path d="' + pts.map((x, k) => (k ? "L" : "M") + X(x).toFixed(1) + "," + Y(f(x)).toFixed(1)).join("") + '" style="fill:none;stroke:' + cor + ';stroke-width:' + (tr ? 1.8 : 2.4) + (tr ? ";stroke-dasharray:6 5" : "") + ';stroke-linejoin:round"/>';
     const fim = pts[pts.length - 1];
     const tag = (v, yp, cor) => '<g class="tag"><rect x="' + (W - m.r + 6) + '" y="' + (yp - 10) + '" width="54" height="20" rx="4" style="fill:' + cor + '"/><text x="' + (W - m.r + 33) + '" y="' + (yp + 4) + '" text-anchor="middle" style="fill:#0b0b0e;font:700 11px Sora">' + pc(v) + "</text></g>";
-    // etiquetas sem sobreposição: ordena por altura e afasta no mínimo 22px
+    // etiquetas sem sobreposiçêo: ordena por altura e afasta no mínimo 22px
     const afasta = (lst) => { lst.sort((u, w) => u.y - w.y); for (let k = 1; k < lst.length; k++) if (lst[k].y - lst[k - 1].y < 22) lst[k].y = lst[k - 1].y + 22; return lst; };
     // desloca etiquetas que se sobrepõem
     let ya = fim.pct_validos[a.numero], yb = fim.pct_validos[b.numero], ys = fim.pct_secoes;
-    el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evolução da apuração">' + g +
+    el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evoluçêo da apuraçêo">' + g +
       linha((x) => x.pct_secoes, "var(--ouro)", true) + linha((x) => x.pct_validos[a.numero], COR(a, 0)) + linha((x) => x.pct_validos[b.numero], COR(b, 1)) +
       '<circle cx="' + X(fim) + '" cy="' + Y(ya) + '" r="4" style="fill:' + COR(a, 0) + '"/><circle cx="' + X(fim) + '" cy="' + Y(yb) + '" r="4" style="fill:' + COR(b, 1) + '"/>' +
       afasta([{ v: ys, y: Y(ys), c: "var(--ouro)" }, { v: ya, y: Y(ya), c: COR(a, 0) }, { v: yb, y: Y(yb), c: COR(b, 1) }]).map((o) => tag(o.v, o.y, o.c)).join("") +
@@ -230,7 +230,7 @@
       rc("trofeu", "Liderança", lider ? '<span style="color:' + COR(lider, res.candidatos.indexOf(lider)) + '">' + esc(lider.nome_urna) + "</span>" : "Empate") +
       rc("barras", "Diferença", (d.lider ? "+" : "") + p1.format(d.diferenca_pp_validos) + " p.p.") +
       rc("pino", abr === "br" ? "Estados com dados" : "Seções apuradas", abr === "br" ? comDados + " / 27" : n(res.secoes.totalizadas) + " / " + n(res.secoes.total)) +
-      rc("relogio", "Última atualização oficial", hora(res.fonte.totalizado_tse), true) +
+      rc("relogio", "Última atualizaçêo oficial", hora(res.fonte.totalizado_tse), true) +
       rc("doc", "Fonte", "TSE");
     const [a, b] = res.candidatos;
     $("#res-tab thead").innerHTML = "<tr><th>Estado</th><th>Seções apuradas</th><th>" + esc(a.nome_urna.split(" ")[0]) + "</th><th>" + esc(b.nome_urna.split(" ")[0]) + "</th><th>Brancos</th><th>Nulos</th></tr>";
@@ -242,7 +242,7 @@
     }).join("");
     const f = res.fonte;
     auditoria(res);
-    $("#fonte-linha").innerHTML = "Versão " + res.versao + " · coletado " + hora(f.coletado_em) + " · sha256 <code>" + esc((f.sha256_bruto || "").slice(0, 12)) + "…</code>" + (f.tipo !== "oficial" ? " · <b>SIMULAÇÃO — números ilustrativos</b>" : " · fonte: TSE");
+    $("#fonte-linha").innerHTML = "Versêo " + res.versao + " · coletado " + hora(f.coletado_em) + " · sha256 <code>" + esc((f.sha256_bruto || "").slice(0, 12)) + "…</code>" + (f.tipo !== "oficial" ? " · <b>SIMULAÇêO — números ilustrativos</b>" : " · fonte: TSE");
   }
 
   // ---------- fonte e auditoria: o dado da tela, com link para o arquivo do TSE ----------
@@ -252,21 +252,21 @@
     const url = /^https:\/\/resultados\.tse\.jus\.br\//.test(f.url || "") ? f.url : "";
     $("#aud-dado").innerHTML =
       lin("Abrangência", esc(res.abrangencia.nome)) +
-      lin("Tipo", of ? "Oficial — TSE" : "<b>SIMULAÇÃO</b> — números ilustrativos") +
+      lin("Tipo", of ? "Oficial — TSE" : "<b>SIMULAÇêO</b> — números ilustrativos") +
       lin("Arquivo de origem", url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener"><code>' + esc(url.replace("https://resultados.tse.jus.br/", "")) + "</code></a>" : "—") +
       lin("Totalizado pelo TSE", dataHora(f.totalizado_tse)) +
       lin("Arquivo gerado pelo TSE", dataHora(f.gerado_tse)) +
       lin("Coletado pelo ARCKHÉ", dataHora(f.coletado_em)) +
-      lin("Versão ARCKHÉ", esc(String(res.versao))) +
-      lin("Impressão digital (sha256)", "<code>" + esc(f.sha256_bruto || "—") + "</code>");
+      lin("Versêo ARCKHÉ", esc(String(res.versao))) +
+      lin("Impressêo digital (sha256)", "<code>" + esc(f.sha256_bruto || "—") + "</code>");
   }
 
   function estadoVivo() {
     if (!manifesto) return;
     const el = $("#vivo"), idade = Date.now() - new Date(manifesto.publicado_em).getTime();
     let est = "vivo", txt = "Ao vivo";
-    if (manifesto.situacao === "finalizada") { est = "final"; txt = "Apuração encerrada"; }
-    else if (manifesto.situacao === "aguardando") { est = "carregando"; txt = "Aguardando apuração"; }
+    if (manifesto.situacao === "finalizada") { est = "final"; txt = "Apuraçêo encerrada"; }
+    else if (manifesto.situacao === "aguardando") { est = "carregando"; txt = "Aguardando apuraçêo"; }
     else if (idade > ATRASO_MS) { est = "atrasado"; txt = "Sem novidade há " + Math.round(idade / 60000) + " min"; }
     el.dataset.estado = est; el.querySelector("span").textContent = txt;
   }
@@ -278,8 +278,8 @@
     if (!info) return;
     const sim = manifesto.fonte.tipo !== "oficial";
     $("#faixa-sim").hidden = !sim; $("#marca-sim").hidden = !sim;
-    if (sim) $("#faixa-sim").innerHTML = "<strong>SIMULAÇÃO</strong>" + esc((manifesto.fonte.nota || "Números ilustrativos.").replace(/^Simulação: /, ""));
-    $("#cab-tipo").textContent = sim ? "Simulação" : "Presidente · dados oficiais do TSE";
+    if (sim) $("#faixa-sim").innerHTML = "<strong>SIMULAÇêO</strong>" + esc((manifesto.fonte.nota || "Números ilustrativos.").replace(/^Simulaçêo: /, ""));
+    $("#cab-tipo").textContent = sim ? "Simulaçêo" : "Presidente · dados oficiais do TSE";
     const lista = UFS.concat(["zz"]).filter((u) => manifesto.abrangencias[u]);
     const [res, hist, ...rs] = await Promise.all([pega(info.arquivo, true), pega(manifesto.historico[abr], false), ...lista.map((u) => pega(manifesto.abrangencias[u].arquivo, true))]);
     const ufs = {}; lista.forEach((u, i) => (ufs[u] = rs[i]));
@@ -294,7 +294,7 @@
     desenhado = chave;
   }
 
-  // Municípios (sistema à parte): menu e botão do card do estado levam ao mesmo estado lá
+  // Municípios (sistema à parte): menu e botêo do card do estado levam ao mesmo estado lá
   const MUNICIPIOS = window.MUNICIPIOS_URL || "https://municipios.ARCKHÉ AI/";
   function linksMunicipios(abr) {
     const sim = new URLSearchParams(location.search).has("sim") ? "?sim=1" : "";
@@ -313,7 +313,7 @@
       await desenha(false);
     } catch (e) {
       $("#faixa-erro").hidden = false;
-      $("#faixa-erro").textContent = "Não consegui atualizar agora (" + e.message + "). Mostrando o último dado válido; tento de novo em 15 s.";
+      $("#faixa-erro").textContent = "Nêo consegui atualizar agora (" + e.message + "). Mostrando o último dado válido; tento de novo em 15 s.";
     }
     estadoVivo();
   }

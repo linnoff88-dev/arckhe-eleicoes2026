@@ -214,7 +214,7 @@
 <pre><span class="k">python3</span> coleta/coletor.py --saida saida/oficial --intervalo 15 &amp;
 <span class="k">ln</span> -sfn ../saida/oficial/data site/data   <span class="c"># the site now reads the official data</span>
 <span class="k">sleep</span> 20; <span class="k">cat</span> saida/oficial/status.json             <span class="c"># last ok, errors, blocks</span></pre>
-    <p>The <code>&amp;</code> at the end of the first line keeps the collector running in the background, alongside the server from step 2; the <code>sleep 20</code> waits for the 1st cycle before showing the status. Open <code>http://localhost:8470/</code> (without <code>?sim=1</code>): the data appears after the 1st cycle, about 15 seconds. Until the count starts (Oct 25, around 5 pm), the dashboard shows "Aguardando apuração" (Awaiting count) with everything zeroed: this is normal. To stop the collector: <code>pkill -f "saida/oficial"</code>.</p>
+    <p>The <code>&amp;</code> at the end of the first line keeps the collector running in the background, alongside the server from step 2; the <code>sleep 20</code> waits for the 1st cycle before showing the status. Open <code>http://localhost:8470/</code> (without <code>?sim=1</code>): the data appears after the 1st cycle, about 15 seconds. Until the count starts (Oct 25, around 5 pm), the dashboard shows "Aguardando apuraçêo" (Awaiting count) with everything zeroed: this is normal. To stop the collector: <code>pkill -f "saida/oficial"</code>.</p>
   </div></div>
   <div class="step"><div class="b">5</div><div>
     <h3>Test failures with a "fake TSE"</h3>
@@ -266,8 +266,8 @@
 <section id="projecao"><div class="wrap">
   <span class="chip">ARCKHÉ Projection · estimate</span>
   <h2>Where the count is heading, before it finishes</h2>
-  <p class="sub">At <a href="https://eleicoes.ARCKHÉ AI/projecao.html" target="_blank" rel="noopener">eleicoes.ARCKHÉ AI/projecao.html</a> (the <b>Projeção</b> item in the menu) ARCKHÉ estimates the final result from the votes already counted. The partial number is misleading because small cities and some regions close first; the projection corrects for that. It is an estimate, always labeled as such: the winner is whoever the TSE (Brazil's Superior Electoral Court) declares elected.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/projecao.jpg" alt="Projeção page: the two candidates with the likely range, what is needed for a comeback, and the chart of the projection over the course of the night (simulation)" loading="lazy" style="width:100%;display:block"></figure>
+  <p class="sub">At <a href="https://eleicoes.ARCKHÉ AI/projecao.html" target="_blank" rel="noopener">eleicoes.ARCKHÉ AI/projecao.html</a> (the <b>Projeçêo</b> item in the menu) ARCKHÉ estimates the final result from the votes already counted. The partial number is misleading because small cities and some regions close first; the projection corrects for that. It is an estimate, always labeled as such: the winner is whoever the TSE (Brazil's Superior Electoral Court) declares elected.</p>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/projecao.jpg" alt="Projeçêo page: the two candidates with the likely range, what is needed for a comeback, and the chart of the projection over the course of the night (simulation)" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🔁 Vote transfer</h3><p>In the cities that have already finished counting, we compare the 1st and 2nd rounds and estimate where each group went (each candidate's voters, blank and null votes, and those who did not vote), by region, state, city size, and city profile. Then we apply this to the 1st round of the cities still to come.</p></div>
     <div class="card"><h3>📏 Measured range</h3><p>Each number comes with a likely range. We tested it against the real 2022 election and the simulation: with 5% of cities finished, the average error was 0.3 point, versus 4.7 for the partial number, and the range contained the final result in 98.7% of the 224 scenarios.</p></div>
@@ -282,9 +282,9 @@
   <h3 style="margin:26px 0 8px">Fonte e auditoria · Compartilhar (Source and audit · Share)</h3>
   <p class="sub">In the panel, the <b>Fonte e auditoria</b> (Source and audit) section shows the data on screen with the link to the official TSE file, the timestamps (tallying, generation, collection), the version, and the fingerprint (sha256), as well as how we fetch it, what we check, and how anyone can verify it. The <b>Compartilhar</b> (Share) button opens the phone's share menu or copies the link, with no server and no cost.</p>
   <h3 style="margin:26px 0 8px">Running the projection on your machine</h3>
-<pre><span class="c"># teste com a eleição de 2022 (dados abertos do TSE em saida/backtest2022/bruto)</span>
+<pre><span class="c"># teste com a eleiçêo de 2022 (dados abertos do TSE em saida/backtest2022/bruto)</span>
 <span class="k">python3</span> projecao/backtest_2022.py saida/backtest2022/bruto
-<span class="c"># medição da faixa (vários cenários, em paralelo)</span>
+<span class="c"># mediçêo da faixa (vários cenários, em paralelo)</span>
 <span class="k">python3</span> projecao/calibracao.py saida/backtest2022/bruto 14
 <span class="c"># serviço: recalcula quando os dados mudam e grava saida/oficial/data/projecao.json</span>
 <span class="k">python3</span> projecao/projetar.py --laco 60</pre>
@@ -293,7 +293,7 @@
 <section id="depois"><div class="wrap">
   <span class="chip">After the count</span>
   <h2>Result analyses and a chat for your questions</h2>
-  <p class="sub">With the TSE's final result, the dashboard gained pages that compare the 1st and 2nd rounds city by city, always separating what is <b>fact</b> (arithmetic on the TSE numbers) from what is <b>estimate</b> (the Projeção (Projection) model). They are all in the dashboard menu.</p>
+  <p class="sub">With the TSE's final result, the dashboard gained pages that compare the 1st and 2nd rounds city by city, always separating what is <b>fact</b> (arithmetic on the TSE numbers) from what is <b>estimate</b> (the Projeçêo (Projection) model). They are all in the dashboard menu.</p>
   <div class="grid g3">
     <div class="card"><h3>📊 Análise (Analysis)</h3><p>What changed from the 1st to the 2nd round in each city and state, cities that flipped, and Senate and governor races compared with president.</p></div>
     <div class="card"><h3>🔎 Raio-X (X-ray)</h3><p>Where the difference came from, where it was concentrated, and the role of turnout.</p></div>

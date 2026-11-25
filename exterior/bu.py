@@ -1,6 +1,6 @@
 """Lê o boletim de urna (bu.dat) do TSE: BER/ASN.1 (EntidadeEnvelopeGenerico com EntidadeBoletimUrna dentro).
 
-Sem biblioteca externa: percorre o BER e acha as estruturas pela forma, conforme a especificação pública do TSE:
+Sem biblioteca externa: percorre o BER e acha as estruturas pela forma, conforme a especificaçêo pública do TSE:
   ResultadoVotacaoPorEleicao ::= SEQUENCE { idEleicao, qtdEleitoresAptos, ..., resultadosVotacao SEQUENCE OF ResultadoVotacao }
   ResultadoVotacao           ::= SEQUENCE { tipoVoto, qtdComparecimento, totaisVotosCargo SEQUENCE OF TotalVotosCargo }
   TotalVotosCargo            ::= SEQUENCE { [1] codigoCargo, ordemImpressao, votosVotaveis SEQUENCE OF TotalVotosVotavel }
@@ -71,7 +71,7 @@ def conteudo(envelope):
 
 
 def ler(dados, id_eleicao, cargo=1):
-    """Devolve {aptos, comparecimento, votos{numero: n}, brancos, nulos} da eleição/cargo pedidos."""
+    """Devolve {aptos, comparecimento, votos{numero: n}, brancos, nulos} da eleiçêo/cargo pedidos."""
     bu = arvore(conteudo(dados))
     for no in _seqs(bu):
         f = no[2]
@@ -100,7 +100,7 @@ def ler(dados, id_eleicao, cargo=1):
                     elif tipo == 3:
                         res["nulos"] += qtd
         return res
-    raise ValueError(f"eleição {id_eleicao} não encontrada no boletim")
+    raise ValueError(f"eleiçêo {id_eleicao} nêo encontrada no boletim")
 
 
 if __name__ == "__main__":

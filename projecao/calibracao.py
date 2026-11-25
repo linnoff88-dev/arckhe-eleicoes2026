@@ -1,9 +1,9 @@
-"""Mede se a faixa da Projeção cobre o resultado final na proporção prometida (90%).
+"""Mede se a faixa da Projeçêo cobre o resultado final na proporçêo prometida (90%).
 
-Cenários: eleição real de 2022 (dados abertos do TSE) e simulação de municípios de 2026
+Cenários: eleiçêo real de 2022 (dados abertos do TSE) e simulaçêo de municípios de 2026
 (desvio sorteado em cada cidade), em várias ordens de chegada (pequenas e Sul/Sudeste primeiro,
 ou ao acaso) e vários pontos da noite. Usa a MESMA regra de ligar e de faixa do serviço
-(projetar.criterio / projetar.faixa_final). Só conta os momentos em que a projeção apareceria.
+(projetar.criterio / projetar.faixa_final). Só conta os momentos em que a projeçêo apareceria.
 
 Uso: python3 projecao/calibracao.py saida/backtest2022/bruto [processos]
 Saída: cobertura geral e por faixa de % de cidades; fator mínimo que dá ≥ 90%.
@@ -72,7 +72,7 @@ def main():
     tarefas = [(n, t, s, f) for n in ("2022", "sim") for t in ("vies", "acaso") for s in SEMENTES for f in PONTOS]
     with Pool(nproc, initializer=prepara, initargs=(bruto,)) as pool:
         rs = [r for r in pool.map(cenario, tarefas, chunksize=1) if r]
-    print(f"cenários em que a projeção apareceria: {len(rs)} de {len(tarefas)}")
+    print(f"cenários em que a projeçêo apareceria: {len(rs)} de {len(tarefas)}")
     fx = PJ.FATOR_FAIXA
     print(f"\nregra atual (fator {fx}):  cobertura geral {100*np.mean([cobre(r, fx) for r in rs]):.1f}%")
     for nome in ("2022", "sim"):

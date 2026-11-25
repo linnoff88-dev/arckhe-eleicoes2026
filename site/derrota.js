@@ -24,14 +24,14 @@
   function achados() {
     var p = d.placar, gv = p.votos_gov_1t.pct, sv = p.votos_sen_1t.pct, c = d.conta, b = c.brasil, ex = c.exercicio || {}, g = c.estimativa.grupos || {}, dv = d.divisao;
     $("dr-perg-sub").textContent = "O campo de Flávio elegeu mais governadores e senadores que o de Lula. Flávio também teve mais votos no 1º turno. Mesmo assim, Lula venceu o 2º turno com " + p1(d.tse.pct_validos[A]) + " dos votos válidos. O que os números do TSE mostram sobre isso:";
-    var t = g.terceiros || {}, nb = (g["Brancos e nulos"] || {}), nv = (g["Não votou"] || {});
+    var t = g.terceiros || {}, nb = (g["Brancos e nulos"] || {}), nv = (g["Nêo votou"] || {});
     var itens = [
       ["fato", "O campo de Flávio elegeu <b>" + p.governadores.F.n + " governadores</b> (campo de Lula: " + p.governadores.L.n + "; outros: " + p.governadores.O.n + ") e <b>" + p.senadores.F.n + " dos 54 senadores</b> (campo de Lula: " + p.senadores.L.n + "; outros: " + p.senadores.O.n + ")."],
       ["fato", "Mas os aliados de cada lado tiveram <b>menos votos que o próprio presidenciável</b>. Para governador, o campo de Flávio teve " + p1(gv.F) + " dos válidos e Flávio, " + p1(p.pres_1t.pct_flavio) + ". O campo de Lula teve " + p1(gv.L) + " e Lula, " + p1(p.pres_1t.pct_lula) + ". Lula teve " + p1(p.pres_1t.pct_lula - gv.L).replace("%", "") + " pontos a mais que os aliados dele; Flávio, " + p1(p.pres_1t.pct_flavio - gv.F).replace("%", "") + "."],
-      ["fato", "<b>" + p1(gv.O) + " dos votos para governador</b> foram para candidatos sem PT nem PL na coligação. Esses votos não entram no placar de nenhum dos dois campos."],
+      ["fato", "<b>" + p1(gv.O) + " dos votos para governador</b> foram para candidatos sem PT nem PL na coligaçêo. Esses votos nêo entram no placar de nenhum dos dois campos."],
       ["fato", "Em <b>" + dv.estados_F_lula.length + " estados</b> (" + lista(dv.estados_F_lula) + ") o governador eleito é do campo de Flávio e Lula venceu. Cidade a cidade, isso aconteceu em <b>" + n(dv.cidades.F_lula.cidades) + " cidades</b> com " + mi(dv.cidades.F_lula.eleitores) + " de eleitores. O contrário (governador do campo de Lula e Flávio vencendo) ocorreu em " + n(dv.cidades.L_flavio.cidades) + " cidades, com " + mi(dv.cidades.L_flavio.eleitores) + "."],
       ["fato", "Flávio terminou o 1º turno <b>" + mi(-b.margem_1t) + "</b> votos à frente. No 2º turno, Lula ganhou " + mi(b.ganho_lula, 1) + " e Flávio, " + mi(b.ganho_flavio, 1) + ". Do saldo de " + mi(ex.bolo) + " de votos a mais para os dois, Flávio ficou com " + p1(ex.parte_flavio) + "; para vencer, precisaria de " + p1(ex.flavio_precisava_pct) + "."],
-      ["est", "Pelo modelo, os eleitores de Cury, Renan Santos, Caiado e dos outros candidatos <b>se dividiram quase ao meio</b> (≈" + mi(t[A]) + " para Lula e ≈" + mi(t[B]) + " para Flávio). A diferença aparece em quem votou branco ou nulo ou não votou no 1º turno: ≈" + mi((nb[A] || 0) + (nv[A] || 0)) + " para Lula e ≈" + mi((nb[B] || 0) + (nv[B] || 0)) + " para Flávio."],
+      ["est", "Pelo modelo, os eleitores de Cury, Renan Santos, Caiado e dos outros candidatos <b>se dividiram quase ao meio</b> (≈" + mi(t[A]) + " para Lula e ≈" + mi(t[B]) + " para Flávio). A diferença aparece em quem votou branco ou nulo ou nêo votou no 1º turno: ≈" + mi((nb[A] || 0) + (nv[A] || 0)) + " para Lula e ≈" + mi((nb[B] || 0) + (nv[B] || 0)) + " para Flávio."],
       ["fato", "<b>" + n(d.virada.para_lula) + " cidades</b> passaram a ter Lula como mais votado no 2º turno e " + n(d.virada.para_flavio) + " passaram para Flávio. " + (d.virada.estados_mudaram.length ? "Só " + (d.virada.estados_mudaram.length === 1 ? "um estado trocou" : d.virada.estados_mudaram.length + " estados trocaram") + " de líder: " + d.virada.estados_mudaram.map(ufn).join(", ") + "." : "Nenhum estado trocou de líder.") + " Flávio venceu em " + p.estados_presidente.flavio.n + " estados e Lula em " + p.estados_presidente.lula.n + "; quem decide é a soma dos votos do país."]
     ];
     $("dr-achados").innerHTML = itens.map(function (i) { return '<div class="dr-ach">' + tag(i[0]) + "<p>" + i[1] + "</p></div>"; }).join("");
@@ -45,14 +45,14 @@
   }
   function placar() {
     var p = d.placar, G = p.governadores, S = p.senadores, et = p.eleitores_total;
-    $("dr-campo-def").innerHTML = "<b>Como cada candidato foi classificado.</b> Campo de Lula = candidato de coligação com o PT (ou da federação dele). Campo de Flávio = candidato de coligação com o PL. Os demais ficam em “outros”. É um critério formal, do registro no TSE, e pode surpreender: Ciro Gomes (PSDB, CE) e JHC (PSDB, AL) estão no campo de Flávio porque a coligação deles incluía o PL; Renan Filho (MDB, AL) e Omar Aziz (PSD, AM) estão no campo de Lula porque a deles incluía o PT. Estar na coligação não quer dizer que o candidato fez campanha para o presidenciável.";
+    $("dr-campo-def").innerHTML = "<b>Como cada candidato foi classificado.</b> Campo de Lula = candidato de coligaçêo com o PT (ou da federaçêo dele). Campo de Flávio = candidato de coligaçêo com o PL. Os demais ficam em “outros”. É um critério formal, do registro no TSE, e pode surpreender: Ciro Gomes (PSDB, CE) e JHC (PSDB, AL) estêo no campo de Flávio porque a coligaçêo deles incluía o PL; Renan Filho (MDB, AL) e Omar Aziz (PSD, AM) estêo no campo de Lula porque a deles incluía o PT. Estar na coligaçêo nêo quer dizer que o candidato fez campanha para o presidenciável.";
     pilha($("dr-gov-barra"), 27, [
       { nm: CAMPO.F, v: G.F.n, cor: COR.F, extra: mi(G.F.eleitores) + " de eleitores (" + p1(100 * G.F.eleitores / et) + ")" },
       { nm: CAMPO.L, v: G.L.n, cor: COR.L, extra: mi(G.L.eleitores) + " de eleitores (" + p1(100 * G.L.eleitores / et) + ")" },
       { nm: CAMPO.O, v: G.O.n, cor: COR.O, extra: mi(G.O.eleitores) + " de eleitores (" + p1(100 * G.O.eleitores / et) + ")" }
     ], "");
     var lid = Object.keys(d.ufs).filter(function (uf) { return d.ufs[uf].governador.status !== "eleito"; });
-    if (lid.length) $("dr-gov-barra").insertAdjacentHTML("beforeend", '<p class="pj-nota">Em ' + lid.map(ufn).join(", ") + " a apuração do 2º turno para governador ainda não terminou; vale o mais votado até agora (" + lid.map(function (uf) { return esc(bonito(d.ufs[uf].governador.nome)); }).join(", ") + ").</p>");
+    if (lid.length) $("dr-gov-barra").insertAdjacentHTML("beforeend", '<p class="pj-nota">Em ' + lid.map(ufn).join(", ") + " a apuraçêo do 2º turno para governador ainda nêo terminou; vale o mais votado até agora (" + lid.map(function (uf) { return esc(bonito(d.ufs[uf].governador.nome)); }).join(", ") + ").</p>");
     pilha($("dr-sen-barra"), 54, [
       { nm: CAMPO.F, v: S.F.n, cor: COR.F }, { nm: CAMPO.L, v: S.L.n, cor: COR.L }, { nm: CAMPO.O, v: S.O.n, cor: COR.O }
     ], "");
@@ -70,10 +70,10 @@
       }).join("") + "</div></div>";
     }).join("");
     $("dr-cmp-nota").innerHTML = "Votos absolutos no Brasil (sem exterior): governadores do campo de Flávio <b>" + mi(gv.F) + "</b> x Flávio no 1º turno <b>" + mi(p1t.flavio) + "</b>; campo de Lula <b>" + mi(gv.L) + "</b> x Lula <b>" + mi(p1t.lula) + "</b>. " +
-      "Senado: cada eleitor votou em 2 senadores, então os votos somam o dobro. Dividindo por 2 só para comparar a escala: campo de Flávio ≈" + mi(sv.F / 2) + ", campo de Lula ≈" + mi(sv.L / 2) + ". Por isso a comparação justa é em % dos válidos. Um campo com dois candidatos fortes no mesmo estado (por exemplo DF e SP) soma mais votos que um campo com um só.";
+      "Senado: cada eleitor votou em 2 senadores, entêo os votos somam o dobro. Dividindo por 2 só para comparar a escala: campo de Flávio ≈" + mi(sv.F / 2) + ", campo de Lula ≈" + mi(sv.L / 2) + ". Por isso a comparaçêo justa é em % dos válidos. Um campo com dois candidatos fortes no mesmo estado (por exemplo DF e SP) soma mais votos que um campo com um só.";
   }
 
-  // ---------- 2. divisão ----------
+  // ---------- 2. divisêo ----------
   function divisao() {
     var dv = d.divisao, U = d.ufs, c = dv.cidades;
     var card = function (tit, val, sub, cor) { return '<div class="an-card"' + (cor ? ' style="--cor:' + cor + '"' : "") + '><div class="t">' + tit + '</div><div class="v num">' + val + '</div><div class="s">' + sub + "</div></div>"; };
@@ -97,7 +97,7 @@
           '<i class="an-mk" style="left:' + u.flavio_2t + "%;background:" + cor + '"></i>' +
           (u.gov1_F ? '<i class="an-mk s" style="left:' + u.gov1_F + '%;transform:translateX(-50%)"></i>' : "") +
           '<i class="an-mk q" style="left:' + u.senado_F + '%"></i></div><div class="vl num">' + pp(dif) + "</div></div>";
-      }).join("") + (function () { var sem = ks.filter(function (uf) { return !U[uf].gov1_F; }); return sem.length ? '<p class="pj-nota">Sem quadrado branco: o campo de Flávio não teve candidato a governador (' + sem.map(ufn).join(", ") + ").</p>" : ""; })();
+      }).join("") + (function () { var sem = ks.filter(function (uf) { return !U[uf].gov1_F; }); return sem.length ? '<p class="pj-nota">Sem quadrado branco: o campo de Flávio nêo teve candidato a governador (' + sem.map(ufn).join(", ") + ").</p>" : ""; })();
     // mapa
     var cat = function (u) {
       var gc = u.governador.campo, pv = u.lider_2t;
@@ -110,7 +110,7 @@
     if (mapa) {
       $("dr-div-mapa").innerHTML = '<svg viewBox="' + mapa.viewBox + '" role="img" aria-label="Mapa: campo do governador eleito e presidente que venceu em cada estado">' + Object.keys(mapa.ufs).map(function (uf) {
         var u = U[uf], k = u ? cat(u) : null;
-        return '<path d="' + mapa.ufs[uf].d + '" fill="' + (k ? CAT[k][1] : "var(--pend)") + '" fill-opacity="' + (k ? CAT[k][2] : "1") + '" stroke="var(--bg)" stroke-width="1"><title>' + esc(ufn(uf)) + (u ? ": governador " + esc(bonito(u.governador.nome)) + " (" + esc(u.governador.partido) + ", " + CAMPO[u.governador.campo] + (u.governador.status !== "eleito" ? ", liderando a apuração" : "") + "); " + (u.lider_2t === A ? "Lula" : "Flávio") + " venceu" : "") + "</title></path>";
+        return '<path d="' + mapa.ufs[uf].d + '" fill="' + (k ? CAT[k][1] : "var(--pend)") + '" fill-opacity="' + (k ? CAT[k][2] : "1") + '" stroke="var(--bg)" stroke-width="1"><title>' + esc(ufn(uf)) + (u ? ": governador " + esc(bonito(u.governador.nome)) + " (" + esc(u.governador.partido) + ", " + CAMPO[u.governador.campo] + (u.governador.status !== "eleito" ? ", liderando a apuraçêo" : "") + "); " + (u.lider_2t === A ? "Lula" : "Flávio") + " venceu" : "") + "</title></path>";
       }).join("") + "</svg>";
     }
     var grupos = {};
@@ -134,7 +134,7 @@
       card("Flávio ganhou do 1º para o 2º turno", mi(b.ganho_flavio, 1), "votos a mais (Brasil e exterior)", COR.F) +
       card("Votos de outros candidatos no 1º turno", mi(ex.livres_br), "ficaram livres para o 2º turno") +
       card("Comparecimento", mi(ci.comp, 1), "eleitores a mais votaram no 2º turno *") +
-      card("Brancos e nulos", mi(ci.bn, 1), "variação do 1º para o 2º turno *") +
+      card("Brancos e nulos", mi(ci.bn, 1), "variaçêo do 1º para o 2º turno *") +
       card("Saldo em jogo", mi(ex.bolo), "soma do que os dois ganharam");
     var pf = ex.parte_flavio || 0, pl = ex.parte_lula || 0, need = ex.flavio_precisava_pct;
     $("dr-bolo").innerHTML = '<h3 class="an-h3">Como o saldo de ' + mi(ex.bolo) + " se dividiu</h3>" +
@@ -143,9 +143,9 @@
       '<span style="flex:' + pl + " 1 0;background:" + COR.L + '">Lula ' + p1(pl).replace(",0%", "%") + "</span>" +
       (need != null ? '<i class="mk" style="left:' + need + '%"><em>Flávio venceria a partir de ' + p1(need) + "</em></i>" : "") + "</div>" +
       '<div class="rot"><span>Flávio: ' + mi(b.ganho_flavio, 1) + "</span><span>Lula: " + mi(b.ganho_lula, 1) + "</span></div>";
-    $("dr-bolo-nota").innerHTML = "* Comparecimento e brancos/nulos: só nas " + n(ci.comparadas) + " de " + n(ci.total) + " cidades já finalizadas nos dois turnos (" + mi(ci.eleitores) + " de eleitores). Nessas cidades Lula ganhou " + mi(ci.ganho_lula, 1) + " e Flávio " + mi(ci.ganho_flavio, 1) + ". Os demais números deste bloco são do Brasil todo, com o exterior. O “saldo” é líquido: mostra o resultado final da troca, não quantas pessoas mudaram de voto.";
+    $("dr-bolo-nota").innerHTML = "* Comparecimento e brancos/nulos: só nas " + n(ci.comparadas) + " de " + n(ci.total) + " cidades já finalizadas nos dois turnos (" + mi(ci.eleitores) + " de eleitores). Nessas cidades Lula ganhou " + mi(ci.ganho_lula, 1) + " e Flávio " + mi(ci.ganho_flavio, 1) + ". Os demais números deste bloco sêo do Brasil todo, com o exterior. O “saldo” é líquido: mostra o resultado final da troca, nêo quantas pessoas mudaram de voto.";
     // origens (estimativa)
-    var g = c.estimativa.grupos || {}, orig = [["terceiros", "Eleitores dos outros candidatos", "Cury, Renan Santos, Caiado e mais 7"], ["Brancos e nulos", "Quem votou branco ou nulo", "no 1º turno"], ["Não votou", "Quem não votou", "no 1º turno"]];
+    var g = c.estimativa.grupos || {}, orig = [["terceiros", "Eleitores dos outros candidatos", "Cury, Renan Santos, Caiado e mais 7"], ["Brancos e nulos", "Quem votou branco ou nulo", "no 1º turno"], ["Nêo votou", "Quem nêo votou", "no 1º turno"]];
     var mx = 1;
     orig.forEach(function (o) { var x = g[o[0]] || {}; mx = Math.max(mx, x[A] || 0, x[B] || 0); });
     $("dr-orig-leg").innerHTML = '<span><i style="background:' + COR.L + '"></i>Foi para Lula</span><span><i style="background:' + COR.F + '"></i>Foi para Flávio</span>';
@@ -156,15 +156,15 @@
       }).join("") + "</div></div>";
     }).join("");
     var tb = (d.hipoteses.terceiros || []);
-    $("dr-terc").querySelector("thead").innerHTML = "<tr><th>Votou no 1º turno em</th><th>Votos</th><th>Lula</th><th>Flávio</th><th>Branco/nulo</th><th>Não votou</th></tr>";
+    $("dr-terc").querySelector("thead").innerHTML = "<tr><th>Votou no 1º turno em</th><th>Votos</th><th>Lula</th><th>Flávio</th><th>Branco/nulo</th><th>Nêo votou</th></tr>";
     $("dr-terc").querySelector("tbody").innerHTML = tb.map(function (o) {
-      var nm = o.origem === "Não votou" ? "Não votou" : o.origem === "Brancos e nulos" ? "Branco ou nulo" : bonito(o.origem);
+      var nm = o.origem === "Nêo votou" ? "Nêo votou" : o.origem === "Brancos e nulos" ? "Branco ou nulo" : bonito(o.origem);
       return "<tr><td>" + esc(nm) + "</td><td>" + mi(o.votos_1t) + "</td><td>" + p1(o.lula) + "</td><td>" + p1(o.flavio) + "</td><td>" + p1(o.bn) + "</td><td>" + p1(o.nv) + "</td></tr>";
     }).join("");
     // exercício
     $("dr-exerc").innerHTML =
-      '<div><b class="g num">' + mi(ex.virar_meia_margem) + "</b>de eleitores que escolheram Lula, se tivessem escolhido Flávio, empatariam a eleição. Cada voto trocado tira um de um lado e põe no outro, por isso basta metade da diferença. É " + p1(100 * ex.virar_meia_margem / ex.livres_br) + " dos " + mi(ex.livres_br) + " de votos dos outros candidatos no 1º turno.</div>" +
-      '<div><b class="g num">' + mi(ex.virar_margem) + "</b>de votos novos só para Flávio (de quem anulou, votou branco ou não votou) também empatariam, sem tirar nenhum voto de Lula.</div>" +
+      '<div><b class="g num">' + mi(ex.virar_meia_margem) + "</b>de eleitores que escolheram Lula, se tivessem escolhido Flávio, empatariam a eleiçêo. Cada voto trocado tira um de um lado e põe no outro, por isso basta metade da diferença. É " + p1(100 * ex.virar_meia_margem / ex.livres_br) + " dos " + mi(ex.livres_br) + " de votos dos outros candidatos no 1º turno.</div>" +
+      '<div><b class="g num">' + mi(ex.virar_margem) + "</b>de votos novos só para Flávio (de quem anulou, votou branco ou nêo votou) também empatariam, sem tirar nenhum voto de Lula.</div>" +
       '<div><b class="g num">' + mi(ex.flavio_precisava_ganhar) + "</b>é o que Flávio precisaria ter ganhado do saldo de " + mi(ex.bolo) + " (" + p1(ex.flavio_precisava_pct) + "), em vez de " + mi(d.conta.brasil.ganho_flavio) + " (" + p1(ex.parte_flavio) + "). A diferença é de " + mi(ex.faltou) + " de votos.</div>";
   }
 
@@ -201,47 +201,47 @@
   function hipoteses() {
     var U = d.ufs, h = d.hipoteses, hg = h.governador, q = h.comparecimento_quartis || [], ne = d.divisao.sen_F_acima_flavio_1t.filter(function (u) { return U[u].regiao === "NE"; });
     var dShare = function (u) { var s1 = 100 * u.flavio_1t_votos / (u.flavio_1t_votos + u.lula_1t_votos); return u.flavio_2t - s1; };
-    var t = (d.conta.estimativa.grupos || {}).terceiros || {}, terc = (h.terceiros || []).filter(function (o) { return o.origem !== "Brancos e nulos" && o.origem !== "Não votou" && !/^Outros/.test(o.origem); });
+    var t = (d.conta.estimativa.grupos || {}).terceiros || {}, terc = (h.terceiros || []).filter(function (o) { return o.origem !== "Brancos e nulos" && o.origem !== "Nêo votou" && !/^Outros/.test(o.origem); });
     var gvO = d.placar.votos_gov_1t.pct.O;
     var H = [
       { t: "Voto pessoal em lideranças locais",
         dados: "No Nordeste, os candidatos a senador do campo de Flávio tiveram bem mais votos que ele no 1º turno: " + ne.map(function (u) { return U[u].nome + " " + pp(U[u].dif_sen_F); }).join(", ") + ". Nesses estados, a parte de Flávio entre os dois mudou assim do 1º para o 2º turno: " + ne.map(function (u) { return u.toUpperCase() + " " + pp(dShare(U[u])); }).join(", ") + ". Nesses estados, o resultado para senador e o resultado para presidente foram bem diferentes.",
-        sim: "Pesquisa com o mesmo eleitor mostrando que muitos votaram no senador aliado e em Lula; ou o mesmo padrão em eleições anteriores com esses nomes.",
-        nao: "Se os votos a mais dos senadores vierem de eleitores de outros presidenciáveis (Cury, Renan Santos, Caiado), e não de eleitores de Lula." },
+        sim: "Pesquisa com o mesmo eleitor mostrando que muitos votaram no senador aliado e em Lula; ou o mesmo padrêo em eleições anteriores com esses nomes.",
+        nao: "Se os votos a mais dos senadores vierem de eleitores de outros presidenciáveis (Cury, Renan Santos, Caiado), e nêo de eleitores de Lula." },
       { t: "O eleitor de centro se dividiu",
-        dados: "Pelo modelo " + tag("est") + ", os eleitores de " + terc.map(function (o) { return bonito(o.origem) + " (" + p1(o.lula) + " Lula, " + p1(o.flavio) + " Flávio)"; }).join("; ") + " se repartiram. Somando todos os outros candidatos: ≈" + mi(t[A]) + " para Lula e ≈" + mi(t[B]) + " para Flávio. Se isso estiver certo, esses votos quase se anularam e não explicam sozinhos a virada.",
-        sim: "Pesquisas depois da eleição com eleitores desses candidatos chegando a uma divisão parecida.",
-        nao: "Pesquisas mostrando uma divisão muito diferente, por exemplo a maioria para um dos lados." },
-      { t: "Quem não votou ou anulou no 1º turno decidiu",
-        dados: "Fato: o comparecimento subiu " + mi(d.conta.cidades.comp) + " e brancos e nulos caíram " + mi(-d.conta.cidades.bn) + " nas cidades comparadas. Pelo modelo " + tag("est") + ", quase todos esses votos foram para Lula. Mas cidade a cidade a ligação é fraca: dividindo as cidades em 4 grupos pelo quanto o comparecimento subiu, a parte de Lula entre os dois subiu " + q.map(function (x) { return pp(x.lula_pp); }).join(", ") + " (do grupo que menos subiu para o que mais subiu).",
-        sim: "Dados por seção eleitoral ou por perfil de eleitor (o TSE publica depois) mostrando que quem voltou a votar escolheu Lula.",
+        dados: "Pelo modelo " + tag("est") + ", os eleitores de " + terc.map(function (o) { return bonito(o.origem) + " (" + p1(o.lula) + " Lula, " + p1(o.flavio) + " Flávio)"; }).join("; ") + " se repartiram. Somando todos os outros candidatos: ≈" + mi(t[A]) + " para Lula e ≈" + mi(t[B]) + " para Flávio. Se isso estiver certo, esses votos quase se anularam e nêo explicam sozinhos a virada.",
+        sim: "Pesquisas depois da eleiçêo com eleitores desses candidatos chegando a uma divisêo parecida.",
+        nao: "Pesquisas mostrando uma divisêo muito diferente, por exemplo a maioria para um dos lados." },
+      { t: "Quem nêo votou ou anulou no 1º turno decidiu",
+        dados: "Fato: o comparecimento subiu " + mi(d.conta.cidades.comp) + " e brancos e nulos caíram " + mi(-d.conta.cidades.bn) + " nas cidades comparadas. Pelo modelo " + tag("est") + ", quase todos esses votos foram para Lula. Mas cidade a cidade a ligaçêo é fraca: dividindo as cidades em 4 grupos pelo quanto o comparecimento subiu, a parte de Lula entre os dois subiu " + q.map(function (x) { return pp(x.lula_pp); }).join(", ") + " (do grupo que menos subiu para o que mais subiu).",
+        sim: "Dados por seçêo eleitoral ou por perfil de eleitor (o TSE publica depois) mostrando que quem voltou a votar escolheu Lula.",
         nao: "Se a mudança tiver vindo de eleitores que votaram nos dois turnos e trocaram de candidato." },
-      { t: "Governador aliado não levou votos para o presidenciável",
+      { t: "Governador aliado nêo levou votos para o presidenciável",
         dados: "Nos " + hg.F.ufs + " estados com governador do campo de Flávio, a parte de Lula entre os dois foi de " + p1(hg.F.lula_entre_dois_1t) + " no 1º turno para " + p1(hg.F.lula_entre_dois_2t) + " no 2º (" + pp(hg.F.lula_entre_dois_2t - hg.F.lula_entre_dois_1t) + "). Nos " + hg.L.ufs + " com governador do campo de Lula: " + pp(hg.L.lula_entre_dois_2t - hg.L.lula_entre_dois_1t) + ". Nos " + hg.O.ufs + " de outros campos: " + pp(hg.O.lula_entre_dois_2t - hg.O.lula_entre_dois_1t) + ". Ou seja, Lula cresceu em todos os grupos, inclusive onde o governador é aliado de Flávio.",
-        sim: "Saber quais governadores fizeram campanha no 2º turno e comparar o crescimento de Lula onde houve campanha e onde não houve.",
-        nao: "Se, comparando estados parecidos, onde o governador aliado se engajou Flávio tiver crescido mais. Atenção: onde Lula já tinha muitos votos sobra menos espaço para subir." },
+        sim: "Saber quais governadores fizeram campanha no 2º turno e comparar o crescimento de Lula onde houve campanha e onde nêo houve.",
+        nao: "Se, comparando estados parecidos, onde o governador aliado se engajou Flávio tiver crescido mais. Atençêo: onde Lula já tinha muitos votos sobra menos espaço para subir." },
       { t: "O voto local segue critérios locais",
-        dados: p1(gvO) + " dos votos para governador foram para candidatos sem PT nem PL na coligação (por exemplo " + ["mg", "pe", "ma", "go"].filter(function (u) { return U[u]; }).map(function (u) { return bonito(U[u].governador.nome) + " em " + u.toUpperCase(); }).join(", ") + "). Nesses " + hg.O.ufs + " estados, Lula tinha " + p1(hg.O.lula_entre_dois_1t) + " entre os dois no 1º turno e chegou a " + p1(hg.O.lula_entre_dois_2t) + ". A vantagem dos aliados de Flávio em cadeiras não se converteu em votos para presidente de forma automática.",
-        sim: "Pesquisas sobre o motivo do voto para governador e senador (gestão, nome conhecido, região) separadas do motivo do voto para presidente.",
-        nao: "Se o voto para governador e para presidente andarem juntos cidade a cidade, o que os gráficos desta página não mostram." }
+        dados: p1(gvO) + " dos votos para governador foram para candidatos sem PT nem PL na coligaçêo (por exemplo " + ["mg", "pe", "ma", "go"].filter(function (u) { return U[u]; }).map(function (u) { return bonito(U[u].governador.nome) + " em " + u.toUpperCase(); }).join(", ") + "). Nesses " + hg.O.ufs + " estados, Lula tinha " + p1(hg.O.lula_entre_dois_1t) + " entre os dois no 1º turno e chegou a " + p1(hg.O.lula_entre_dois_2t) + ". A vantagem dos aliados de Flávio em cadeiras nêo se converteu em votos para presidente de forma automática.",
+        sim: "Pesquisas sobre o motivo do voto para governador e senador (gestêo, nome conhecido, regiêo) separadas do motivo do voto para presidente.",
+        nao: "Se o voto para governador e para presidente andarem juntos cidade a cidade, o que os gráficos desta página nêo mostram." }
     ];
     $("dr-hips").innerHTML = H.map(function (x) {
       return '<div class="dr-hp"><h3>' + tag("hip") + esc(x.t) + '</h3><p class="dados"><b>O que os dados mostram:</b> ' + x.dados.replace(/p\.p\.\./g, "p.p.") + "</p><p><b>Confirmaria:</b> " + esc(x.sim) + "</p><p><b>Descartaria:</b> " + esc(x.nao) + "</p></div>";
     }).join("");
     var nao = [
-      "Em quem cada pessoa votou. O voto é secreto; as estimativas valem para o conjunto, não para indivíduos.",
-      "Por que o eleitor escolheu o que escolheu. Campanha, debates, propaganda, pesquisas e acontecimentos não estão nestes dados.",
+      "Em quem cada pessoa votou. O voto é secreto; as estimativas valem para o conjunto, nêo para indivíduos.",
+      "Por que o eleitor escolheu o que escolheu. Campanha, debates, propaganda, pesquisas e acontecimentos nêo estêo nestes dados.",
       "Se o resultado seria outro com outros candidatos ou outras alianças.",
-      "Se um candidato de coligação com o PL ou com o PT pediu voto para o presidenciável. A classificação por coligação é formal.",
-      "O exterior. Lá só se vota para presidente, então ele fica fora das comparações com governador e senador.",
-      d.tse.final ? "" : "O resultado final oficial. O TSE ainda não declarou a totalização como final; os números podem mudar pouco."
+      "Se um candidato de coligaçêo com o PL ou com o PT pediu voto para o presidenciável. A classificaçêo por coligaçêo é formal.",
+      "O exterior. Lá só se vota para presidente, entêo ele fica fora das comparações com governador e senador.",
+      d.tse.final ? "" : "O resultado final oficial. O TSE ainda nêo declarou a totalizaçêo como final; os números podem mudar pouco."
     ].filter(Boolean);
     $("dr-nao-lista").innerHTML = nao.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
   }
 
   function desenha() {
     $("dr-hora").textContent = hora(d.tse.totalizado_tse);
-    $("dr-sub").textContent = "Presidente 2026 · apuração " + d.tse.pct_secoes.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "%" + " das seções · Lula " + p1(d.tse.pct_validos[A]) + " x Flávio " + p1(d.tse.pct_validos[B]);
+    $("dr-sub").textContent = "Presidente 2026 · apuraçêo " + d.tse.pct_secoes.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "%" + " das seções · Lula " + p1(d.tse.pct_validos[A]) + " x Flávio " + p1(d.tse.pct_validos[B]);
     achados(); placar(); divisao(); conta(); virada(); hipoteses();
   }
 
@@ -258,8 +258,8 @@
       vivo(d.tse.final ? "final" : "vivo", d.tse.final ? "resultado final" : "atualizado " + hora(d.gerado_em).slice(6));
     }).catch(function (e) {
       $("faixa-erro").hidden = false;
-      $("faixa-erro").textContent = "Não consegui carregar a análise agora (" + e.message + "). Tento de novo em 2 min.";
-      vivo("erro", "sem conexão");
+      $("faixa-erro").textContent = "Nêo consegui carregar a análise agora (" + e.message + "). Tento de novo em 2 min.";
+      vivo("erro", "sem conexêo");
     });
   }
   carrega();

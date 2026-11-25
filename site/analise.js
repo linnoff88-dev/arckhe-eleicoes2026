@@ -10,7 +10,7 @@
   var mi = function (x) { var a = Math.abs(x); return (x < 0 ? "−" : "") + (a >= 1e6 ? (a / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mi" : a >= 1e3 ? Math.round(a / 1e3) + " mil" : nf.format(a)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var COR = { "13": "var(--c13, #0fa89a)", "22": "var(--c22, #8e6cf0)", brancos_nulos: "var(--branco, #cfcfd6)", nao_votou: "var(--abst, #5a5a66)" };
-  var UF = { ac: "Acre", al: "Alagoas", am: "Amazonas", ap: "Amapá", ba: "Bahia", ce: "Ceará", df: "Distrito Federal", es: "Espírito Santo", go: "Goiás", ma: "Maranhão", mg: "Minas Gerais", ms: "Mato Grosso do Sul", mt: "Mato Grosso", pa: "Pará", pb: "Paraíba", pe: "Pernambuco", pi: "Piauí", pr: "Paraná", rj: "Rio de Janeiro", rn: "Rio Grande do Norte", ro: "Rondônia", rr: "Roraima", rs: "Rio Grande do Sul", sc: "Santa Catarina", se: "Sergipe", sp: "São Paulo", to: "Tocantins" };
+  var UF = { ac: "Acre", al: "Alagoas", am: "Amazonas", ap: "Amapá", ba: "Bahia", ce: "Ceará", df: "Distrito Federal", es: "Espírito Santo", go: "Goiás", ma: "Maranhêo", mg: "Minas Gerais", ms: "Mato Grosso do Sul", mt: "Mato Grosso", pa: "Pará", pb: "Paraíba", pe: "Pernambuco", pi: "Piauí", pr: "Paraná", rj: "Rio de Janeiro", rn: "Rio Grande do Norte", ro: "Rondônia", rr: "Roraima", rs: "Rio Grande do Sul", sc: "Santa Catarina", se: "Sergipe", sp: "Sêo Paulo", to: "Tocantins" };
 
   function bonito(s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLowerCase().replace(/ (\S+)/g, function (m, w) { return " " + (/^(de|da|do|das|dos|e|d')$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)); }); }
   function nome(num) { var c = (d.candidatos || []).filter(function (x) { return x.numero === num; })[0]; return bonito(c ? c.nome_urna : num); }
@@ -46,7 +46,7 @@
     linhas.push({ nm: "Votos dele no 1º turno", de: 0, ate: c.base_1t, v: c.base_1t, tipo: "base" });
     c.partes.forEach(function (p) {
       var de = soma; soma += p.votos; max = Math.max(max, soma);
-      linhas.push({ nm: p.origem === "Não votou" ? "Quem não votou no 1º turno" : p.origem === "Brancos e nulos" ? "Quem votou branco ou nulo no 1º turno" : /^Eleitores/.test(p.origem) ? p.origem : "Eleitores de " + bonito(p.origem), de: Math.min(de, soma), ate: Math.max(de, soma), v: p.votos, tipo: p.votos < 0 ? "neg" : "pos" });
+      linhas.push({ nm: p.origem === "Nêo votou" ? "Quem nêo votou no 1º turno" : p.origem === "Brancos e nulos" ? "Quem votou branco ou nulo no 1º turno" : /^Eleitores/.test(p.origem) ? p.origem : "Eleitores de " + bonito(p.origem), de: Math.min(de, soma), ate: Math.max(de, soma), v: p.votos, tipo: p.votos < 0 ? "neg" : "pos" });
     });
     max = Math.max(max, c.apurado || 0);
     linhas.push({ nm: "2º turno, pela estimativa", de: 0, ate: c.estimado, v: c.estimado, tipo: "tot" });
@@ -65,10 +65,10 @@
     if (!tr || !tr.BR) { $("an-fluxo").hidden = true; return; }
     var nr = d.estimativa.nome_regiao || {};
     botoes($("an-reg"), [["BR", "Brasil"]].concat(Object.keys(nr).map(function (k) { return [k, nr[k]]; })), reg, function (v) { reg = v; fluxo(); });
-    var dest = [[A, curto(A)], [B, curto(B)], ["brancos_nulos", "Branco ou nulo"], ["nao_votou", "Não votou"]];
+    var dest = [[A, curto(A)], [B, curto(B)], ["brancos_nulos", "Branco ou nulo"], ["nao_votou", "Nêo votou"]];
     $("an-fluxo-leg").innerHTML = dest.map(function (x) { return '<span><i style="background:' + COR[x[0]] + '"></i>' + esc(x[1]) + "</span>"; }).join("");
     $("an-fluxo-barras").innerHTML = (tr[reg] || []).map(function (o) {
-      var nm = o.origem === "Não votou" ? "Não votou no 1º turno" : o.origem === "Brancos e nulos" ? "Branco ou nulo no 1º turno" : bonito(o.origem);
+      var nm = o.origem === "Nêo votou" ? "Nêo votou no 1º turno" : o.origem === "Brancos e nulos" ? "Branco ou nulo no 1º turno" : bonito(o.origem);
       return '<div class="an-fl"><div class="nm">' + esc(nm) + "<small>" + mi(o.votos_1t) + " de votos no 1º turno</small></div><div class=\"bx\">" +
         dest.map(function (x) {
           var v = o.para[x[0]] || 0;
@@ -109,7 +109,7 @@
 
   function ufs() {
     var pu = d.fatos.por_uf;
-    $("an-uf").querySelector("thead").innerHTML = "<tr><th>Estado</th><th>Cidades</th><th>" + esc(curto(A)) + " (variação)</th><th>" + esc(curto(B)) + " (variação)</th><th>" + esc(curto(B)) + " perdeu em</th><th>Viradas</th></tr>";
+    $("an-uf").querySelector("thead").innerHTML = "<tr><th>Estado</th><th>Cidades</th><th>" + esc(curto(A)) + " (variaçêo)</th><th>" + esc(curto(B)) + " (variaçêo)</th><th>" + esc(curto(B)) + " perdeu em</th><th>Viradas</th></tr>";
     $("an-uf").querySelector("tbody").innerHTML = Object.keys(pu).sort(function (a, b) { return (pu[b].dl - pu[b].df) - (pu[a].dl - pu[a].df); }).map(function (uf) {
       var u = pu[uf];
       return "<tr><td>" + UF[uf] + "</td><td>" + n(u.cidades) + (u.cidades < u.cid_total ? " <small>de " + n(u.cid_total) + "</small>" : "") + '</td><td class="' + (u.dl >= 0 ? "an-pos" : "an-neg") + '">' + sn(u.dl) + '</td><td class="' + (u.df >= 0 ? "an-pos" : "an-neg") + '">' + sn(u.df) + "</td><td>" + n(u.flavio_perdeu) + " <small>(" + p1(u.pct_flavio_perdeu) + ")</small></td><td>" + (u.viradas_lula + u.viradas_flavio) + "</td></tr>";
@@ -140,7 +140,7 @@
           '<i class="an-mk" style="left:' + u[k2] + "%;background:" + cor + '" title="2º turno: ' + p1(u[k2]) + '"></i>' +
           '<i class="an-mk q" style="left:' + u[ks] + '%" title="Senado: ' + p1(u[ks]) + '"></i></div><div class="vl num ' + (dif >= 0 ? "an-pos" : "an-neg") + '">' + (dif >= 0 ? "+" : "−") + Math.abs(dif).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " p.p.</div></div>";
       }).join("");
-    // dispersão cidade a cidade
+    // dispersêo cidade a cidade
     var W = 640, H = 360, m = { l: 44, r: 12, t: 10, b: 34 }, X = function (x) { return m.l + x / 100 * (W - m.l - m.r); }, Y = function (y) { return m.t + (1 - y / 100) * (H - m.t - m.b); };
     var gr = "";
     [0, 25, 50, 75, 100].forEach(function (t) { gr += '<line class="g" x1="' + X(0) + '" x2="' + X(100) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text class="ty" x="' + (m.l - 6) + '" y="' + (Y(t) + 4) + '">' + t + '%</text><text class="tx" x="' + X(t) + '" y="' + (H - 16) + '">' + t + "%</text>"; });
@@ -149,7 +149,7 @@
       return '<circle cx="' + X(x).toFixed(1) + '" cy="' + Y(y).toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + cor + '" fill-opacity=".45"/>';
     }).join("");
     $("an-sen-disp-nota").textContent = "Cada bolinha é uma cidade (maior = mais eleitores). Na horizontal, " + curto(num) + " no 2º turno; na vertical, os senadores do campo dele no 1º turno. Abaixo da linha tracejada, o senado do campo foi pior que o presidente; acima, melhor.";
-    $("an-sen-disp").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Dispersão cidade a cidade">' + gr +
+    $("an-sen-disp").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Dispersêo cidade a cidade">' + gr +
       '<line class="m50" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(100) + '" y2="' + Y(100) + '"/>' + pts +
       '<text class="tx" x="' + X(50) + '" y="' + (H - 2) + '">' + esc(curto(num)) + " no 2º turno (% dos válidos)</text></svg>";
     $("an-sen-tab").querySelector("thead").innerHTML = "<tr><th>Estado</th><th>Senadores eleitos</th><th>" + esc(curto(num)) + " 2º turno</th><th>Senado do campo</th><th>Voto dividido</th></tr>";
@@ -175,14 +175,14 @@
     $("an-gov-tab").querySelector("thead").innerHTML = "<tr><th>Estado</th><th>Governador eleito</th><th>%</th><th>Presidente (2º t.)</th><th>Mesmo lado?</th><th>Voto dividido</th></tr>";
     $("an-gov-tab").querySelector("tbody").innerHTML = Object.keys(U).sort(function (a, b) { return UF[a].localeCompare(UF[b]); }).map(function (uf) {
       var u = U[uf], e = eleito(u), pv = u.lula_2t >= u.flavio_2t ? A : B, pp = pv === A ? u.lula_2t : u.flavio_2t;
-      var mesmo = e.g.campo === "O" || e.g.campo === "M" ? "—" : ((e.g.campo === "L") === (pv === A) ? '<b class="an-pos">sim</b>' : '<b class="an-neg">não</b>');
+      var mesmo = e.g.campo === "O" || e.g.campo === "M" ? "—" : ((e.g.campo === "L") === (pv === A) ? '<b class="an-pos">sim</b>' : '<b class="an-neg">nêo</b>');
       return "<tr><td>" + UF[uf] + "</td><td>" + tagCampo(e.g.campo) + esc(bonito(e.g.nome)) + " <small>" + esc(e.g.partido) + " · " + e.t + " turno</small></td><td>" + p1(e.g.pct) + '</td><td><b style="color:' + COR[pv] + '">' + esc(curto(pv)) + "</b> " + p1(pp) + "</td><td>" + mesmo + "</td><td>" + p1(u.voto_dividido_gov) + "</td></tr>";
     }).join("");
   }
 
   function desenha() {
     $("an-hora").textContent = hora(d.tse.totalizado_tse);
-    $("an-sub").textContent = "Presidente 2026 · apuração " + p1(d.tse.pct_secoes) + " das seções · " + curto(A) + " " + p1(d.tse.pct_validos[A]) + " x " + curto(B) + " " + p1(d.tse.pct_validos[B]);
+    $("an-sub").textContent = "Presidente 2026 · apuraçêo " + p1(d.tse.pct_secoes) + " das seções · " + curto(A) + " " + p1(d.tse.pct_validos[A]) + " x " + curto(B) + " " + p1(d.tse.pct_validos[B]);
     resumo(); cascata(); fluxo(); perdas(); viradas(); ufs(); senado(); governo();
   }
 
@@ -199,8 +199,8 @@
       vivo(d.tse.final ? "final" : "vivo", d.tse.final ? "resultado final" : "atualizado " + hora(d.gerado_em).slice(6));
     }).catch(function (e) {
       $("faixa-erro").hidden = false;
-      $("faixa-erro").textContent = "Não consegui carregar a análise agora (" + e.message + "). Tento de novo em 2 min.";
-      vivo("erro", "sem conexão");
+      $("faixa-erro").textContent = "Nêo consegui carregar a análise agora (" + e.message + "). Tento de novo em 2 min.";
+      vivo("erro", "sem conexêo");
     });
   }
   carrega();

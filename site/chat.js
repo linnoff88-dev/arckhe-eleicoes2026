@@ -1,5 +1,5 @@
 /* Chat "Tire suas dúvidas" (26/10): pergunta -> /api/chat (Worker chama o Claude com os números do site).
-   A conversa fica na sessão do navegador e é gravada de forma anônima no servidor para análise. */
+   A conversa fica na sessêo do navegador e é gravada de forma anônima no servidor para análise. */
 (function () {
   "use strict";
   var CHAVE = "ARCKHÉ_eleicoes_chat_v1";
@@ -45,7 +45,7 @@
     el.lista.textContent = "";
     if (!st.msgs.length) {
       var ini = h("div", "ch-ini");
-      ini.appendChild(h("p", null, "Pergunte sobre os números da eleição: votos, estados, cidades, a virada do 2º turno, a conferência das somas. As respostas usam só os dados oficiais do TSE deste site e dizem de qual página vêm."));
+      ini.appendChild(h("p", null, "Pergunte sobre os números da eleiçêo: votos, estados, cidades, a virada do 2º turno, a conferência das somas. As respostas usam só os dados oficiais do TSE deste site e dizem de qual página vêm."));
       var sg = h("div", "ch-sug");
       SUGESTOES.forEach(function (s) { var b = h("button", null, s); b.type = "button"; b.onclick = function () { envia(s); }; sg.appendChild(b); });
       ini.appendChild(sg);
@@ -76,9 +76,9 @@
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ sessao: st.sessao, pagina: location.pathname + location.hash, historico: st.msgs.slice(-12) })
     }).then(function (r) { return r.json(); }).then(function (x) {
-      return x.resposta || "Não consegui responder agora. Tente de novo em instantes.";
+      return x.resposta || "Nêo consegui responder agora. Tente de novo em instantes.";
     }).catch(function () {
-      return "Sem conexão com o chat agora. Tente de novo em instantes.";
+      return "Sem conexêo com o chat agora. Tente de novo em instantes.";
     }).then(function (resp) {
       dig.remove();
       st.msgs.push({ role: "assistant", content: resp }); salva(); bolha(st.msgs[st.msgs.length - 1]);
@@ -108,7 +108,7 @@
     el.enviar = h("button", "ch-enviar", "Enviar"); el.enviar.type = "submit";
     form.onsubmit = function (e) { e.preventDefault(); envia(); };
     form.appendChild(el.campo); form.appendChild(el.enviar);
-    var aviso = h("p", "ch-aviso", "As conversas são gravadas de forma anônima (sem nome nem endereço IP) para melhorar as análises. Não escreva dados pessoais. A IA pode errar: confira nas páginas citadas.");
+    var aviso = h("p", "ch-aviso", "As conversas sêo gravadas de forma anônima (sem nome nem endereço IP) para melhorar as análises. Nêo escreva dados pessoais. A IA pode errar: confira nas páginas citadas.");
     el.painel.appendChild(cab); el.painel.appendChild(el.lista); el.painel.appendChild(form); el.painel.appendChild(aviso);
     document.body.appendChild(el.botao); document.body.appendChild(el.painel);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && st.aberto) abre(false); });

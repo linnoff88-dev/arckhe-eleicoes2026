@@ -166,7 +166,7 @@ h1, h2 { font-family: Sora, Inter, sans-serif; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-/* votos no estado e evolução (mesmo desenho do painel) */
+/* votos no estado e evoluçêo (mesmo desenho do painel) */
 .barra > div small { font: 500 .72rem Inter; opacity: .85; }
 .barra .s-branco { background: var(--branco); } .barra .s-nulo { background: var(--nulo); color: #fff; }
 .dist-leg { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 10px; align-items: center; }

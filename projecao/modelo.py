@@ -1,15 +1,15 @@
-"""Projeção ARCKHÉ do 2º turno por transferência de votos (só leitura de arquivos locais).
+"""Projeçêo ARCKHÉ do 2º turno por transferência de votos (só leitura de arquivos locais).
 
 Ideia: em cada cidade, o eleitorado do 1º turno se divide em grupos de ORIGEM
-(cada candidato grande, os pequenos juntos, brancos+nulos, abstenção) e o do 2º turno
-em DESTINOS (candidato A, candidato B, brancos+nulos, abstenção). Com as cidades que já
+(cada candidato grande, os pequenos juntos, brancos+nulos, abstençêo) e o do 2º turno
+em DESTINOS (candidato A, candidato B, brancos+nulos, abstençêo). Com as cidades que já
 FECHARAM o 2º turno, estimamos a matriz T (origem → destino) que melhor explica todas
 ao mesmo tempo (cada linha soma 1, nada negativo). Depois aplicamos T no 1º turno das
-cidades que ainda não fecharam e somamos o país.
+cidades que ainda nêo fecharam e somamos o país.
 
-T é estimada em camadas: país → região → estado → estado × porte → estado × porte × perfil
+T é estimada em camadas: país → regiêo → estado → estado × porte → estado × porte × perfil
 (terço mais A, do meio, mais B no 1º turno), cada camada puxada
-para a de cima (encolhimento), para que poucas cidades não gerem taxas malucas.
+para a de cima (encolhimento), para que poucas cidades nêo gerem taxas malucas.
 
 Formato das cidades (igual ao coletor de municípios): {cd: {"te", "ts", "st", "and",
 "vb", "vn", "abst", "c": {"<numero>": votos}}}.
@@ -35,7 +35,7 @@ def porte(te):
 
 
 def origens(c, grupos):
-    """Vetor de origem (votos) do 1º turno: grupos..., pequenos, brancos+nulos, abstenção."""
+    """Vetor de origem (votos) do 1º turno: grupos..., pequenos, brancos+nulos, abstençêo."""
     v = [c["c"].get(g, 0) for g in grupos]
     pequenos = sum(n for k, n in c["c"].items() if k not in grupos)
     return np.array(v + [pequenos, c["vb"] + c["vn"], c["abst"]], float)
@@ -47,14 +47,14 @@ def destinos(c, a, b):
 
 def prior(grupos, a, b):
     """Ponto de partida fraco (só vale até chegarem cidades): eleitor de A fica com A, de B com B,
-    terceiros se dividem, branco/nulo tende a repetir, abstenção tende a repetir."""
+    terceiros se dividem, branco/nulo tende a repetir, abstençêo tende a repetir."""
     k = len(grupos) + 3
     T = np.zeros((k, 4))
     for i, g in enumerate(grupos):
         T[i] = [.92, .02, .02, .04] if g == a else ([.02, .92, .02, .04] if g == b else [.35, .35, .12, .18])
     T[len(grupos)] = [.35, .35, .12, .18]      # pequenos
     T[len(grupos) + 1] = [.12, .12, .5, .26]   # brancos + nulos
-    T[len(grupos) + 2] = [.04, .04, .02, .9]   # abstenção
+    T[len(grupos) + 2] = [.04, .04, .02, .9]   # abstençêo
     return T
 
 
@@ -85,7 +85,7 @@ def ajusta(X, Y, w, Tp, lam):
 class Modelo:
     def __init__(self, base1t, grupos, a, b, lam=(1.0, 3.0, 3.0, 3.0, 3.0)):
         """base1t: {cd: (uf, cidade_1t)}; grupos: números (str) dos candidatos com grupo próprio;
-        a, b: números dos dois candidatos do 2º turno; lam: força do puxão país/região/estado/porte."""
+        a, b: números dos dois candidatos do 2º turno; lam: força do puxêo país/regiêo/estado/porte."""
         self.grupos, self.a, self.b, self.lam = list(grupos), a, b, lam
         self.cds = list(base1t)
         self.uf = np.array([base1t[cd][0] for cd in self.cds])
@@ -132,12 +132,12 @@ class Modelo:
                     T[(u, p, q)] = ajusta(X[mq], Y[mq], w[mq], T[(u, p)], l4)
         return T
 
-    # ---------- projeção ----------
+    # ---------- projeçêo ----------
     def projeta(self, atual2t, T, exterior=None):
         """atual2t: {cd: cidade_2t}. Finalizada → voto real; parcial → real + resto projetado;
         sem dado → projetada pelo 1º turno. exterior: (votos_origem_1t, te, destinos_2t_ou_None)."""
         contrib = np.zeros((len(self.cds) + 1, 4))   # votos (reais + projetados) de cada cidade; última = exterior
-        resto = np.zeros(len(self.cds) + 1)          # eleitores ainda projetados (não apurados) por cidade
+        resto = np.zeros(len(self.cds) + 1)          # eleitores ainda projetados (nêo apurados) por cidade
         for i, cd in enumerate(self.cds):
             c2 = atual2t.get(cd)
             Tc = T[(self.uf[i], self.porte[i], self.perfil[i])]
@@ -147,8 +147,8 @@ class Modelo:
                 contrib[i] = destinos(c2, self.a, self.b)
             elif c2 and c2.get("st") and c2.get("ts"):
                 d2 = destinos(c2, self.a, self.b)
-                # parte já apurada = eleitorado das seções apuradas (comparecimento + abstenção nelas,
-                # como o TSE informa); seções têm tamanhos diferentes, então st/ts só como reserva
+                # parte já apurada = eleitorado das seções apuradas (comparecimento + abstençêo nelas,
+                # como o TSE informa); seções têm tamanhos diferentes, entêo st/ts só como reserva
                 frac = d2.sum() / te if 0 < d2.sum() <= te else min(1.0, c2["st"] / c2["ts"])
                 contrib[i] = d2 + (1 - frac) * prev
                 resto[i] = (1 - frac) * te
@@ -170,7 +170,7 @@ class Modelo:
         return contrib.sum(0)
 
     def desvio_cidade(self, fin, Y, T):
-        """Quanto uma cidade foge do padrão: desvio-padrão do resíduo de (A − B), em fração do
+        """Quanto uma cidade foge do padrêo: desvio-padrêo do resíduo de (A − B), em fraçêo do
         eleitorado, nas cidades encerradas (média ponderada pelo eleitorado)."""
         if len(fin) < 2:
             return 0.05
@@ -195,7 +195,7 @@ class Modelo:
         T = self.ajusta_camadas(fin, Y)
         tot = self.projeta(atual2t, T, exterior)
         pa = 100 * tot[0] / (tot[0] + tot[1])
-        # incerteza 1: as cidades que faltam fogem do padrão (independentes entre si)
+        # incerteza 1: as cidades que faltam fogem do padrêo (independentes entre si)
         sig = self.desvio_cidade(fin, Y, T)
         dp_resto = 100 * sig * np.sqrt(np.sum(self.ultimo_resto ** 2)) / (2 * (tot[0] + tot[1]))
         res = {"tot": tot, "pct_a": pa, "T": T, "n_fin": len(fin), "fin": fin, "desvio_cidade": sig, "dp_resto": dp_resto}

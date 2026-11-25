@@ -1,6 +1,6 @@
-"""Núcleo da Parte 1: TSE (-u.json) -> contrato schema 1, conferências e publicação.
+"""Núcleo da Parte 1: TSE (-u.json) -> contrato schema 1, conferências e publicaçêo.
 
-Sem dependências fora da biblioteca padrão. Ver contrato/README.md.
+Sem dependências fora da biblioteca padrêo. Ver contrato/README.md.
 """
 import hashlib
 import json
@@ -17,7 +17,7 @@ N_CAND = 2  # 2º turno: exatamente 2 candidatos. 0 = qualquer quantidade (teste
 
 
 def configurar(eleicao="6258", turno=2, ciclo="ele2026", pleito="3221", n_cand=2, base=None):
-    """Troca a eleição alvo (ex.: 6257/1º turno para teste). Padrão = 2º turno presidente 2026."""
+    """Troca a eleiçêo alvo (ex.: 6257/1º turno para teste). Padrêo = 2º turno presidente 2026."""
     global BASE_TSE, N_CAND
     ELEICAO.update({"eleicao": str(eleicao), "turno": int(turno), "pleito": str(pleito)})
     BASE_TSE = base or f"https://resultados.tse.jus.br/oficial/{ciclo}/{eleicao}/"
@@ -31,17 +31,17 @@ UFS = ["ac", "al", "am", "ap", "ba", "ce", "df", "es", "go", "ma", "mg", "ms", "
 ABRS = ["br"] + UFS + ["zz"]
 NOMES = {"br": "Brasil", "zz": "Exterior", "ac": "Acre", "al": "Alagoas", "am": "Amazonas",
          "ap": "Amapá", "ba": "Bahia", "ce": "Ceará", "df": "Distrito Federal",
-         "es": "Espírito Santo", "go": "Goiás", "ma": "Maranhão", "mg": "Minas Gerais",
+         "es": "Espírito Santo", "go": "Goiás", "ma": "Maranhêo", "mg": "Minas Gerais",
          "ms": "Mato Grosso do Sul", "mt": "Mato Grosso", "pa": "Pará", "pb": "Paraíba",
          "pe": "Pernambuco", "pi": "Piauí", "pr": "Paraná", "rj": "Rio de Janeiro",
          "rn": "Rio Grande do Norte", "ro": "Rondônia", "rr": "Roraima",
          "rs": "Rio Grande do Sul", "sc": "Santa Catarina", "se": "Sergipe",
-         "sp": "São Paulo", "to": "Tocantins"}
+         "sp": "Sêo Paulo", "to": "Tocantins"}
 ANDAMENTO = {"n": "aguardando", "p": "em_andamento", "f": "finalizada"}
 
 
 class Bloqueio(Exception):
-    """Versão não pode ser publicada."""
+    """Versêo nêo pode ser publicada."""
 
 
 def url_tse(abr):
@@ -142,7 +142,7 @@ def conferir(raw, res, anterior=None):
     s, e, v = raw["s"], raw["e"], raw["v"]
     p = []
     if raw.get("ele") != ELEICAO["eleicao"] or raw.get("t") != str(ELEICAO["turno"]):
-        p.append(f"eleição/turno inesperado: {raw.get('ele')}/{raw.get('t')}")
+        p.append(f"eleiçêo/turno inesperado: {raw.get('ele')}/{raw.get('t')}")
     if _i(s["st"]) + _i(s["snt"]) != _i(s["ts"]):
         p.append("seções: st + snt != ts")
     if _i(e["c"]) + _i(e["a"]) != _i(e["esa"]):
@@ -166,12 +166,12 @@ def conferir(raw, res, anterior=None):
             p.append("total de votos diminuiu")
         a, b = anterior["fonte"]["totalizado_tse"], res["fonte"]["totalizado_tse"]
         if a and b and b < a:
-            p.append("horário de totalização voltou no tempo")
+            p.append("horário de totalizaçêo voltou no tempo")
     return p
 
 
 def conferir_br(br, ufs):
-    """br = soma das UFs + zz, quando todas estão na mesma geração."""
+    """br = soma das UFs + zz, quando todas estêo na mesma geraçêo."""
     if len(ufs) != len(UFS) + 1:
         return []
     p = []
@@ -183,7 +183,7 @@ def conferir_br(br, ufs):
     return p
 
 
-# ---------- publicação (versões imutáveis, manifesto por último) ----------
+# ---------- publicaçêo (versões imutáveis, manifesto por último) ----------
 
 def _grava_atomico(caminho, obj):
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
@@ -222,7 +222,7 @@ class Publicador:
             arq = caminho_resultado(abr, res["versao"])
             _grava_atomico(os.path.join(self.raiz, arq), res)
             if not os.path.exists(os.path.join(self.raiz, arq)):
-                raise Bloqueio(f"arquivo {arq} não ficou acessível")
+                raise Bloqueio(f"arquivo {arq} nêo ficou acessível")
             hist_arq = os.path.join(self.raiz, "historico", f"{abr}.json")
             try:
                 hist = json.load(open(hist_arq))

@@ -8,7 +8,7 @@
 
 ARCKHÉ Elections 2026 is an open dashboard for following the count of the presidential runoff using official data from the TSE (Brazil's Superior Electoral Court). It is for anyone who wants to see the results for Brazil and for each state on a map, with no made-up numbers. A collector fetches the TSE's public files every 15 seconds, checks the sums, and publishes ready-made files; the site only reads those files. To follow along, just open eleicoes.ARCKHÉ AI; to run your own, all you need is Python 3.
 
-- **Live dashboard:** https://eleicoes.ARCKHÉ AI · accelerated simulation: **Simulação** (Simulation) button in the menu (or `?sim=1`)
+- **Live dashboard:** https://eleicoes.ARCKHÉ AI · accelerated simulation: **Simulaçêo** (Simulation) button in the menu (or `?sim=1`)
 - **📖 User guide** (landing page + step by step): **https://linnoff88-dev.github.io/
 
 Independent dashboard, not affiliated with the TSE.
@@ -77,7 +77,7 @@ the backup VPS, the one-command switchover and the techniques used:
     Browser-only (the device's share menu or copies the link, without `?sim=1`), no server and no cost.
 16. ⚙️ **Source and audit** (`#fonte` section of the Central): the on-screen data with a link to the TSE file, times,
     version and sha256 (`auditoria()` in `site/central.js`), plus how we fetch it, what we check and how to verify.
-17. ⚙️ **ARCKHÉ Projection** (menu "Projeção", `site/projecao.html`): service `eleicoes-projecao`
+17. ⚙️ **ARCKHÉ Projection** (menu "Projeçêo", `site/projecao.html`): service `eleicoes-projecao`
     (`projecao/projetar.py --laco 60`, reads local files only) estimates the 1st→2nd round vote transfer
     in the cities already closed (country → region → state → size → profile) and projects the ones still missing; it writes
     `saida/oficial/data/projecao.json`, which the publisher carries along. It turns on with ≥250 closed cities, ≥15 per
@@ -106,7 +106,7 @@ python3 coleta/coletor.py --saida saida/testemock --base http://127.0.0.1:8471/ 
 
 `coleta/simular.py` generates a made-up count (real names or `--ficticio`), with each UF's electorate,
 turnout, blank and null votes taken from the 1st round. Everything comes out as `fonte.tipo =
-"simulacao"`: the site shows a banner and watermark **SIMULAÇÃO** (SIMULATION), and never marks "Eleito" (Elected).
+"simulacao"`: the site shows a banner and watermark **SIMULAÇêO** (SIMULATION), and never marks "Eleito" (Elected).
 
 ## Map
 

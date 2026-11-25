@@ -206,7 +206,7 @@ h1, h2 { font-family: Sora, Inter, sans-serif; margin: 0; }
   .grade, .painel { min-width: 0; }
 }
 @media (max-width: 1400px) and (min-width: 641px) { .kpi .kpi-ico { display: none; } .kpi { padding: 12px 14px; } .kpi .vl { font-size: clamp(1.2rem, 2vw, 1.7rem); } }
-/* nova ordem (24/10): esquerda mapa → evolução → participação; direita distribuição (+apuração) → resumo */
+/* nova ordem (24/10): esquerda mapa → evoluçêo → participaçêo; direita distribuiçêo (+apuraçêo) → resumo */
 .grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-areas: "mapa dist" "evo res" "part res"; align-items: start; }
 .p-res { align-self: stretch; }
 @media (max-width: 1000px) { .grade { grid-template-columns: 1fr; grid-template-areas: "dist" "mapa" "evo" "part" "res"; } }
@@ -214,7 +214,7 @@ h1, h2 { font-family: Sora, Inter, sans-serif; margin: 0; }
 .p-res { display: flex; flex-direction: column; }
 .p-res .res-tab { flex: 1 1 0; max-height: none; min-height: 220px; }
 @media (max-width: 1000px) { .grade { grid-template-areas: "dist" "mapa" "evo" "part" "res"; } .p-res .res-tab { max-height: 360px; flex: none; } }
-/* resumo acima da evolução (24/10): esquerda mapa → resumo → evolução → participação; direita distribuição → tabela por estado */
+/* resumo acima da evoluçêo (24/10): esquerda mapa → resumo → evoluçêo → participaçêo; direita distribuiçêo → tabela por estado */
 .p-tab { grid-area: tab; display: flex; flex-direction: column; min-width: 0; }
 .p-tab .res-tab { flex: 1 1 0; max-height: none; min-height: 260px; margin-top: 0; }
 .p-res { display: block; }
@@ -223,7 +223,7 @@ h1, h2 { font-family: Sora, Inter, sans-serif; margin: 0; }
 @media (max-width: 1000px) { .grade { grid-template-areas: "dist" "mapa" "res" "evo" "part" "tab"; } .p-tab .res-tab { max-height: 380px; flex: none; } }
 .p-tab { align-self: stretch; } .p-tab .res-tab { overflow: auto; }
 
-/* [hidden] sempre vence (a marca SIMULAÇÃO não pode aparecer em dado oficial) */
+/* [hidden] sempre vence (a marca SIMULAÇêO nêo pode aparecer em dado oficial) */
 [hidden] { display: none !important; }
 .barra > div[style*="flex-basis:0%"], .barra > div[style*="flex-basis:0;"] { min-width: 0; display: none; }
 
@@ -245,7 +245,7 @@ h1, h2 { font-family: Sora, Inter, sans-serif; margin: 0; }
 .tab tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--ouro); }
 @media (max-width: 1000px) { .grade { grid-template-areas: "uf" "dist" "mapa" "res" "evo" "part" "tab"; } }
 
-/* botão Municípios no card do estado (sistema à parte) */
+/* botêo Municípios no card do estado (sistema à parte) */
 .uf-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 2px 0 12px; }
 .uf-topo .uf-nome { margin: 0; }
 .btn-mun { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font: 700 .86rem Sora; color: var(--ouro-ink); background: linear-gradient(180deg, var(--ouro), var(--ouro2)); border-radius: 10px; padding: 9px 14px; box-shadow: 0 0 18px -6px var(--brilho); white-space: nowrap; }
@@ -267,5 +267,5 @@ h1, h2 { font-family: Sora, Inter, sans-serif; margin: 0; }
 .aud-dado dd { margin: 0; color: var(--txt); overflow-wrap: anywhere; }
 @media (max-width: 1000px) { .aud-grade { grid-template-columns: 1fr; } .aud-dado { grid-template-columns: 1fr; gap: 2px; } .aud-dado dd { margin-bottom: 6px; } }
 
-/* o texto da marca vem do estilo, não do HTML: leitores automáticos não o confundem com dado oficial */
-.marca-sim span::after { content: "SIMULAÇÃO"; }
+/* o texto da marca vem do estilo, nêo do HTML: leitores automáticos nêo o confundem com dado oficial */
+.marca-sim span::after { content: "SIMULAÇêO"; }

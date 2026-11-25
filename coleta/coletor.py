@@ -1,6 +1,6 @@
-"""Coletor real do TSE — Parte 1 (coleta + processamento + publicação local).
+"""Coletor real do TSE — Parte 1 (coleta + processamento + publicaçêo local).
 
-Ciclo (a cada --intervalo s, padrão 15):
+Ciclo (a cada --intervalo s, padrêo 15):
   1. GET condicional (ETag) do índice ab.json. 304 e nada pendente → dorme.
   2. Compara (dt, ht, seções) de cada abrangência com o último PUBLICADO → marca "pendente".
   3. Para cada pendente: GET condicional do -u.json. Só sai de pendente quando chega um
@@ -8,10 +8,10 @@ Ciclo (a cada --intervalo s, padrão 15):
   4. Guarda o bruto + log; consolida; confere; publica (versões imutáveis, manifesto por último).
   5. Falhou? Mantém o último válido, registra e tenta de novo (espera cresce até 60 s).
 
-Bloqueios (contrato/README.md): regra que não fecha, seções/votos que diminuem, hora que volta.
-Liberar à mão um estado travado: crie o arquivo <saida>/aceitar/<abr> (vale 1 vez).
-Brasil ≠ soma das UFs: só AVISO durante a apuração (os arquivos do TSE não saem juntos);
-bloqueia apenas quando o TSE marca totalização final.
+Bloqueios (contrato/README.md): regra que nêo fecha, seções/votos que diminuem, hora que volta.
+Liberar à mêo um estado travado: crie o arquivo <saida>/aceitar/<abr> (vale 1 vez).
+Brasil ≠ soma das UFs: só AVISO durante a apuraçêo (os arquivos do TSE nêo saem juntos);
+bloqueia apenas quando o TSE marca totalizaçêo final.
 
 Uso:
   python3 coletor.py --saida ../saida/oficial                      # 2º turno, oficial
@@ -75,7 +75,7 @@ class Coletor:
             self.est = json.load(open(self.est_arq))
         except (FileNotFoundError, json.JSONDecodeError):
             self.est = {"etag_ab": None, "abr": {}}
-        self.pendentes = {}       # abr -> chave do índice que ainda não chegou no -u.json
+        self.pendentes = {}       # abr -> chave do índice que ainda nêo chegou no -u.json
         self.bloqueios = {}       # abr -> problemas
         self.avisos = []
         self.erros_seguidos = 0
@@ -120,7 +120,7 @@ class Coletor:
             self.est["etag_ab"] = etag
             ab = json.loads(corpo)
             if ab.get("ele") != N.ELEICAO["eleicao"]:
-                raise N.Bloqueio(f"índice de outra eleição: {ab.get('ele')}")
+                raise N.Bloqueio(f"índice de outra eleiçêo: {ab.get('ele')}")
             for item in ab.get("abr", []):
                 abr = item.get("cdabr")
                 if abr not in N.ABRS:
@@ -128,7 +128,7 @@ class Coletor:
                 k = chave_ab(item)
                 h = hora_tse(item.get("dt"), item.get("ht"))
                 # br e zz vêm no índice com a hora local de um país do exterior (~16 h à frente):
-                # hora no futuro não serve para comparar com o arquivo, senão o br nunca publica
+                # hora no futuro nêo serve para comparar com o arquivo, senêo o br nunca publica
                 if h and h > datetime.now() + timedelta(minutes=10):
                     h = None
                 pub =self.est["abr"].get(abr, {})
@@ -145,7 +145,7 @@ class Coletor:
         for abr in list(self.pendentes):
             try:
                 r = self.processa(abr)
-            except Exception as e:  # um arquivo ruim trava só aquela abrangência, não o ciclo
+            except Exception as e:  # um arquivo ruim trava só aquela abrangência, nêo o ciclo
                 self.bloqueios[abr] = [f"{type(e).__name__}: {e}"]
                 self.log("BLOQUEIO", abr=abr, problemas=self.bloqueios[abr])
                 continue
@@ -163,7 +163,7 @@ class Coletor:
         info["etag"] = etag
         sha = hashlib.sha256(corpo).hexdigest()
         if sha == info.get("sha") or sha == info.get("sha_ruim"):
-            return None  # mesma cópia de antes: segue pendente (não guarda de novo)
+            return None  # mesma cópia de antes: segue pendente (nêo guarda de novo)
         sha, nome = self.guarda_bruto(abr, corpo)
         self.log("u", abr=abr, status=st, ms=ms, bytes=len(corpo), sha=sha[:12], arquivo=nome)
         info["sha_ruim"] = sha  # vira "bom" só se passar em tudo abaixo
@@ -177,18 +177,18 @@ class Coletor:
         problemas = N.conferir(raw, res, anterior)
         liberar = os.path.join(self.saida, "aceitar", abr)
         if problemas and os.path.exists(liberar):
-            self.log("AVISO", abr=abr, msg="liberado à mão (arquivo aceitar)", problemas=problemas)
+            self.log("AVISO", abr=abr, msg="liberado à mêo (arquivo aceitar)", problemas=problemas)
             os.remove(liberar)
             problemas = []
         if problemas:
             self.bloqueios[abr] = problemas
             self.log("BLOQUEIO", abr=abr, problemas=problemas, sha=sha[:12])
-            info["sha"] = sha  # não reprocessa o mesmo arquivo ruim a cada ciclo
+            info["sha"] = sha  # nêo reprocessa o mesmo arquivo ruim a cada ciclo
             return None
         self.bloqueios.pop(abr, None)
         info["sha"] = sha
         info.pop("sha_ruim", None)
-        info["chave_ab_candidata"] = chave_ab(raw)  # do próprio arquivo, não do índice
+        info["chave_ab_candidata"] = chave_ab(raw)  # do próprio arquivo, nêo do índice
         info["hora_candidata"] = h_raw.isoformat() if h_raw else None
         return res
 
@@ -201,10 +201,10 @@ class Coletor:
             if dif:
                 if novos["br"]["situacao"]["totalizacao_final"]:
                     self.bloqueios["br"] = dif
-                    self.log("BLOQUEIO", abr="br", problemas=dif, msg="final e não bate com a soma das UFs")
+                    self.log("BLOQUEIO", abr="br", problemas=dif, msg="final e nêo bate com a soma das UFs")
                     novos.pop("br")
                 else:
-                    self.avisos.append({"t": N.agora(), "msg": "br ainda não bate com a soma das UFs (normal durante a apuração)", "dif": dif[:2]})
+                    self.avisos.append({"t": N.agora(), "msg": "br ainda nêo bate com a soma das UFs (normal durante a apuraçêo)", "dif": dif[:2]})
                     self.log("br_soma", dif=dif)
 
         if novos:
@@ -246,7 +246,7 @@ def main():
     ap.add_argument("--turno", type=int, default=2)
     ap.add_argument("--pleito", default="3221")
     ap.add_argument("--ciclo", default="ele2026")
-    ap.add_argument("--n-cand", type=int, default=2, help="0 = não confere a quantidade")
+    ap.add_argument("--n-cand", type=int, default=2, help="0 = nêo confere a quantidade")
     ap.add_argument("--base", help="outra origem (teste com servidor local)")
     ap.add_argument("--versao-inicial", type=int, default=100000)
     ap.add_argument("--uma-vez", action="store_true")

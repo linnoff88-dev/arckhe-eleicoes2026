@@ -29,10 +29,10 @@
     $("cf-resumo-sub").textContent = tot + " conferências nesta fase · refeitas em " + hora(d.gerado_em) + " com os arquivos do TSE de " + hora(d.tse.totalizado_tse) + ".";
     $("cf-cards").innerHTML =
       card("Conferido", n(r.conferido), "de " + tot + " itens", "conferido") +
-      card("Pendente", n(r.pendente), "aguardando arquivo ou fim da apuração", "pendente") +
+      card("Pendente", n(r.pendente), "aguardando arquivo ou fim da apuraçêo", "pendente") +
       card("Divergência reproduzida", n(r.divergencia), r.divergencia ? "ver detalhes abaixo" : "nenhuma até agora", "divergencia") +
-      card("Dados insuficientes", n(r.insuficiente), "sem informação para classificar", "insuficiente");
-    tabela("cf-itens", ["Item", "Situação", "Conferidos / total", "Horário", "Critério"], d.itens.map(function (i) {
+      card("Dados insuficientes", n(r.insuficiente), "sem informaçêo para classificar", "insuficiente");
+    tabela("cf-itens", ["Item", "Situaçêo", "Conferidos / total", "Horário", "Critério"], d.itens.map(function (i) {
       return "<tr><td>" + esc(i.titulo) + "</td><td>" + chip(i.status) + '</td><td class="num">' + (i.num == null ? "—" : frac(i.num, i.den)) + "</td><td>" + hora(i.horario) + '</td><td class="cf-crit">' + esc(i.criterio) + "</td></tr>";
     }));
   }
@@ -48,22 +48,22 @@
       }));
     }
     if (m) {
-      var t = "Momentos guardados da noite: " + n(m.arquivos_br) + " arquivos do Brasil baixados. Em " + n(m.comparaveis) + " deles todos os 28 arquivos (27 UFs + exterior) estavam na mesma atualização (mesma soma de seções) e " +
-        (m.n_divergentes ? n(m.n_divergentes) + " NÃO bateram campo a campo; " : "") + n(m.conferidos) + " bateram em todos os campos";
+      var t = "Momentos guardados da noite: " + n(m.arquivos_br) + " arquivos do Brasil baixados. Em " + n(m.comparaveis) + " deles todos os 28 arquivos (27 UFs + exterior) estavam na mesma atualizaçêo (mesma soma de seções) e " +
+        (m.n_divergentes ? n(m.n_divergentes) + " NêO bateram campo a campo; " : "") + n(m.conferidos) + " bateram em todos os campos";
       if (m.ultimo_conferido) t += " — o último às " + hm(m.ultimo_conferido.t) + ", com " + n(m.ultimo_conferido.secoes) + " seções (" + p2(m.ultimo_conferido.pct_secoes) + ")";
-      t += ". Os outros " + n(m.sem_par) + " eram de horários diferentes e não dá para comparar.";
+      t += ". Os outros " + n(m.sem_par) + " eram de horários diferentes e nêo dá para comparar.";
       if (m.bloqueados.length) t += " " + n(m.bloqueados.length) + " arquivos do Brasil ficaram de fora por terem sido bloqueados pelo próprio ARCKHÉ (veja o item 2).";
       $("cf-br-mom").innerHTML = chip(m.status) + " " + esc(t);
     }
     var conf = d.ufs.filter(function (u) { return u.status === "conferido"; }), cad = d.ufs.filter(function (u) { return u.cadastro_ok; }).length;
-    $("cf-uf-txt").textContent = n(conf.length) + " de " + d.ufs.length + " estados já conferidos (" + (conf.map(function (u) { return u.uf.toUpperCase(); }).join(", ") || "nenhum") + "). Em " + cad + " de " + d.ufs.length + " estados, o eleitorado e o número de seções previstas das cidades somam exatamente o do estado (isso não depende da apuração).";
+    $("cf-uf-txt").textContent = n(conf.length) + " de " + d.ufs.length + " estados já conferidos (" + (conf.map(function (u) { return u.uf.toUpperCase(); }).join(", ") || "nenhum") + "). Em " + cad + " de " + d.ufs.length + " estados, o eleitorado e o número de seções previstas das cidades somam exatamente o do estado (isso nêo depende da apuraçêo).";
     var ord = { divergencia: 0, conferido: 1, pendente: 2, insuficiente: 3 };
     var lista = d.ufs.slice().sort(function (x, y) { return (ord[x.status] - ord[y.status]) || x.nome.localeCompare(y.nome); });
-    tabela("cf-uf", ["Estado", "Situação", "Cidades finais", "Seções do estado", "Dif. Lula", "Dif. Flávio", "Dif. brancos", "Dif. nulos", "Dif. total", "Motivo"], lista.map(function (u) {
+    tabela("cf-uf", ["Estado", "Situaçêo", "Cidades finais", "Seções do estado", "Dif. Lula", "Dif. Flávio", "Dif. brancos", "Dif. nulos", "Dif. total", "Motivo"], lista.map(function (u) {
       if (!u.campos) return "<tr><td>" + esc(u.nome) + "</td><td>" + chip(u.status) + '</td><td colspan="8">' + esc(u.motivo) + "</td></tr>";
       var dc = function (nm) { var c = u.campos.filter(function (x) { return x.campo === nm; })[0]; return c ? c.dif : null; };
       var comp = u.status === "conferido" || u.status === "divergencia";
-      var cel = function (nm) { var v = dc(nm); return comp ? difcel(v) : '<td class="cf-mut num" title="soma parcial, ainda não comparável">' + sn(v) + "</td>"; };
+      var cel = function (nm) { var v = dc(nm); return comp ? difcel(v) : '<td class="cf-mut num" title="soma parcial, ainda nêo comparável">' + sn(v) + "</td>"; };
       return "<tr><td>" + esc(u.nome) + (u.bloqueadas && u.bloqueadas.length ? ' <small title="cidades em que a coleta por cidade do ARCKHÉ bloqueou o arquivo">(' + u.bloqueadas.length + " bloq.)</small>" : "") + "</td><td>" + chip(u.status) + '</td><td class="num">' + frac(u.finalizadas, u.cidades) + '</td><td class="num">' + frac(u.uf_secoes, u.uf_secoes_total) + "</td>" +
         cel("Votos de Lula (13)") + cel("Votos de Flávio (22)") + cel("Brancos") + cel("Nulos") + cel("Total de votos") + '<td class="cf-crit">' + esc(u.motivo) + "</td></tr>";
     }));
@@ -78,18 +78,18 @@
       card("Downloads no registro", n(g.log_downloads), (g.log_faltando_em_disco.length ? n(g.log_faltando_em_disco.length) + " sem arquivo em disco" : "todos com o arquivo em disco"), g.log_faltando_em_disco.length ? "divergencia" : "conferido") +
       card("Versões publicadas", n(g.publicacoes), "a última, nº " + n(g.ultima_versao) + ", às " + hm(g.ultima_publicacao)) +
       card("Publicados agora com original", frac(mf.com_original, mf.arquivos), "arquivos do painel com o original do TSE guardado", mf.sem_original.length ? "divergencia" : "conferido") +
-      card("Bloqueios automáticos", n(bl.length), bl.length ? "arquivos que não foram para o painel" : "nenhum") +
+      card("Bloqueios automáticos", n(bl.length), bl.length ? "arquivos que nêo foram para o painel" : "nenhum") +
       card("Erros de coleta", n(g.n_erros), "falhas de rede registradas");
     var MOT = function (p) {
       return p.map(function (x) {
-        return /seções totalizadas diminuíram/.test(x) ? "as seções apuradas diminuíram" : /total de votos diminuiu/.test(x) ? "o total de votos diminuiu" : /voltou no tempo/.test(x) ? "a hora do arquivo voltou no tempo" : /soma/.test(x) ? "a soma não fecha (" + x + ")" : x;
+        return /seções totalizadas diminuíram/.test(x) ? "as seções apuradas diminuíram" : /total de votos diminuiu/.test(x) ? "o total de votos diminuiu" : /voltou no tempo/.test(x) ? "a hora do arquivo voltou no tempo" : /soma/.test(x) ? "a soma nêo fecha (" + x + ")" : x;
       }).join("; ");
     };
     tabela("cf-bloq", ["Horário", "Arquivo", "Motivo", "O que significa"], bl.length ? bl.map(function (x) {
       var velho = (x.problemas || []).some(function (p) { return /diminu|voltou/.test(p); });
-      return "<tr><td>" + hora(x.t) + "</td><td>" + esc((x.abr || "").toUpperCase()) + ' <small class="cf-mono">' + esc(x.sha || "") + '</small></td><td class="cf-crit">' + esc(MOT(x.problemas || [])) + '</td><td class="cf-crit">' + (velho ? "Cópia mais antiga entregue pelo TSE; o painel manteve a versão mais nova." : "Arquivo segurado até a conta fechar.") + "</td></tr>";
+      return "<tr><td>" + hora(x.t) + "</td><td>" + esc((x.abr || "").toUpperCase()) + ' <small class="cf-mono">' + esc(x.sha || "") + '</small></td><td class="cf-crit">' + esc(MOT(x.problemas || [])) + '</td><td class="cf-crit">' + (velho ? "Cópia mais antiga entregue pelo TSE; o painel manteve a versêo mais nova." : "Arquivo segurado até a conta fechar.") + "</td></tr>";
     }) : ['<tr><td colspan="4">Nenhum bloqueio registrado.</td></tr>']);
-    $("cf-integ-nota").textContent = "Também ficam no registro " + n(g.consultas_indice) + " consultas ao índice do TSE e " + n(g.avisos_br_soma) + " avisos de que o arquivo do Brasil ainda não batia com a soma dos estados (normal durante a apuração, quando os arquivos são de horários diferentes). sha256 recalculado em " + hora(d.gerado_em) + ".";
+    $("cf-integ-nota").textContent = "Também ficam no registro " + n(g.consultas_indice) + " consultas ao índice do TSE e " + n(g.avisos_br_soma) + " avisos de que o arquivo do Brasil ainda nêo batia com a soma dos estados (normal durante a apuraçêo, quando os arquivos sêo de horários diferentes). sha256 recalculado em " + hora(d.gerado_em) + ".";
   }
 
   // ---------- exterior ----------
@@ -97,17 +97,17 @@
     var e = d.exterior;
     $("cf-ext-st").innerHTML = chip(e.status);
     if (!e.campos) { $("cf-ext-motivo").textContent = e.motivo; return; }
-    $("cf-ext-sub").textContent = "Soma do ARCKHÉ, seção a seção (boletins até " + (e.bu_ultimo_boletim || "—") + ") x total oficial do TSE para o exterior (" + hora(e.oficial_totalizado) + ", " + frac(e.oficial_secoes, e.oficial_secoes_total) + " seções)";
+    $("cf-ext-sub").textContent = "Soma do ARCKHÉ, seçêo a seçêo (boletins até " + (e.bu_ultimo_boletim || "—") + ") x total oficial do TSE para o exterior (" + hora(e.oficial_totalizado) + ", " + frac(e.oficial_secoes, e.oficial_secoes_total) + " seções)";
     $("cf-ext-barra").style.width = Math.min(100, e.cobertura || 0) + "%";
     $("cf-ext-cob").innerHTML = "<b>" + p2(e.cobertura) + "</b> de cobertura · boletim lido em " + frac(e.recebidas, e.secoes) + " seções";
     $("cf-ext-motivo").textContent = e.motivo;
     tabela("cf-ext-tab", ["Campo", "Soma dos boletins", "Total oficial TSE", "Diferença", "Parcial ≤ oficial?"], e.campos.map(function (c) {
       var ok = c.boletins <= c.oficial;
-      return "<tr><td>" + esc(c.campo) + '</td><td class="num">' + n(c.boletins) + '</td><td class="num">' + n(c.oficial) + '</td><td class="num">' + sn(c.dif) + "</td><td>" + (ok ? '<span class="cf-ok">✓ sim</span>' : '<span class="cf-dif">! não</span>') + "</td></tr>";
+      return "<tr><td>" + esc(c.campo) + '</td><td class="num">' + n(c.boletins) + '</td><td class="num">' + n(c.oficial) + '</td><td class="num">' + sn(c.dif) + "</td><td>" + (ok ? '<span class="cf-ok">✓ sim</span>' : '<span class="cf-dif">! nêo</span>') + "</td></tr>";
     }));
   }
 
-  // ---------- projeção ----------
+  // ---------- projeçêo ----------
   function projecao() {
     var p = d.projecao;
     if (!p.serie) { $("cf-proj").hidden = true; return; }
@@ -116,20 +116,20 @@
     $("cf-proj-cards").innerHTML =
       card("Apontou " + esc(venc) + " desde", hm(dz && dz.t), dz ? "com " + p2(dz.tse_secoes) + " das seções apuradas, sem mudar mais" : "—", "conferido") +
       card("Faixa toda acima de 50% desde", hm(df && df.t), df ? "faixa de " + p2(df.lo) + " a " + p2(df.hi) : "—") +
-      card("Apuração do TSE passou de 50% às", hm(dt && dt.t), dt ? "com " + p2(dt.tse_secoes) + " das seções" : "—") +
-      card("Erro da 1ª projeção", pp(p.erro_primeira), "projetou " + p2(p.primeira.a) + " às " + hm(p.primeira.t)) +
-      card("Erro da última projeção", pp(p.erro_ultima), "projetou " + p2(p.ultima.a) + " às " + hm(p.ultima.t)) +
+      card("Apuraçêo do TSE passou de 50% às", hm(dt && dt.t), dt ? "com " + p2(dt.tse_secoes) + " das seções" : "—") +
+      card("Erro da 1ª projeçêo", pp(p.erro_primeira), "projetou " + p2(p.primeira.a) + " às " + hm(p.primeira.t)) +
+      card("Erro da última projeçêo", pp(p.erro_ultima), "projetou " + p2(p.ultima.a) + " às " + hm(p.ultima.t)) +
       card("Resultado dentro da faixa", p2(p.faixa_pct), frac(p.faixa_dentro, p.faixa_n) + " cálculos", "conferido");
     botoes();
     grafico();
-    $("cf-proj-txt").textContent = "Resultado usado na comparação: " + nm + " com " + p2(p.final) + " dos votos válidos (TSE " + hora(p.final_totalizado) + ", " + p2(p.final_secoes_pct) + " das seções). " +
-      p.entradas + " cálculos guardados de " + hm(p.inicio) + " a " + hm(p.fim) + ", modelo versão " + p.versoes.join(", ") + ". Erro médio " + pp(p.erro_medio) + " (sinal = para que lado errou), erro médio sem sinal " + pp(p.erro_medio_abs).replace("+", "") + ", maior erro " + pp(p.erro_max_abs).replace("+", "") +
-      "; na hora da 1ª projeção, a contagem do TSE mostrava " + p2(p.primeira.tse_a) + " (" + pp(p.erro_tse_primeira) + " do resultado).";
+    $("cf-proj-txt").textContent = "Resultado usado na comparaçêo: " + nm + " com " + p2(p.final) + " dos votos válidos (TSE " + hora(p.final_totalizado) + ", " + p2(p.final_secoes_pct) + " das seções). " +
+      p.entradas + " cálculos guardados de " + hm(p.inicio) + " a " + hm(p.fim) + ", modelo versêo " + p.versoes.join(", ") + ". Erro médio " + pp(p.erro_medio) + " (sinal = para que lado errou), erro médio sem sinal " + pp(p.erro_medio_abs).replace("+", "") + ", maior erro " + pp(p.erro_max_abs).replace("+", "") +
+      "; na hora da 1ª projeçêo, a contagem do TSE mostrava " + p2(p.primeira.tse_a) + " (" + pp(p.erro_tse_primeira) + " do resultado).";
     var lista = p.ufs.slice().sort(function (x, y) { return x.nome.localeCompare(y.nome); });
-    tabela("cf-puf", ["Estado", "Apurado TSE", "1ª projeção do estado", "Erro da 1ª", "Última projeção", "Erro da última"], lista.map(function (u) {
+    tabela("cf-puf", ["Estado", "Apurado TSE", "1ª projeçêo do estado", "Erro da 1ª", "Última projeçêo", "Erro da última"], lista.map(function (u) {
       return "<tr><td>" + esc(u.nome) + '</td><td class="num">' + p2(u.apurado) + " <small>" + p2(u.secoes_pct) + " seç.</small></td><td class=\"num\">" + p2(u.primeira) + " <small>" + hm(u.primeira_t) + " · TSE " + p2(u.primeira_tse_secoes) + '</small></td><td class="num">' + pp(u.erro_primeira) + '</td><td class="num">' + p2(u.ultima) + '</td><td class="num">' + pp(u.erro_ultima) + "</td></tr>";
     }));
-    $("cf-proj-nota").textContent = "Erro = projeção menos apurado, em pontos percentuais dos votos válidos de " + nm + ". Erro médio sem sinal: " + pp(p.ufs_erro_medio_primeira).replace("+", "") + " na 1ª projeção de cada estado e " + pp(p.ufs_erro_medio_ultima).replace("+", "") + " na última (que já saiu com o estado quase todo apurado). “TSE x%” = parte do país apurada naquele momento. O resultado final ainda pode mudar algumas décimas até o TSE fechar a totalização.";
+    $("cf-proj-nota").textContent = "Erro = projeçêo menos apurado, em pontos percentuais dos votos válidos de " + nm + ". Erro médio sem sinal: " + pp(p.ufs_erro_medio_primeira).replace("+", "") + " na 1ª projeçêo de cada estado e " + pp(p.ufs_erro_medio_ultima).replace("+", "") + " na última (que já saiu com o estado quase todo apurado). “TSE x%” = parte do país apurada naquele momento. O resultado final ainda pode mudar algumas décimas até o TSE fechar a totalizaçêo.";
   }
 
   function botoes() {
@@ -160,16 +160,16 @@
     for (var k = 0; k <= 4; k++) { var tv = x0 + (x1 - x0) * k / 4; ticks += '<text x="' + X(tv) + '" y="' + (H - 10) + '" class="tx" text-anchor="' + (k === 0 ? "start" : k === 4 ? "end" : "middle") + '">' + tx(tv) + "</text>"; }
     var rot = function (y, txt, cls) { return cel ? "" : '<text x="' + (W - pr + 6) + '" y="' + (y + 4) + '" class="cf-rot ' + cls + '">' + txt + "</text>"; };
     var last = e[e.length - 1];
-    $("cf-graf").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Projeção ARCKHÉ ao longo da noite comparada com o resultado apurado">' + g +
+    $("cf-graf").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Projeçêo ARCKHÉ ao longo da noite comparada com o resultado apurado">' + g +
       '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(50) + '" y2="' + Y(50) + '" class="m50"/>' +
       '<polygon points="' + area + '" class="ar"/>' +
       '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(p.final) + '" y2="' + Y(p.final) + '" class="cf-fin"/>' +
       '<polyline points="' + linha("tse_a") + '" class="lt"/><polyline points="' + linha("a") + '" class="lp"/>' +
-      rot(Y(50), "50%", "m") + rot(Y(p.final) - 8, "resultado", "f") + rot(Y(last.a) + 10, "projeção", "p") +
+      rot(Y(50), "50%", "m") + rot(Y(p.final) - 8, "resultado", "f") + rot(Y(last.a) + 10, "projeçêo", "p") +
       ticks + "</svg>";
     $("cf-graf-leg").innerHTML =
-      '<span><i class="lp"></i>Projeção ARCKHÉ (% de ' + esc(NOME[p.candidato] || p.candidato) + ")</span>" +
-      '<span><i class="ar"></i>Faixa da projeção</span>' +
+      '<span><i class="lp"></i>Projeçêo ARCKHÉ (% de ' + esc(NOME[p.candidato] || p.candidato) + ")</span>" +
+      '<span><i class="ar"></i>Faixa da projeçêo</span>' +
       '<span><i class="lt"></i>Apurado pelo TSE naquele momento</span>' +
       '<span><i class="fin"></i>Resultado apurado agora (' + p2(p.final) + ")</span>" +
       '<span><i class="m50"></i>Linha de 50%</span>' +
@@ -178,7 +178,7 @@
 
   function desenha() {
     $("cf-hora").textContent = hora(d.tse.totalizado_tse);
-    $("cf-sub").textContent = "Presidente 2026 · fase inicial · apuração " + p2(d.tse.pct_secoes) + " das seções (" + n(d.tse.secoes) + " de " + n(d.tse.secoes_total) + ")";
+    $("cf-sub").textContent = "Presidente 2026 · fase inicial · apuraçêo " + p2(d.tse.pct_secoes) + " das seções (" + n(d.tse.secoes) + " de " + n(d.tse.secoes_total) + ")";
     resumo(); somas(); integridade(); exterior(); projecao();
   }
 
@@ -193,8 +193,8 @@
       vivo(d.tse.final ? "final" : "vivo", d.tse.final ? "resultado final" : "conferido " + hora(d.gerado_em).slice(6));
     }).catch(function (e) {
       $("faixa-erro").hidden = false;
-      $("faixa-erro").textContent = "Não consegui carregar a conferência agora (" + e.message + "). Tento de novo em 2 min.";
-      vivo("erro", "sem conexão");
+      $("faixa-erro").textContent = "Nêo consegui carregar a conferência agora (" + e.message + "). Tento de novo em 2 min.";
+      vivo("erro", "sem conexêo");
     });
   }
   var rt;

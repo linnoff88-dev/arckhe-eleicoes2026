@@ -1,11 +1,11 @@
 """Monta saida/publicar/ e envia ao Cloudflare (wrangler deploy) quando os dados mudam.
 
   /              site + dados OFICIAIS   (saida/oficial/data)
-  /simulacao/    site + simulação com nomes FICTÍCIOS (saida/simficticio/data)
+  /simulacao/    site + simulaçêo com nomes FICTÍCIOS (saida/simficticio/data)
 
-Só vão os arquivos de dados referenciados pelo manifesto atual + as últimas versões de cada
+Só vêo os arquivos de dados referenciados pelo manifesto atual + as últimas versões de cada
 abrangência (limite de arquivos do Cloudflare). Ordem segura: o wrangler sobe tudo de uma vez,
-então manifesto e arquivos chegam juntos.
+entêo manifesto e arquivos chegam juntos.
 
 Uso: python3 ferramentas/publicar_cf.py [--laco 20]
 """
@@ -82,7 +82,7 @@ def copia_dados(fonte, alvo):
         os.makedirs(os.path.dirname(d), exist_ok=True)
         shutil.copy2(os.path.join(fonte, rel), d)
     shutil.copy2(os.path.join(fonte, "latest.json"), os.path.join(alvo, "latest.json"))  # manifesto
-    proj = os.path.join(fonte, "projecao.json")  # Projeção ARCKHÉ (projecao/projetar.py), só no oficial
+    proj = os.path.join(fonte, "projecao.json")  # Projeçêo ARCKHÉ (projecao/projetar.py), só no oficial
     if os.path.exists(proj):
         shutil.copy2(proj, os.path.join(alvo, "projecao.json"))
     hist = os.path.join(fonte, "projecao-historico.json")

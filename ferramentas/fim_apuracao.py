@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Roda de hora em hora depois da eleição: quando o TSE fecha a apuração, desliga os coletores.
+"""Roda de hora em hora depois da eleiçêo: quando o TSE fecha a apuraçêo, desliga os coletores.
 
-- Brasil com totalização final do TSE  -> para eleicoes-coletor (aqui e na VPS4)
+- Brasil com totalizaçêo final do TSE  -> para eleicoes-coletor (aqui e na VPS4)
 - todas as cidades finalizadas         -> para eleicoes-municipios (aqui e na VPS4)
 Antes de parar, refaz a análise uma última vez. Quando os dois pararem, desliga o próprio timer.
-Só lê arquivos locais; não consulta o TSE. Registro em saida/fim-apuracao.jsonl.
+Só lê arquivos locais; nêo consulta o TSE. Registro em saida/fim-apuracao.jsonl.
 """
 import glob
 import json
@@ -56,7 +56,7 @@ def main():
     if cid_final and ativo("eleicoes-municipios"):
         para("eleicoes-municipios")
     if not ativo("eleicoes-coletor") and not ativo("eleicoes-municipios"):
-        log(evento="FIM", msg="apuração fechada no TSE; coletores parados; timer desligado")
+        log(evento="FIM", msg="apuraçêo fechada no TSE; coletores parados; timer desligado")
         subprocess.run(["systemctl", "--user", "disable", "--now", "eleicoes-fim-apuracao.timer"])
 
 

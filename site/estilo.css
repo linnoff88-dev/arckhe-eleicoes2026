@@ -251,7 +251,7 @@ body.tv .cand-pct { font-size: clamp(3.5rem, 8vw, 6.5rem); }
 @media (max-width: 640px) { #btn-tv { display: none; } .estilos-sel { max-width: 120px; } }
 @media (max-width: 640px) { .logo { font-size: 1.02rem; } .estilos-sel { max-width: 96px; padding: 6px; } .topo-in { gap: 6px; } }
 
-/* barra do eleitorado: brancos, nulos, abstenção, não apurado (cores por estilo) */
+/* barra do eleitorado: brancos, nulos, abstençêo, nêo apurado (cores por estilo) */
 :root, [data-estilo="noite"] { --abst: #5a5a66; --pend: #33333d; --pend-txt: #b9b9c4; --seg-txt: #0c0c10; }
 [data-estilo="papel"] { --abst: #8f8f9b; --pend: #e3e5ea; --pend-txt: #4a4a55; --seg-txt: #ffffff; }
 [data-estilo="telejornal"] { --abst: #4f6580; --pend: #1a2c47; --pend-txt: #b8c6d8; --seg-txt: #07111f; }
@@ -310,7 +310,7 @@ body { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
 @media (max-width: 1180px) { .topo-meio { display: block; } }
 @media (max-width: 640px) { .topo-meio { display: none; } }
 
-/* [hidden] sempre vence (a marca SIMULAÇÃO não pode aparecer em dado oficial) */
+/* [hidden] sempre vence (a marca SIMULAÇêO nêo pode aparecer em dado oficial) */
 [hidden] { display: none !important; }
 .b100 > div[style*="flex-basis:0%"] { min-width: 0; display: none; }
 /* Clássica: nome do estado aberto com o dobro do tamanho (24/10) */
@@ -334,5 +334,5 @@ body { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
 @media (max-width: 900px) { .res-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #mapa .mapa-leg { grid-column: 1 / -1 !important; grid-row: 9 !important; margin-top: 8px; }
 
-/* o texto da marca vem do estilo, não do HTML: leitores automáticos não o confundem com dado oficial */
-.marca-sim span::after { content: "SIMULAÇÃO"; }
+/* o texto da marca vem do estilo, nêo do HTML: leitores automáticos nêo o confundem com dado oficial */
+.marca-sim span::after { content: "SIMULAÇêO"; }

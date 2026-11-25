@@ -77,7 +77,7 @@ la VPS de reserva, el cambio en un comando y las técnicas usadas:
     título. Solo en el navegador (menú de compartir del dispositivo o copia el enlace, sin `?sim=1`), sin servidor ni costo.
 16. ⚙️ **Fuente y auditoría** (sección `#fonte` de la Central): dato de la pantalla con enlace al archivo del TSE, horarios,
     versión y sha256 (`auditoria()` en `site/central.js`), además de cómo lo obtenemos, qué verificamos y cómo verificarlo.
-17. ⚙️ **Proyección ARCKHÉ** (menú "Projeção", `site/projecao.html`): servicio `eleicoes-projecao`
+17. ⚙️ **Proyección ARCKHÉ** (menú "Projeçêo", `site/projecao.html`): servicio `eleicoes-projecao`
     (`projecao/projetar.py --laco 60`, solo lee archivos locales) estima la transferencia de votos 1.º→2.º turno
     en las ciudades ya cerradas (país → región → estado → tamaño → perfil) y proyecta las que faltan; graba
     `saida/oficial/data/projecao.json`, que el publicador lleva junto. Se activa con ≥250 ciudades cerradas, ≥15 por
@@ -106,7 +106,7 @@ python3 coleta/coletor.py --saida saida/testemock --base http://127.0.0.1:8471/ 
 
 `coleta/simular.py` genera un conteo inventado (nombres reales o `--ficticio`), con padrón,
 participación, votos en blanco y nulos de cada UF tomados de la primera vuelta. Todo sale como `fonte.tipo =
-"simulacao"`: el sitio muestra una franja y la marca de agua **SIMULAÇÃO**, y nunca marca "Eleito" (electo).
+"simulacao"`: el sitio muestra una franja y la marca de agua **SIMULAÇêO**, y nunca marca "Eleito" (electo).
 
 ## Mapa
 

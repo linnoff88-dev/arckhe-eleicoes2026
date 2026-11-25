@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """A virada de 10,4 milhões: o que a matemática explica e o que ainda dá para investigar (só arquivos locais).
 
-Três níveis, como na investigação proposta:
+Três níveis, como na investigaçêo proposta:
   1. Brasil: placar oficial do 1º e do 2º turno, a conta que sempre fecha (identidade contábil) e por que
-     a "coincidência" de qualquer divisão dos votos não prova transferência nenhuma.
+     a "coincidência" de qualquer divisêo dos votos nêo prova transferência nenhuma.
   2. Estados, regiões e cidades: onde cada um ganhou votos, como votou cada estado, a lupa por estado.
-  3. Boletins de urna x totalização: o que já está conferido (menu Conferência) e o que ainda falta.
-Mais a checagem dos gráficos que circularam nas redes (afirmação x número oficial final).
+  3. Boletins de urna x totalizaçêo: o que já está conferido (menu Conferência) e o que ainda falta.
+Mais a checagem dos gráficos que circularam nas redes (afirmaçêo x número oficial final).
 
 Fontes: 1º turno oficial final (saida/teste1t/data: br + 27 UFs + exterior), 2º turno oficial
 (saida/oficial/data via latest.json), cidades (saida/municipios-1t e saida/municipios) e a estimativa
-de transferências já calculada pela Projeção (analise.json). Grava <oficial>/virada.json de forma atômica.
+de transferências já calculada pela Projeçêo (analise.json). Grava <oficial>/virada.json de forma atômica.
 """
 import argparse
 import glob
@@ -97,7 +97,7 @@ def main():
     assert dl + df == lado_dir, (dl + df, lado_dir)
     divs = [
         divisao("A do texto que circula", ["outros", "nulos"], ["comp", "brancos"], D, dl, df),
-        divisao("Outra divisão possível", ["outros"], ["comp", "brancos", "nulos"], D, dl, df),
+        divisao("Outra divisêo possível", ["outros"], ["comp", "brancos", "nulos"], D, dl, df),
         divisao("Mais uma", ["outros", "brancos", "nulos"], ["comp"], D, dl, df),
         divisao("Tudo para Lula, nada para Flávio", ["outros", "brancos", "nulos", "comp"], [], D, dl, df),
     ]
@@ -118,7 +118,7 @@ def main():
     outros_cand = sorted(({"numero": n, "nome": nomes1.get(n), "votos": v} for n, v in br1["cand"].items() if n not in (A, B)),
                          key=lambda x: -x["votos"])
 
-    # estimativa da Projeção (já calculada; aqui só convertida em votos)
+    # estimativa da Projeçêo (já calculada; aqui só convertida em votos)
     an = json.load(open(os.path.join(a.oficial, "analise.json")))
     trans = (an.get("estimativa") or {}).get("transferencias", {}).get("BR") or []
     est = []
@@ -203,11 +203,11 @@ def main():
          "nota": "O ganho final foi de %s votos." % f"{dl:,}".replace(",", ".")},
         {"grafico": "Postagem “Lula fez 11 milhões de votos a mais”", "afirmacao": "Renan Santos + Caiado + Zema + Cury = 9.056.092 votos",
          "oficial": soma4, "tipo": "votos", "situacao": "confere" if soma4 == 9056092 else "diferente",
-         "nota": "A soma está certa, mas faltam os outros 6 candidatos (%s votos). Todos os que não eram Lula nem Flávio somaram %s."
+         "nota": "A soma está certa, mas faltam os outros 6 candidatos (%s votos). Todos os que nêo eram Lula nem Flávio somaram %s."
                  % (f"{br1['outros'] - soma4:,}".replace(",", "."), f"{br1['outros']:,}".replace(",", "."))},
-        {"grafico": "Postagem “Lula fez 11 milhões de votos a mais”", "afirmacao": "Então ele pegou todos esses votos e mais as abstenções",
-         "oficial": None, "tipo": "texto", "situacao": "a conta não sustenta",
-         "nota": "Lula ganhou %s votos além do total dos outros candidatos. Mas a abstenção caiu %s e brancos e nulos caíram %s: havia %s votos novos em jogo para os dois, e Flávio ficou com %s deles. O total nacional não diz quem votou em quem."
+        {"grafico": "Postagem “Lula fez 11 milhões de votos a mais”", "afirmacao": "Entêo ele pegou todos esses votos e mais as abstenções",
+         "oficial": None, "tipo": "texto", "situacao": "a conta nêo sustenta",
+         "nota": "Lula ganhou %s votos além do total dos outros candidatos. Mas a abstençêo caiu %s e brancos e nulos caíram %s: havia %s votos novos em jogo para os dois, e Flávio ficou com %s deles. O total nacional nêo diz quem votou em quem."
                  % (f"{dl - br1['outros']:,}".replace(",", "."), f"{br1['abst'] - br2['abst']:,}".replace(",", "."),
                     f"{D['brancos'] + D['nulos']:,}".replace(",", "."), f"{bolo:,}".replace(",", "."), f"{df:,}".replace(",", "."))},
         {"grafico": "“Como votou cada estado” (99,94% das urnas)", "afirmacao": "Lula 51,78% x Flávio 48,22%",

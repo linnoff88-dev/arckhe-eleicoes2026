@@ -1,5 +1,5 @@
-/* Projeção ARCKHÉ (25/10): lê data/projecao.json (gerado por projecao/projetar.py) a cada 30 s.
-   Na simulação (?sim=1 ou /simulacao/) não há projeção: mostra aviso. */
+/* Projeçêo ARCKHÉ (25/10): lê data/projecao.json (gerado por projecao/projetar.py) a cada 30 s.
+   Na simulaçêo (?sim=1 ou /simulacao/) nêo há projeçêo: mostra aviso. */
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -19,14 +19,14 @@
   function aguardando(d) {
     $("#pj-aguardando").hidden = false; $("#pj-resultado").hidden = true; $("#pj-transf").hidden = true; $("#pj-hist").hidden = true; $("#pj-ufs").hidden = true;
     const b = d.base, nomes = { N: "Norte", NE: "Nordeste", CO: "Centro-Oeste", SE: "Sudeste", S: "Sul" };
-    $("#pj-ag-txt").innerHTML = "A projeção liga sozinha com pelo menos <b>" + b.minimo_cidades + " cidades</b> com a apuração encerrada, <b>" +
-      b.minimo_por_regiao + " em cada região</b>" + (b.minimo_ufs ? ", " + (b.minimo_por_uf || 3) + " em cada um de <b>" + b.minimo_ufs + " estados</b> e <b>" + p1.format(b.minimo_pct_eleitorado) + "% do eleitorado</b>" : "") +
+    $("#pj-ag-txt").innerHTML = "A projeçêo liga sozinha com pelo menos <b>" + b.minimo_cidades + " cidades</b> com a apuraçêo encerrada, <b>" +
+      b.minimo_por_regiao + " em cada regiêo</b>" + (b.minimo_ufs ? ", " + (b.minimo_por_uf || 3) + " em cada um de <b>" + b.minimo_ufs + " estados</b> e <b>" + p1.format(b.minimo_pct_eleitorado) + "% do eleitorado</b>" : "") +
       ". Agora: <b>" + nf.format(b.cidades_finalizadas) + "</b> cidades encerradas" + (b.minimo_ufs ? ", " + (b.ufs_com_minimo || 0) + " estados com o mínimo e " + p1.format(b.pct_eleitorado_finalizado || 0) + "% do eleitorado" : "") + ".";
     $("#pj-regioes").innerHTML = Object.keys(nomes).map((r) => {
       const n = b.por_regiao[r] || 0, pct = Math.min(100, (100 * n) / b.minimo_por_regiao);
       return '<div class="pj-reg"><span>' + nomes[r] + "</span><div class=\"pj-reg-b\"><i style=\"width:" + pct + '%"></i></div><b>' + n + " / " + b.minimo_por_regiao + "</b></div>";
     }).join("");
-    vivo("carregando", "Aguardando apuração");
+    vivo("carregando", "Aguardando apuraçêo");
   }
 
   function resultado(d) {
@@ -63,7 +63,7 @@
     const [a, b] = dados.candidatos, linhas = dados.transferencias[reg] || [];
     $("#pj-reg-opts").innerHTML = REG.map((r) => '<button type="button" data-r="' + r + '" aria-pressed="' + (r === reg) + '">' + (r === "BR" ? "Brasil" : r) + "</button>").join("");
     $("#pj-tab thead").innerHTML = "<tr><th>No 1º turno votou em</th><th>Votos no 1º turno</th><th>→ " + esc(titulo(a.nome_urna)) + "</th><th>→ " +
-      esc(titulo(b.nome_urna)) + "</th><th>→ Branco/nulo</th><th>→ Não votou</th></tr>";
+      esc(titulo(b.nome_urna)) + "</th><th>→ Branco/nulo</th><th>→ Nêo votou</th></tr>";
     $("#pj-tab tbody").innerHTML = linhas.map((l) => {
       const t = l.para, cel = (v, cls) => '<td><span class="pj-cel ' + cls + '" style="--v:' + v + '%">' + p1.format(v) + "%</span></td>";
       return "<tr><td>" + esc(titulo(l.origem)) + "</td><td>" + nf.format(l.votos_1t) + "</td>" + cel(t[a.numero], "ca") + cel(t[b.numero], "cb") + cel(t.brancos_nulos, "cn") + cel(t.nao_votou, "cx") + "</tr>";
@@ -78,9 +78,9 @@
     if (v.situacao === "praticamente_apurado") h = "<b>Praticamente tudo apurado:</b> restam menos de 0,2% dos votos válidos estimados.";
     else if (v.situacao === "impossivel") h = "<b>O que falta para a virada:</b> faltam cerca de <b>" + nf.format(v.faltam_validos) + "</b> votos válidos (" + p1.format(v.pct_faltam) +
       "% do total estimado). Nem com 100% deles " + nome(v.atras) + " alcançaria " + nome(v.lider) + " pelos números de agora.";
-    else if (v.situacao === "ja_a_frente") h = "<b>Atenção:</b> no número apurado pelo TSE, " + nome(v.atras) + " está à frente, mas a projeção indica que os votos que faltam favorecem " + nome(v.lider) + ".";
+    else if (v.situacao === "ja_a_frente") h = "<b>Atençêo:</b> no número apurado pelo TSE, " + nome(v.atras) + " está à frente, mas a projeçêo indica que os votos que faltam favorecem " + nome(v.lider) + ".";
     else h = "<b>O que falta para a virada:</b> faltam cerca de <b>" + nf.format(v.faltam_validos) + "</b> votos válidos (" + p1.format(v.pct_faltam) + "% do total estimado). Para virar, " +
-      nome(v.atras) + " precisaria de <b>" + p1.format(v.precisa_pct) + "%</b> deles; a projeção indica <b>" + p1.format(v.projecao_pct) + "%</b>.";
+      nome(v.atras) + " precisaria de <b>" + p1.format(v.precisa_pct) + "%</b> deles; a projeçêo indica <b>" + p1.format(v.projecao_pct) + "%</b>.";
     el.innerHTML = h + ' <span class="pj-v-nota">(conta com o apurado oficial do TSE e o total de válidos projetado)</span>';
     el.hidden = false;
   }
@@ -103,7 +103,7 @@
       let grade = "";
       for (let v = y0; v <= y1; v += Math.max(1, Math.round((y1 - y0) / 5))) grade += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="g"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" class="ty">' + v + "%</text>";
       const hh = (t) => new Date(t).toTimeString().slice(0, 5);
-      $("#pj-graf").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Projeção ao longo da noite">' + grade +
+      $("#pj-graf").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Projeçêo ao longo da noite">' + grade +
         '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(50) + '" y2="' + Y(50) + '" class="m50"/>' +
         '<polygon points="' + area + '" class="ar"/><polyline points="' + linha("a") + '" class="lp"/><polyline points="' + linha("tse_a") + '" class="lt"/>' +
         '<text x="' + pl + '" y="' + (H - 8) + '" class="tx">' + hh(t0) + '</text><text x="' + (W - pr) + '" y="' + (H - 8) + '" class="tx" text-anchor="end">' + hh(t1) + "</text></svg>";
@@ -113,23 +113,23 @@
   }
 
   const NOMES_UF = { ac: "Acre", al: "Alagoas", am: "Amazonas", ap: "Amapá", ba: "Bahia", ce: "Ceará", df: "Distrito Federal", es: "Espírito Santo",
-    go: "Goiás", ma: "Maranhão", mg: "Minas Gerais", ms: "Mato Grosso do Sul", mt: "Mato Grosso", pa: "Pará", pb: "Paraíba", pe: "Pernambuco",
+    go: "Goiás", ma: "Maranhêo", mg: "Minas Gerais", ms: "Mato Grosso do Sul", mt: "Mato Grosso", pa: "Pará", pb: "Paraíba", pe: "Pernambuco",
     pi: "Piauí", pr: "Paraná", rj: "Rio de Janeiro", rn: "Rio Grande do Norte", ro: "Rondônia", rr: "Roraima", rs: "Rio Grande do Sul",
-    sc: "Santa Catarina", se: "Sergipe", sp: "São Paulo", to: "Tocantins", zz: "Exterior" };
+    sc: "Santa Catarina", se: "Sergipe", sp: "Sêo Paulo", to: "Tocantins", zz: "Exterior" };
   let ordemUf = "disputa", ufsAberto = false, histo = [];
 
-  // linha da evolução da projeção de um estado (cada cálculo publicado)
+  // linha da evoluçêo da projeçêo de um estado (cada cálculo publicado)
   function linhaUf(u) {
     const pts = histo.map((x) => (x.ufs && x.ufs[u] != null ? x.ufs[u] : null)).filter((v) => v != null);
     if (pts.length < 2) return '<div class="pj-spark pj-spark-vazio" title="A linha aparece a partir do segundo cálculo">—</div>';
-    // escala do próprio estado, com altura mínima de 3 pontos (ruído pequeno não vira drama)
+    // escala do próprio estado, com altura mínima de 3 pontos (ruído pequeno nêo vira drama)
     const W = 120, H = 30, mn = Math.min(...pts), mx = Math.max(...pts), meio = (mn + mx) / 2;
     const meia = Math.max(1.5, (mx - mn) / 2 + 0.3), lo = meio - meia, hi = meio + meia;
     const X = (i) => 2 + (i / (pts.length - 1)) * (W - 4), Y = (v) => 2 + (1 - (v - lo) / (hi - lo)) * (H - 4);
     const ult = pts[pts.length - 1], cor = ult >= 50 ? "var(--c13)" : "var(--c22)";
     const d = pts.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ");
-    return '<svg class="pj-spark" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evolução da projeção: de ' + p1.format(pts[0]) + "% para " + p1.format(ult) + '%">' +
-      "<title>Projeção ao longo da noite: " + p1.format(pts[0]) + "% → " + p1.format(ult) + "%</title>" +
+    return '<svg class="pj-spark" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evoluçêo da projeçêo: de ' + p1.format(pts[0]) + "% para " + p1.format(ult) + '%">' +
+      "<title>Projeçêo ao longo da noite: " + p1.format(pts[0]) + "% → " + p1.format(ult) + "%</title>" +
       (50 > lo && 50 < hi ? '<line x1="0" x2="' + W + '" y1="' + Y(50) + '" y2="' + Y(50) + '" class="m50"/>' : "") +
       '<polyline points="' + d + '" style="stroke:' + cor + '"/><circle cx="' + X(pts.length - 1) + '" cy="' + Y(ult) + '" r="2.5" style="fill:' + cor + '"/></svg>';
   }
@@ -144,10 +144,10 @@
       return dx - dy || NOMES_UF[x[0]].localeCompare(NOMES_UF[y[0]], "pt");
     });
     const na = esc(titulo(a.nome_urna)), nb = esc(titulo(b.nome_urna));
-    $("#pj-ufs-sub").textContent = "% dos válidos de " + titulo(a.nome_urna) + " (vermelho) × " + titulo(b.nome_urna) + " (azul) em cada estado: a linha mostra a projeção ao longo da noite e a barra, a projeção de agora com a faixa provável";
+    $("#pj-ufs-sub").textContent = "% dos válidos de " + titulo(a.nome_urna) + " (vermelho) × " + titulo(b.nome_urna) + " (azul) em cada estado: a linha mostra a projeçêo ao longo da noite e a barra, a projeçêo de agora com a faixa provável";
     $("#pj-ufs-ord").querySelectorAll("button").forEach((bt) => bt.setAttribute("aria-pressed", String(bt.dataset.o === ordemUf)));
     $("#pj-ufs-lista").innerHTML = lista.map(([u, e]) => {
-      const ap = e.tse && e.tse.pct_a != null ? "Apurado " + p2.format(e.tse.pct_a) + "% · " + p1.format(e.tse.pct_secoes) + "% das seções" : "Sem apuração ainda";
+      const ap = e.tse && e.tse.pct_a != null ? "Apurado " + p2.format(e.tse.pct_a) + "% · " + p1.format(e.tse.pct_secoes) + "% das seções" : "Sem apuraçêo ainda";
       const cid = u === "zz" ? "" : nf.format(e.cid_fin) + " de " + nf.format(e.cid_tot) + " cidades encerradas";
       let barra, num;
       if (e.estavel) {
@@ -159,7 +159,7 @@
       } else {
         const t = e.tse && e.tse.pct_a != null ? e.tse.pct_a : null;
         barra = '<div class="pj-b pj-b-uf pj-inst">' + (t != null ? '<i class="ba" style="width:' + t + '%"></i><i class="bb" style="width:' + (100 - t) + '%"></i>' : "") + '<span class="pj-meio"></span></div>';
-        num = '<span class="pj-inst-t">projeção instável</span>';
+        num = '<span class="pj-inst-t">projeçêo instável</span>';
       }
       const link = u === "zz" ? "index.html#/uf/zz" : "index.html#/uf/" + u;
       return '<a class="pj-uf" href="' + link + '"><div class="pj-uf-n"><b>' + NOMES_UF[u] + "</b><small>" + cid + '</small></div><div class="pj-uf-s">' + linhaUf(u) + '</div><div class="pj-uf-b">' + barra +
@@ -193,15 +193,15 @@
       $("#marca-sim").hidden = !d.simulacao;
       if (d.status === "ok") resultado(d); else aguardando(d);
     } catch (e) {
-      erro("Não consegui atualizar a projeção agora (" + e.message + "). Tento de novo em 30 s.");
+      erro("Nêo consegui atualizar a projeçêo agora (" + e.message + "). Tento de novo em 30 s.");
     }
   }
 
   if (naSim) {
     $("#pj-aguardando").hidden = false;
-    $("#pj-aguardando h2").textContent = "Projeção não disponível na simulação";
-    $("#pj-ag-txt").textContent = "A projeção só roda com os dados oficiais do TSE. Saia da simulação para vê-la.";
-    vivo("carregando", "Simulação");
+    $("#pj-aguardando h2").textContent = "Projeçêo nêo disponível na simulaçêo";
+    $("#pj-ag-txt").textContent = "A projeçêo só roda com os dados oficiais do TSE. Saia da simulaçêo para vê-la.";
+    vivo("carregando", "Simulaçêo");
     return;
   }
   carrega();

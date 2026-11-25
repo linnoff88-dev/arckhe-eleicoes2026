@@ -1,9 +1,9 @@
-"""TSE FALSO para testar o sistema de municípios: apuração acelerada do 2º turno, cidade por cidade.
+"""TSE FALSO para testar o sistema de municípios: apuraçêo acelerada do 2º turno, cidade por cidade.
 
 Gera, no mesmo formato e nos mesmos caminhos do TSE, os índices por estado e os arquivos de cada
 cidade, a partir dos votos reais do 1º turno (saída do coletor_mun com --eleicao 6257): os votos de
-13 e 22 viram o 2º turno e os dos outros candidatos são repartidos na mesma proporção, com um
-pequeno desvio por cidade. Nomes FICTÍCIOS (Candidato A/B) — não é resultado.
+13 e 22 viram o 2º turno e os dos outros candidatos sêo repartidos na mesma proporçêo, com um
+pequeno desvio por cidade. Nomes FICTÍCIOS (Candidato A/B) — nêo é resultado.
 
 Cada cidade começa numa hora sorteada e apura em ritmo próprio; os números fecham as regras do
 contrato em todo instante. Sirva a pasta com coleta/servidor_local.py e aponte o coletor_mun com --base.
@@ -116,7 +116,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--origem", required=True, help="data/ do coletor_mun rodado no 1º turno")
     ap.add_argument("--saida", required=True)
-    ap.add_argument("--minutos", type=float, default=20, help="duração da apuração simulada")
+    ap.add_argument("--minutos", type=float, default=20, help="duraçêo da apuraçêo simulada")
     ap.add_argument("--passo", type=float, default=10, help="segundos entre atualizações")
     ap.add_argument("--semente", type=int, default=2026)
     a = ap.parse_args()

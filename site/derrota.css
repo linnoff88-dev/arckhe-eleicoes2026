@@ -18,7 +18,7 @@
 .dr-ach p { margin: 0; font-size: .92rem; line-height: 1.45; }
 .dr-ach b { font-family: Sora; }
 
-/* definição de campo */
+/* definiçêo de campo */
 .dr-campo-def { border: 1px dashed var(--line2); border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: .86rem; color: var(--mut); line-height: 1.5; }
 .dr-campo-def b { color: var(--txt); }
 
@@ -30,7 +30,7 @@
 .dr-pilha-leg b { color: var(--txt); }
 .dr-pilha-leg i, .an-leg i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
-/* comparação aliados x presidente */
+/* comparaçêo aliados x presidente */
 .an-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--mut); font-size: .82rem; margin: 10px 0 6px; }
 .dr-cmp { display: grid; gap: 10px; }
 .dr-cg { display: grid; grid-template-columns: 190px 1fr; gap: 10px; align-items: center; }

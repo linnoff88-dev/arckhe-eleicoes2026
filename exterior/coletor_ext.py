@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Exterior por país, a partir dos boletins de urna (BU) que o TSE publica seção a seção no arquivo-urna.
+"""Exterior por país, a partir dos boletins de urna (BU) que o TSE publica seçêo a seçêo no arquivo-urna.
 
-Antes das 17h o total consolidado do TSE fica zerado, mas o boletim de cada seção do exterior sai assim que ela
+Antes das 17h o total consolidado do TSE fica zerado, mas o boletim de cada seçêo do exterior sai assim que ela
 fecha. Este coletor (rodado de hora em hora por timer) lê o índice de seções do exterior, consulta só as seções
-principais que ainda não chegaram, baixa o bu.dat das novas, soma por país e grava saida/oficial/data/exterior.json
+principais que ainda nêo chegaram, baixa o bu.dat das novas, soma por país e grava saida/oficial/data/exterior.json
 (publicado pelo eleicoes-publicar e mostrado em site/exterior.html).
 
 Também calcula o "previsto" para o exterior: o 1º turno do exterior (saida/teste1t) passado pela regra de
-transferência da Projeção ARCKHÉ — a regra inicial (prior) e, quando a projeção estiver pronta, a matriz ajustada.
+transferência da Projeçêo ARCKHÉ — a regra inicial (prior) e, quando a projeçêo estiver pronta, a matriz ajustada.
 
   python3 exterior/coletor_ext.py              # uma rodada
   python3 exterior/coletor_ext.py --so-montar  # só refaz o exterior.json com o que já foi baixado (sem TSE)
@@ -68,7 +68,7 @@ def le(caminho, padrao=None):
 
 
 def secoes_principais(indice):
-    """[(cidade_cd, nome, zona, secao)] — só as principais (as agregadas têm 'nsp' e vão no BU da principal)."""
+    """[(cidade_cd, nome, zona, secao)] — só as principais (as agregadas têm 'nsp' e vêo no BU da principal)."""
     out = []
     for m in indice["abr"][0]["mu"]:
         for z in m["zon"]:
@@ -79,7 +79,7 @@ def secoes_principais(indice):
 
 
 def busca_secao(cd, zona, sec, pleito=PLEITO, eleicao=ELEICAO):
-    """Boletim de uma seção, ou None se ainda não chegou ou deu erro (tenta de novo na próxima rodada)."""
+    """Boletim de uma seçêo, ou None se ainda nêo chegou ou deu erro (tenta de novo na próxima rodada)."""
     try:
         return _busca_secao(cd, zona, sec, pleito, eleicao)
     except Exception as e:  # TSE fora do ar, tempo esgotado, boletim com formato inesperado
@@ -92,7 +92,7 @@ def _busca_secao(cd, zona, sec, pleito, eleicao):
     pasta = f"https://resultados.tse.jus.br/oficial/ele2026/arquivo-urna/{pleito}/dados/zz/{cd}/{zona}/{sec}/"
     st, corpo = baixa(f"{pasta}p00{pleito}-zz-m{cd}-z{zona}-s{sec}-aux.json")
     if st != 200:
-        return None  # ainda não chegou
+        return None  # ainda nêo chegou
     aux = json.loads(corpo)
     for h in reversed(aux.get("hashes", [])):
         arq = next((a["nm"] for a in h.get("arq", []) if a.get("tp") == "bu"), None)
@@ -109,7 +109,7 @@ def _busca_secao(cd, zona, sec, pleito, eleicao):
 
 
 def previstos(nomes):
-    """Exterior previsto pela regra de transferência da projeção, aplicada ao 1º turno do exterior."""
+    """Exterior previsto pela regra de transferência da projeçêo, aplicada ao 1º turno do exterior."""
     import numpy as np
     import modelo as M
     import projetar as PJ
@@ -127,18 +127,18 @@ def previstos(nomes):
     out = {"primeiro_turno": {CA: round(100 * vot1.get(CA, 0) / val1, 2), CB: round(100 * vot1.get(CB, 0) / val1, 2),
                               "nota": "1º turno no exterior (% dos válidos, com todos os candidatos)"},
            "regra_inicial": {**pct(M.prior(PJ.GRUPOS_1T, CA, CB)),
-                             "nota": "regra de partida da Projeção ARCKHÉ, sem nenhum dado do 2º turno"}}
+                             "nota": "regra de partida da Projeçêo ARCKHÉ, sem nenhum dado do 2º turno"}}
     proj = le(os.path.join(P, "saida", "oficial", "data", "projecao.json"), {})
     tr = (proj.get("transferencias") or {}).get("BR") if proj.get("status") == "ok" else None
     if tr and len(tr) == len(v1):
         T = np.array([[t["para"][CA], t["para"][CB], t["para"]["brancos_nulos"], t["para"]["nao_votou"]] for t in tr]) / 100
         out["projecao"] = {**pct(T), "calculado_em": proj.get("calculado_em"),
-                           "nota": "transferências que a Projeção ARCKHÉ mediu no Brasil, aplicadas ao exterior"}
+                           "nota": "transferências que a Projeçêo ARCKHÉ mediu no Brasil, aplicadas ao exterior"}
     return out
 
 
 def matrizes():
-    """Regras de transferência da Projeção ARCKHÉ: a inicial (prior) e, se a projeção estiver pronta, a medida no Brasil."""
+    """Regras de transferência da Projeçêo ARCKHÉ: a inicial (prior) e, se a projeçêo estiver pronta, a medida no Brasil."""
     import numpy as np
     import modelo as M
     import projetar as PJ
@@ -152,7 +152,7 @@ def matrizes():
 
 
 def vetor_1t(x, grupos):
-    """Origens do 1º turno de um conjunto de seções (mesma ordem da projeção)."""
+    """Origens do 1º turno de um conjunto de seções (mesma ordem da projeçêo)."""
     import numpy as np
     v = x["votos"]
     return np.array([v.get(g, 0) for g in grupos] + [sum(n for k, n in v.items() if k not in grupos),
@@ -234,7 +234,7 @@ def monta(indice, estado, paises, candidatos, t1=None):
             vc = vetor_1t(x, grupos)
             c["previsto"] = preve(vc, Ts)
             vec_pais[c["pais"]] = vec_pais.get(c["pais"], 0) + vc
-            if c["recebidas"]:  # cidades que já mandaram boletim: base da comparação justa
+            if c["recebidas"]:  # cidades que já mandaram boletim: base da comparaçêo justa
                 vec_mesmas = vec_mesmas + vc
                 mesmas += 1
             for alvo in (p1.setdefault(c["pais"], novo()), tot1):
@@ -258,7 +258,7 @@ def monta(indice, estado, paises, candidatos, t1=None):
             del c["pais"]
     return {
         "schema": 1, "tipo": "exterior", "gerado_em": agora(), "ultima_consulta_tse": estado.get("ultima_consulta"),
-        "fonte": {"orgao": "TSE", "tipo": "boletins de urna por seção (arquivo-urna)", "indice": INDICE,
+        "fonte": {"orgao": "TSE", "tipo": "boletins de urna por seçêo (arquivo-urna)", "indice": INDICE,
                   "pasta": f"{BASE}dados/zz/", "nota": "parcial: soma dos boletins já publicados; o total oficial "
                   "do TSE (painel principal) só começa às 17h de Brasília"},
         "candidatos": candidatos,
@@ -325,7 +325,7 @@ def main():
                     estado["secoes"][f"{cd}/{z}/{s}"] = r
                     novas += 1
                     if novas % 100 == 0:
-                        grava(a.estado, estado)  # não perde o que já baixou se a rodada cair
+                        grava(a.estado, estado)  # nêo perde o que já baixou se a rodada cair
         estado["ultima_consulta"] = agora()
         grava(a.estado, estado)
     sem_pais = sorted({nm for _, nm, _, _ in secoes_principais(indice)} - set(paises["cidades"]))

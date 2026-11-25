@@ -51,9 +51,9 @@
     var pv = dados.previsto || {}, m = pv.mesmas_cidades, t = dados.total;
     if (!m || !t.pct) { $("ex-comp").hidden = true; return; }
     $("ex-comp").hidden = false;
-    $("ex-comp-sub").textContent = "Só nas " + m.cidades + " cidades que já mandaram boletim, para a comparação ser justa";
+    $("ex-comp-sub").textContent = "Só nas " + m.cidades + " cidades que já mandaram boletim, para a comparaçêo ser justa";
     var linhas = [];
-    if (m.regra_inicial) linhas.push(["Previsto pela regra inicial da projeção", m.regra_inicial, ""]);
+    if (m.regra_inicial) linhas.push(["Previsto pela regra inicial da projeçêo", m.regra_inicial, ""]);
     if (m.projecao) linhas.push(["Previsto com as taxas medidas no Brasil", m.projecao, ""]);
     linhas.push(["Apurado nos boletins", t.pct, "ex-real"]);
     $("ex-comp-tab").querySelector("thead").innerHTML = "<tr><th></th><th>" + esc(nome(CA)) + "</th><th>" + esc(nome(CB)) + "</th><th>Diferença de " + esc(nome(CA)) + "</th></tr>";
@@ -121,7 +121,7 @@
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (d) { dados = d; $("faixa-erro").hidden = true; desenha(); }).catch(function () {
-      if (!dados) { var e = $("faixa-erro"); e.hidden = false; e.textContent = "Os dados do exterior ainda não estão disponíveis. Tente de novo em alguns minutos."; }
+      if (!dados) { var e = $("faixa-erro"); e.hidden = false; e.textContent = "Os dados do exterior ainda nêo estêo disponíveis. Tente de novo em alguns minutos."; }
     });
   }
 

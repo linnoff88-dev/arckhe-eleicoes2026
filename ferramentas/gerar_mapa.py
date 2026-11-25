@@ -9,7 +9,7 @@ import json
 import math
 import sys
 
-TOL = 0.9          # tolerância de simplificação (unidades do SVG, largura ~1000)
+TOL = 0.9          # tolerância de simplificaçêo (unidades do SVG, largura ~1000)
 AREA_MIN = 6.0     # descarta ilhotas menores que isso (unidades²)
 COSLAT = math.cos(math.radians(-15))
 
@@ -43,7 +43,7 @@ def dp(pts, tol):
 
 
 def dp_anel(pts, tol):
-    """Anel fechado: o 1º e o último ponto são iguais, o que zera o Douglas-Peucker.
+    """Anel fechado: o 1º e o último ponto sêo iguais, o que zera o Douglas-Peucker.
     Divide no ponto mais distante do início e simplifica as duas metades."""
     if pts[0] == pts[-1]:
         pts = pts[:-1]

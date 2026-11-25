@@ -153,7 +153,7 @@
   <div class="grid g3">
     <div class="card"><h3>🗳️ Colector que verifica</h3><p>Descarga solo el estado que cambió. Antes de publicar, verifica: votos de los candidatos = válidos; válidos + en blanco + nulos = total; las secciones nunca disminuyen. Si algo no cuadra, ese estado no se publica y queda el último valor válido.</p></div>
     <div class="card"><h3>🗳️ Panel en dos versiones</h3><p><b>Central</b>, con un mapa real de Brasil que se llena estado por estado, y <b>Clásica</b>, con 4 estilos (noche, papel, noticiero y alto contraste). Haz clic en un estado y se abre su panel.</p></div>
-    <div class="card"><h3>🗳️ Simulación para probar</h3><p>Botón <b>Simulação</b> (Simulación) en el menú: el conteo va de 0% a 100% en cerca de un minuto, con nombres ficticios y con el padrón, la participación, los votos en blanco y los nulos de cada estado tomados de la primera vuelta.</p></div>
+    <div class="card"><h3>🗳️ Simulación para probar</h3><p>Botón <b>Simulaçêo</b> (Simulación) en el menú: el conteo va de 0% a 100% en cerca de un minuto, con nombres ficticios y con el padrón, la participación, los votos en blanco y los nulos de cada estado tomados de la primera vuelta.</p></div>
   </div>
 </div></section>
 <section id="fluxo"><div class="wrap">
@@ -214,7 +214,7 @@
 <pre><span class="k">python3</span> coleta/coletor.py --saida saida/oficial --intervalo 15 &amp;
 <span class="k">ln</span> -sfn ../saida/oficial/data site/data   <span class="c"># el sitio pasa a leer los datos oficiales</span>
 <span class="k">sleep</span> 20; <span class="k">cat</span> saida/oficial/status.json             <span class="c"># último ok, errores, bloqueos</span></pre>
-    <p>El <code>&amp;</code> al final de la primera línea deja el colector ejecutándose en segundo plano, junto con el servidor del paso 2; el <code>sleep 20</code> espera el 1.er ciclo antes de mostrar el estado. Abre <code>http://localhost:8470/</code> (sin <code>?sim=1</code>): los datos aparecen después del 1.er ciclo, unos 15 segundos. Hasta que comience el conteo (25/10, alrededor de las 17 h), el panel muestra "Aguardando apuração" (Esperando el conteo) con todo en cero: es lo normal. Para detener el colector: <code>pkill -f "saida/oficial"</code>.</p>
+    <p>El <code>&amp;</code> al final de la primera línea deja el colector ejecutándose en segundo plano, junto con el servidor del paso 2; el <code>sleep 20</code> espera el 1.er ciclo antes de mostrar el estado. Abre <code>http://localhost:8470/</code> (sin <code>?sim=1</code>): los datos aparecen después del 1.er ciclo, unos 15 segundos. Hasta que comience el conteo (25/10, alrededor de las 17 h), el panel muestra "Aguardando apuraçêo" (Esperando el conteo) con todo en cero: es lo normal. Para detener el colector: <code>pkill -f "saida/oficial"</code>.</p>
   </div></div>
   <div class="step"><div class="b">5</div><div>
     <h3>Prueba las fallas con un "TSE falso"</h3>
@@ -266,7 +266,7 @@
 <section id="projecao"><div class="wrap">
   <span class="chip">Proyección ARCKHÉ · estimación</span>
   <h2>Hacia dónde va el conteo, antes de terminar</h2>
-  <p class="sub">En <a href="https://eleicoes.ARCKHÉ AI/projecao.html" target="_blank" rel="noopener">eleicoes.ARCKHÉ AI/projecao.html</a> (ítem <b>Projeção</b> del menú) ARCKHÉ estima el resultado final a partir de los votos ya escrutados. El número parcial engaña porque las ciudades pequeñas y algunas regiones cierran antes; la proyección corrige eso. Es una estimación, siempre marcada como tal: gana quien el TSE (Tribunal Superior Electoral) declare electo.</p>
+  <p class="sub">En <a href="https://eleicoes.ARCKHÉ AI/projecao.html" target="_blank" rel="noopener">eleicoes.ARCKHÉ AI/projecao.html</a> (ítem <b>Projeçêo</b> del menú) ARCKHÉ estima el resultado final a partir de los votos ya escrutados. El número parcial engaña porque las ciudades pequeñas y algunas regiones cierran antes; la proyección corrige eso. Es una estimación, siempre marcada como tal: gana quien el TSE (Tribunal Superior Electoral) declare electo.</p>
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/projecao.jpg" alt="Página de la Proyección: los dos candidatos con el rango probable, lo que falta para la remontada y el gráfico de la proyección a lo largo de la noche (simulación)" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🔁 Transferencia de votos</h3><p>En las ciudades que ya cerraron, comparamos la 1.ª y la 2.ª vuelta y estimamos hacia dónde fue cada grupo (votantes de cada candidato, blancos y nulos, quienes no votaron), por región, estado, tamaño y perfil de la ciudad. Después aplicamos eso a la 1.ª vuelta de las ciudades que faltan.</p></div>
