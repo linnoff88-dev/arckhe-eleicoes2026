@@ -56,12 +56,12 @@ WantedBy=timers.target
 EOF
 }
 
-servico eleicoes-analise "Eleições 2026 INEMA — análises e contexto do chat (só arquivos locais)" "/usr/bin/python3 $R/analise/gerar.py" nao
-temporizador eleicoes-analise "Eleições 2026 INEMA — análises a cada 30 min" "*:0/30"
-servico eleicoes-chat-baixar "Eleições 2026 INEMA — baixa as conversas do chat" "/usr/bin/python3 $R/ferramentas/chat_baixar.py" nao
-temporizador eleicoes-chat-baixar "Eleições 2026 INEMA — baixa as conversas do chat de hora em hora" "hourly"
-servico eleicoes-publicar "Eleições 2026 INEMA — publica eleicoes.inema.club no Cloudflare quando os dados mudam" "/usr/bin/python3 $R/ferramentas/publicar_cf.py --laco 60" sim
-servico eleicoes-municipios-publicar "Eleições 2026 INEMA — publica municipios.inema.club no Cloudflare quando os dados mudam" "/usr/bin/python3 $R/municipios/publicar_mun.py --laco 60" sim
+servico eleicoes-analise "Eleições 2026 ARCKHÉ — análises e contexto do chat (só arquivos locais)" "/usr/bin/python3 $R/analise/gerar.py" nao
+temporizador eleicoes-analise "Eleições 2026 ARCKHÉ — análises a cada 30 min" "*:0/30"
+servico eleicoes-chat-baixar "Eleições 2026 ARCKHÉ — baixa as conversas do chat" "/usr/bin/python3 $R/ferramentas/chat_baixar.py" nao
+temporizador eleicoes-chat-baixar "Eleições 2026 ARCKHÉ — baixa as conversas do chat de hora em hora" "hourly"
+servico eleicoes-publicar "Eleições 2026 ARCKHÉ — publica eleicoes.ARCKHÉ AI no Cloudflare quando os dados mudam" "/usr/bin/python3 $R/ferramentas/publicar_cf.py --laco 60" sim
+servico eleicoes-municipios-publicar "Eleições 2026 ARCKHÉ — publica municipios.ARCKHÉ AI no Cloudflare quando os dados mudam" "/usr/bin/python3 $R/municipios/publicar_mun.py --laco 60" sim
 
 systemctl daemon-reload
 systemctl enable --now eleicoes-analise.timer eleicoes-chat-baixar.timer

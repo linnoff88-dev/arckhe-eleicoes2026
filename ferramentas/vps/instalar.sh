@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reserva operacional numa VPS (Ubuntu): coletores + projeçêo + nginx servindo os dois sites.
-# Em pane da máquina principal, basta apontar eleicoes.inema.club e municipios.inema.club para o IP da VPS
+# Em pane da máquina principal, basta apontar eleicoes.ARCKHÉ AI e municipios.ARCKHÉ AI para o IP da VPS
 # no Cloudflare (ferramentas/vps/trocar_dominios.sh). Sem argumento: mostra os comandos.
 # - versões a partir de 500000 (nêo colidem com os arquivos imutáveis já publicados pela máquina principal)
 # - coletores só consultam o TSE a partir de ABERTURA (horário de Brasília, fuso explícito: a VPS fica em UTC)
@@ -27,7 +27,7 @@ Comandos equivalentes:
   ssh $VPS 'cd $DIR_VPS && git pull && bash ferramentas/vps/instalar.sh --executar'
   ssh $VPS 'systemctl is-active nginx eleicoes-coletor eleicoes-municipios eleicoes-projecao'
 
-Sites da reserva: https://eleicoes2026.inema.club  https://municipios2026.inema.club
+Sites da reserva: https://eleicoes2026.ARCKHÉ AI  https://municipios2026.ARCKHÉ AI
 Troca de domínios: ferramentas/vps/trocar_dominios.sh
 EOF
 }
@@ -42,7 +42,7 @@ case "${1:-}" in
     exec ssh "$VPS" "cd $DIR_VPS && git log -1 --oneline
       for s in nginx eleicoes-coletor eleicoes-municipios eleicoes-projecao; do printf '%-22s %s\n' \$s \"\$(systemctl is-active \$s)\"; done
       echo '(activating = esperando as 17h)'
-      for h in eleicoes2026.inema.club municipios2026.inema.club; do
+      for h in eleicoes2026.ARCKHÉ AI municipios2026.ARCKHÉ AI; do
         curl -s -o /dev/null -w \"\$h /data/latest.json -> %{http_code}\n\" -H \"Host: \$h\" http://127.0.0.1/data/latest.json; done" ;;
   *) ajuda; exit 0 ;;
 esac
@@ -73,16 +73,16 @@ Environment=PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 WantedBy=multi-user.target
 EOF
 }
-unit eleicoes-coletor "Eleições 2026 INEMA (reserva) — coletor oficial do TSE" \
+unit eleicoes-coletor "Eleições 2026 ARCKHÉ (reserva) — coletor oficial do TSE" \
   "/usr/bin/python3 $R/coleta/coletor.py --saida $R/saida/oficial --intervalo 15 --versao-inicial $BASE" 300M
-unit eleicoes-municipios "Eleições 2026 INEMA (reserva) — coletor de municípios do TSE" \
+unit eleicoes-municipios "Eleições 2026 ARCKHÉ (reserva) — coletor de municípios do TSE" \
   "/usr/bin/python3 $R/municipios/coletor_mun.py --saida $R/saida/municipios --intervalo 15 --versao-inicial $BASE" 400M
-unit eleicoes-projecao "Eleições 2026 INEMA (reserva) — Projeçêo (só lê arquivos locais)" \
+unit eleicoes-projecao "Eleições 2026 ARCKHÉ (reserva) — Projeçêo (só lê arquivos locais)" \
   "/usr/bin/python3 $R/projecao/projetar.py --laco 60" 800M
 # Exterior (boletins de urna por seçêo): uma rodada na hora cheia e na meia hora
 cat > /etc/systemd/system/eleicoes-exterior.service <<EOF
 [Unit]
-Description=Eleições 2026 INEMA (reserva) — exterior por país (boletins de urna)
+Description=Eleições 2026 ARCKHÉ (reserva) — exterior por país (boletins de urna)
 [Service]
 Type=oneshot
 WorkingDirectory=$R
@@ -93,7 +93,7 @@ Environment=PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 EOF
 cat > /etc/systemd/system/eleicoes-exterior.timer <<EOF
 [Unit]
-Description=Eleições 2026 INEMA (reserva) — exterior de hora em hora em 25/10
+Description=Eleições 2026 ARCKHÉ (reserva) — exterior de hora em hora em 25/10
 [Timer]
 OnCalendar=2026-10-25 *:00,30:00 America/Sao_Paulo
 AccuracySec=30s
@@ -103,7 +103,7 @@ EOF
 # Análise 1º x 2º turno: a cada 5 min (só lê arquivos locais)
 cat > /etc/systemd/system/eleicoes-analise.service <<EOF
 [Unit]
-Description=Eleições 2026 INEMA (reserva) — análise 1º x 2º turno
+Description=Eleições 2026 ARCKHÉ (reserva) — análise 1º x 2º turno
 [Service]
 Type=oneshot
 WorkingDirectory=$R
@@ -113,7 +113,7 @@ MemoryMax=600M
 EOF
 cat > /etc/systemd/system/eleicoes-analise.timer <<EOF
 [Unit]
-Description=Eleições 2026 INEMA (reserva) — análise a cada 5 min
+Description=Eleições 2026 ARCKHÉ (reserva) — análise a cada 5 min
 [Timer]
 OnCalendar=*:0/5
 AccuracySec=20s
@@ -123,12 +123,12 @@ EOF
 
 # HTTPS: usa o certificado do Let's Encrypt se já existir; senêo, um autoassinado (vale no modo Full do Cloudflare)
 mkdir -p /var/www/certbot /etc/ssl/eleicoes
-LE=/etc/letsencrypt/live/eleicoes2026.inema.club
+LE=/etc/letsencrypt/live/eleicoes2026.ARCKHÉ AI
 if [ -f "$LE/fullchain.pem" ]; then CERT="$LE/fullchain.pem"; CHAVE="$LE/privkey.pem"
 else
   CERT=/etc/ssl/eleicoes/autoassinado.crt; CHAVE=/etc/ssl/eleicoes/autoassinado.key
-  [ -f "$CERT" ] || openssl req -x509 -nodes -newkey rsa:2048 -days 365 -subj "/CN=eleicoes2026.inema.club" \
-    -addext "subjectAltName=DNS:eleicoes2026.inema.club,DNS:eleicoes.inema.club,DNS:municipios.inema.club" \
+  [ -f "$CERT" ] || openssl req -x509 -nodes -newkey rsa:2048 -days 365 -subj "/CN=eleicoes2026.ARCKHÉ AI" \
+    -addext "subjectAltName=DNS:eleicoes2026.ARCKHÉ AI,DNS:eleicoes.ARCKHÉ AI,DNS:municipios.ARCKHÉ AI" \
     -keyout "$CHAVE" -out "$CERT" 2>/dev/null
 fi
 sed -e "s#__RAIZ__#$R#g" -e "s#__CERT__#$CERT#g" -e "s#__CHAVE__#$CHAVE#g" "$R/ferramentas/vps/nginx-eleicoes.conf" > /etc/nginx/sites-available/eleicoes

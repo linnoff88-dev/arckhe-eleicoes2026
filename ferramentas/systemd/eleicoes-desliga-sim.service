@@ -1,5 +1,5 @@
 [Unit]
-Description=Eleições 2026 INEMA — desliga as simulações (país e municípios) e põe o site local em modo oficial
+Description=Eleições 2026 ARCKHÉ — desliga as simulações (país e municípios) e põe o site local em modo oficial
 
 [Service]
 Type=oneshot

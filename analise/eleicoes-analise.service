@@ -1,5 +1,5 @@
 [Unit]
-Description=Eleições 2026 INEMA — análise 1º x 2º turno (só lê arquivos locais)
+Description=Eleições 2026 ARCKHÉ — análise 1º x 2º turno (só lê arquivos locais)
 
 [Service]
 Type=oneshot

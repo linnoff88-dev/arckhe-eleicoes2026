@@ -1,5 +1,5 @@
 [Unit]
-Description=Eleições 2026 INEMA — baixa as conversas do chat "Tire suas dúvidas" (saida/chat/conversas.jsonl)
+Description=Eleições 2026 ARCKHÉ — baixa as conversas do chat "Tire suas dúvidas" (saida/chat/conversas.jsonl)
 
 [Service]
 Type=oneshot

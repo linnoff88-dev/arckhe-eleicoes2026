@@ -1,5 +1,5 @@
 [Unit]
-Description=Eleições 2026 INEMA — Projeção (transferência de votos 1º→2º turno; só lê arquivos locais)
+Description=Eleições 2026 ARCKHÉ — Projeção (transferência de votos 1º→2º turno; só lê arquivos locais)
 
 [Service]
 WorkingDirectory=/home/nmaldaner/projetos/eleicoes2026

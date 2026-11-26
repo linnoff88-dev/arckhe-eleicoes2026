@@ -1,5 +1,5 @@
 [Unit]
-Description=Eleições 2026 INEMA — confere se o TSE fechou a apuração e desliga os coletores
+Description=Eleições 2026 ARCKHÉ — confere se o TSE fechou a apuração e desliga os coletores
 
 [Service]
 Type=oneshot

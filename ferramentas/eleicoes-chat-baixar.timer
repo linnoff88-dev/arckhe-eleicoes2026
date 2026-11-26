@@ -1,5 +1,5 @@
 [Unit]
-Description=Eleições 2026 INEMA — baixa as conversas do chat de hora em hora
+Description=Eleições 2026 ARCKHÉ — baixa as conversas do chat de hora em hora
 
 [Timer]
 OnCalendar=hourly

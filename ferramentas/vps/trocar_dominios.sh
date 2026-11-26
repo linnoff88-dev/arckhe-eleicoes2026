@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Troca o tráfego de eleicoes.inema.club e municipios.inema.club entre o Cloudflare (normal) e a VPS4 (reserva).
+# Troca o tráfego de eleicoes.ARCKHÉ AI e municipios.ARCKHÉ AI entre o Cloudflare (normal) e a VPS4 (reserva).
 # Sem argumento: mostra os comandos. Quem faz o trabalho é o trocar_dominios.py, na mesma pasta.
 set -euo pipefail
 AQUI="$(cd "$(dirname "$0")" && pwd)"
@@ -8,7 +8,7 @@ PY="$AQUI/trocar_dominios.py"
 
 ajuda() {
   cat <<EOF
-Troca de domínios — eleicoes.inema.club e municipios.inema.club
+Troca de domínios — eleicoes.ARCKHÉ AI e municipios.ARCKHÉ AI
 
   $0 status          onde cada domínio está agora (Cloudflare ou VPS4)
   $0 vps             SIMULA a ida para a VPS4 (nêo muda nada)
@@ -21,7 +21,7 @@ Comandos equivalentes (de $RAIZ):
   python3 ferramentas/vps/trocar_dominios.py vps --executar
   python3 ferramentas/vps/trocar_dominios.py volta --executar
 
-Endereços da reserva (sempre na VPS4): https://eleicoes2026.inema.club  https://municipios2026.inema.club
+Endereços da reserva (sempre na VPS4): https://eleicoes2026.ARCKHÉ AI  https://municipios2026.ARCKHÉ AI
 Atualizar a VPS4: ssh root@62.238.25.84 'cd /opt/eleicoes2026 && git pull && bash ferramentas/vps/instalar.sh --executar'
 EOF
 }
