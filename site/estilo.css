@@ -3,10 +3,10 @@
    Candidato sem cor própria usa --ca0 / --cb0 (par neutro). Para criar um estilo novo:
    copie um bloco [data-estilo] e troque os valores. */
 :root, [data-estilo="noite"] {
-  --bg: #0c0c10; --bg2: #14141b; --card: #16161e; --line: #272730;
-  --txt: #e9e9ee; --mut: #9a9aa6; --fraco: #6f6f7c;
-  --amb: #FACC15; --amb-ink: #1a1206; --amb-txt: #FACC15; --link: #FACC15;
-  --c13: #e5484d; --c22: #5fb3f0; --ca0: #0fa89a; --cb0: #8e6cf0; --sobre-cand: #0c0c10;
+  --bg: #0a0a14; --bg2: #14141f; --card: #1a1a2e; --line: #26263a;
+  --txt: #e8e6e0; --mut: #9a97a8; --fraco: #6f6f7c;
+  --amb: #6C67BD; --amb-ink: #0a0a14; --amb-txt: #6C67BD; --link: #6C67BD;
+  --c13: #e5484d; --c22: #5fb3f0; --ca0: #0fa89a; --cb0: #8e6cf0; --sobre-cand: #0a0a14;
   --branco: #8a8a96; --nulo: #4a4a55; --nulo2: #3a3a44;
   --bad: #f0918a; --erro-bg: #2a1513; --erro-borda: #6b2a24; --erro-txt: #ffd6d2;
   --topo-bg: rgba(12,12,16,.92); --dica-bg: #0f0f15; --sombra: #000;
@@ -16,21 +16,21 @@
   color-scheme: dark;
 }
 [data-estilo="papel"] {
-  --bg: #f6f7f9; --bg2: #eceef2; --card: #ffffff; --line: #e1e3ea;
+  --bg: #0a0a14; --bg2: #14141f; --card: #ffffff; --line: #e1e3ea;
   --txt: #1a1a22; --mut: #5b5b68; --fraco: #8a8a96;
-  --amb: #FACC15; --amb-ink: #1a1206; --amb-txt: #854d0e; --link: #854d0e;
+  --amb: #6C67BD; --amb-ink: #0a0a14; --amb-txt: #6C67BD; --link: #6C67BD;
   --c13: #cf3a35; --c22: #3392d8; --ca0: #0f8a7e; --cb0: #6d4fd6; --sobre-cand: #ffffff;
   --branco: #a3a3ad; --nulo: #c9c9d1; --nulo2: #b4b4be;
   --bad: #a83426; --erro-bg: #fdecea; --erro-borda: #e8b4ad; --erro-txt: #7a2219;
   --topo-bg: rgba(246,247,249,.92); --dica-bg: #ffffff; --sombra: rgba(0,0,0,.18);
-  --sim-1: #fef9c3; --sim-2: #fdf3a8; --sim-borda: #eab308; --sim-txt: #3f3410;
+  --sim-1: #6c67bd; --sim-2: #fdf3a8; --sim-borda: #6c67bd; --sim-txt: #3f3410;
   --marca: rgba(133,77,14,.05); --pulso: rgba(234,179,8,.6);
   color-scheme: light;
 }
 [data-estilo="telejornal"] {
   --bg: #07111f; --bg2: #0c1a2e; --card: #0f2038; --line: #1d3557;
   --txt: #f2f6fb; --mut: #9fb2c9; --fraco: #6b819c;
-  --amb: #FACC15; --amb-ink: #1a1206; --amb-txt: #FACC15; --link: #FACC15;
+  --amb: #6C67BD; --amb-ink: #0a0a14; --amb-txt: #6C67BD; --link: #6C67BD;
   --c13: #e5484d; --c22: #5fb3f0; --ca0: #12b3a4; --cb0: #9a7cf5; --sobre-cand: #07111f;
   --branco: #8da0b8; --nulo: #3a4f6b; --nulo2: #2c3f58;
   --bad: #ff9a90; --erro-bg: #2a1520; --erro-borda: #6b2a3a; --erro-txt: #ffd6d2;
@@ -252,7 +252,7 @@ body.tv .cand-pct { font-size: clamp(3.5rem, 8vw, 6.5rem); }
 @media (max-width: 640px) { .logo { font-size: 1.02rem; } .estilos-sel { max-width: 96px; padding: 6px; } .topo-in { gap: 6px; } }
 
 /* barra do eleitorado: brancos, nulos, abstençêo, nêo apurado (cores por estilo) */
-:root, [data-estilo="noite"] { --abst: #5a5a66; --pend: #33333d; --pend-txt: #b9b9c4; --seg-txt: #0c0c10; }
+:root, [data-estilo="noite"] { --abst: #5a5a66; --pend: #33333d; --pend-txt: #b9b9c4; --seg-txt: #0a0a14; }
 [data-estilo="papel"] { --abst: #8f8f9b; --pend: #e3e5ea; --pend-txt: #4a4a55; --seg-txt: #ffffff; }
 [data-estilo="telejornal"] { --abst: #4f6580; --pend: #1a2c47; --pend-txt: #b8c6d8; --seg-txt: #07111f; }
 [data-estilo="contraste"] { --abst: #8a8a8a; --pend: #262626; --pend-txt: #ffffff; --seg-txt: #000000; }

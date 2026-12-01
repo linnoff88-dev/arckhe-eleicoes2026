@@ -9,7 +9,7 @@
   var pp = function (x) { return x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " p.p."; };
   var mi = function (x, s) { if (x == null) return "—"; var a = Math.abs(x), r = a >= 1e6 ? (a / 1e6).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: a >= 1e7 ? 1 : 2 }) + " mi" : a >= 1e3 ? Math.round(a / 1e3) + " mil" : nf.format(a); return (x < 0 ? "−" : s && x > 0 ? "+" : "") + r; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var COR = { "13": "var(--c13, #e5484d)", "22": "var(--c22, #5fb3f0)", L: "var(--c13, #e5484d)", F: "var(--c22, #5fb3f0)", O: "var(--mut, #a3a3ae)", M: "var(--ouro, #FACC15)", bn: "var(--branco, #d6d6dc)", nv: "var(--abst, #5a5a66)" };
+  var COR = { "13": "var(--c13, #e5484d)", "22": "var(--c22, #5fb3f0)", L: "var(--c13, #e5484d)", F: "var(--c22, #5fb3f0)", O: "var(--mut, #a3a3ae)", M: "var(--ouro, #6C67BD)", bn: "var(--branco, #d6d6dc)", nv: "var(--abst, #5a5a66)" };
   var REG = { N: "Norte", NE: "Nordeste", CO: "Centro-Oeste", SE: "Sudeste", S: "Sul" };
 
   function bonito(s) { s = String(s || ""); return s.charAt(0) + s.slice(1).toLowerCase().replace(/([ .'-])(\S)/g, function (m, sep, w) { return sep + w.toUpperCase(); }).replace(/ (De|Da|Do|Das|Dos|E) /g, function (m, w) { return " " + w.toLowerCase() + " "; }); }

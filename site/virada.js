@@ -13,7 +13,7 @@
   var pp = function (x) { return x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + dec(Math.abs(x), 1) + " p.p."; };
   var mi = function (x, s) { if (x == null) return "—"; var a = Math.abs(x), r = a >= 1e6 ? dec(a / 1e6, 2) + " mi" : a >= 1e3 ? Math.round(a / 1e3) + " mil" : nf.format(a); return (x < 0 ? "−" : s && x > 0 ? "+" : "") + r; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var COR = { L: "var(--c13, #e5484d)", F: "var(--c22, #5fb3f0)", O: "var(--mut, #a3a3ae)", bn: "var(--branco, #d6d6dc)", nv: "var(--abst, #5a5a66)", ouro: "var(--ouro, #FACC15)" };
+  var COR = { L: "var(--c13, #e5484d)", F: "var(--c22, #5fb3f0)", O: "var(--mut, #a3a3ae)", bn: "var(--branco, #d6d6dc)", nv: "var(--abst, #5a5a66)", ouro: "var(--ouro, #6C67BD)" };
   var REGS = ["N", "NE", "CO", "SE", "S", "EX"];
   var CAT = { outros: "Votos dos outros 10 candidatos no 1º turno", comp: "Aumento do comparecimento (abstençêo caiu)", brancos: "Queda dos votos brancos", nulos: "Queda dos votos nulos" };
   var CATC = { outros: "outros candidatos", comp: "comparecimento", brancos: "brancos", nulos: "nulos" };

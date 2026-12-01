@@ -1,8 +1,8 @@
 /* Menu lateral — igual na Central (index.html) e na Clássica (classica.html).
    Cores vêm do estilo da página: --m-* têm valor padrêo e podem ser trocadas por estilo. */
 .lateral {
-  --m-ouro: var(--ouro, var(--amb, #FACC15)); --m-ouro2: var(--ouro2, #f59e0b); --m-ink: var(--ouro-ink, var(--amb-ink, #1a1206));
-  --m-txt: var(--txt, #f1f1f4); --m-mut: var(--mut, #a3a3ae); --m-line: var(--line, #272730);
+  --m-ouro: var(--ouro, var(--amb, #6C67BD)); --m-ouro2: var(--ouro2, #6C67BD); --m-ink: var(--ouro-ink, var(--amb-ink, #0a0a14));
+  --m-txt: var(--txt, #f1f1f4); --m-mut: var(--mut, #a3a3ae); --m-line: var(--line, #26263a);
   --m-bg: var(--lateral-bg, rgba(8,8,11,.85)); --m-hover: var(--lateral-hover, rgba(250,204,21,.07)); --m-dom: var(--amb-txt, var(--m-ouro));
   position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--m-line); background: var(--m-bg);
   display: flex; flex-direction: column; padding: 18px 12px; z-index: 30;
@@ -33,7 +33,7 @@
 .menu a.sim-btn { margin-top: 10px; color: var(--m-ouro); border: 1.5px solid var(--m-ouro); font-weight: 700; }
 .menu a.sim-btn:hover { background: var(--m-hover); }
 .menu a.sim-btn.ativo-sim { background: linear-gradient(180deg, var(--m-ouro), var(--m-ouro2)); color: var(--m-ink); }
-[data-estilo="papel"] .menu a.sim-btn:not(.ativo-sim) { color: #854d0e; border-color: #EAB308; }
+[data-estilo="papel"] .menu a.sim-btn:not(.ativo-sim) { color: #6C67BD; border-color: #6C67BD; }
 /* botêo compartilhar (25/10): logo abaixo da Simulaçêo, mesmo formato com contorno discreto */
 .menu a.comp-btn { color: var(--m-txt); border: 1.5px solid var(--m-line); font-weight: 600; }
 .menu a.comp-btn:hover { background: var(--m-hover); border-color: var(--m-ouro); }
@@ -42,9 +42,9 @@
 /* contador de acessos (24/10): lateral, acima do domínio; no celular vai para a linha do título */
 .acessos { font: 600 .82rem Inter, sans-serif; color: var(--m-mut); margin-bottom: 8px; }
 .acessos b { font: 800 1.05rem Sora; color: var(--m-ouro); margin-right: 4px; font-variant-numeric: tabular-nums; }
-.acessos-cel b { color: var(--m-ouro, #FACC15); font-weight: 700; }
+.acessos-cel b { color: var(--m-ouro, #6C67BD); font-weight: 700; }
 @media (min-width: 1001px) { .acessos-cel { display: none !important; } }
 /* compartilhar no celular (25/10): na linha do título, porque o menu vira uma barra que rola de lado */
-.comp-cel { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; padding: 4px 10px; border: 1.5px solid var(--m-ouro, #FACC15); border-radius: 999px; color: var(--m-ouro, #FACC15); font: 700 .8rem Inter, sans-serif; text-decoration: none; }
+.comp-cel { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; padding: 4px 10px; border: 1.5px solid var(--m-ouro, #6C67BD); border-radius: 999px; color: var(--m-ouro, #6C67BD); font: 700 .8rem Inter, sans-serif; text-decoration: none; }
 .comp-cel svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 @media (min-width: 1001px) { .comp-cel { display: none !important; } }

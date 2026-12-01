@@ -1,6 +1,6 @@
 # ARCKHÉ Elections 2026 — live vote count
 
-[![Live vote count](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/
+[![Live vote count](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -9,7 +9,7 @@
 ARCKHÉ Elections 2026 is an open dashboard for following the count of the presidential runoff using official data from the TSE (Brazil's Superior Electoral Court). It is for anyone who wants to see the results for Brazil and for each state on a map, with no made-up numbers. A collector fetches the TSE's public files every 15 seconds, checks the sums, and publishes ready-made files; the site only reads those files. To follow along, just open eleicoes.ARCKHÉ AI; to run your own, all you need is Python 3.
 
 - **Live dashboard:** https://eleicoes.ARCKHÉ AI · accelerated simulation: **Simulaçêo** (Simulation) button in the menu (or `?sim=1`)
-- **📖 User guide** (landing page + step by step): **https://linnoff88-dev.github.io/
+- **📖 User guide** (landing page + step by step): **https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 
 Independent dashboard, not affiliated with the TSE.
 
@@ -31,7 +31,7 @@ only reads those files. None of our servers sits in the path of visitors, so the
 load on the TSE nor on our machine. From the first commit to the live dashboard took about 37 hours. Scale, costs,
 the backup VPS, the one-command switchover and the techniques used:
 
-- **Page:** https://linnoff88-dev.github.io/
+- **Page:** https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 - **Full document:** [`ARQUITETURA.md`](ARQUITETURA.md) (in Portuguese)
 
 ## The process, start to finish

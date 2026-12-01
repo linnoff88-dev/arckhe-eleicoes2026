@@ -2,7 +2,7 @@
 .corpo > .painel { margin-bottom: 12px; }
 .rx-tag { display: inline-block; font: 700 .62rem Inter; letter-spacing: .06em; padding: 2px 6px; border-radius: 5px; vertical-align: middle; margin-left: 4px; }
 .rx-tag.fato { background: rgba(74,222,128,.14); color: #4ade80; border: 1px solid rgba(74,222,128,.35); }
-.rx-tag.exerc { background: rgba(250,204,21,.12); color: var(--ouro, #FACC15); border: 1px solid rgba(250,204,21,.35); }
+.rx-tag.exerc { background: rgba(250,204,21,.12); color: var(--ouro, #6C67BD); border: 1px solid rgba(250,204,21,.35); }
 .painel h2 .rx-tag { white-space: normal; }
 
 .rx-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
@@ -27,7 +27,7 @@
 .rx-cl.tot { font-weight: 700; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line2); }
 .rx-cl.tot .tr { height: 22px; }
 .rx-cl.tot .tr span { outline: 1px dashed var(--txt); outline-offset: -1px; }
-.rx-cl.real .tr span { background: var(--ouro, #FACC15); }
+.rx-cl.real .tr span { background: var(--ouro, #6C67BD); }
 .rx-cl.real { font-weight: 700; }
 .rx-cl.reg .tr { height: 22px; }
 
@@ -51,7 +51,7 @@
 .rx-cb { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: center; font-size: .82rem; margin-bottom: 6px; }
 .rx-cb .bx { position: relative; height: 22px; border-radius: 5px; overflow: hidden; display: flex; background: var(--pend); }
 .rx-cb .bx span { display: flex; align-items: center; justify-content: center; font: 700 .72rem Sora; color: #0b0b0e; white-space: nowrap; overflow: hidden; }
-.rx-cb .meio { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--ouro, #FACC15); }
+.rx-cb .meio { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--ouro, #6C67BD); }
 
 /* mapa */
 .rx-mapa-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; margin-top: 12px; align-items: start; }

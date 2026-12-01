@@ -1,6 +1,6 @@
 # ARCKHÉ Elecciones 2026 — conteo en vivo
 
-[![Conteo en vivo](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/
+[![Conteo en vivo](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -9,7 +9,7 @@
 ARCKHÉ Elecciones 2026 es un panel abierto para seguir el conteo de la segunda vuelta para Presidente de Brasil con los datos oficiales del TSE (Tribunal Superior Electoral, el órgano que organiza las elecciones en Brasil). Sirve para quien quiere ver el resultado de Brasil y de cada estado en un mapa, sin cifras inventadas. Un colector busca los archivos públicos del TSE cada 15 segundos, verifica las cuentas y publica archivos listos; el sitio solo lee esos archivos. Para seguirlo, basta con abrir eleicoes.ARCKHÉ AI; para ejecutar el tuyo, solo necesitas Python 3.
 
 - **Panel en línea:** https://eleicoes.ARCKHÉ AI · simulación acelerada: botón **Simulación** en el menú (o `?sim=1`)
-- **📖 Guía de uso** (landing + paso a paso): **https://linnoff88-dev.github.io/
+- **📖 Guía de uso** (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 
 Panel independiente, sin vínculo con el TSE.
 
@@ -31,7 +31,7 @@ solo lee esos archivos. Ningún servidor nuestro queda en el camino de quien vis
 carga del TSE ni de nuestra máquina. Del primer commit al panel en vivo fueron cerca de 37 horas. Escala, costos,
 la VPS de reserva, el cambio en un comando y las técnicas usadas:
 
-- **Página:** https://linnoff88-dev.github.io/
+- **Página:** https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 - **Documento completo:** [`ARQUITETURA.md`](ARQUITETURA.md) (en portugués)
 
 ## El proceso, de principio a fin

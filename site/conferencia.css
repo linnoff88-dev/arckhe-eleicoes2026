@@ -1,6 +1,6 @@
 /* Página Conferência (25/10) — usa os tokens de central.css e partes de projecao.css */
 :root { --cf-ok: #4ade80; --cf-ok-bg: rgba(74,222,128,.12); --cf-ok-ln: rgba(74,222,128,.35);
-  --cf-pend: var(--ouro, #FACC15); --cf-pend-bg: rgba(250,204,21,.10); --cf-pend-ln: rgba(250,204,21,.35);
+  --cf-pend: var(--ouro, #6C67BD); --cf-pend-bg: rgba(250,204,21,.10); --cf-pend-ln: rgba(250,204,21,.35);
   --cf-bad: #f87171; --cf-bad-bg: rgba(248,113,113,.12); --cf-bad-ln: rgba(248,113,113,.4);
   --cf-ins: var(--mut, #a3a3ae); --cf-ins-bg: rgba(163,163,174,.10); --cf-ins-ln: rgba(163,163,174,.35); }
 .corpo > .painel { margin-bottom: 12px; }

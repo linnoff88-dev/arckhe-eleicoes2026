@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARCKHÉ Eleições 2026 — apuraçêo ao vivo com dados do TSE</title>
 <meta name="description" content="Painel aberto da apuraçêo do 2º turno 2026 para Presidente, com dados oficiais do TSE: mapa do Brasil, estados e evoluçêo, atualizado a cada 15 segundos.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-eleicoes2026/
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-eleicoes2026/
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -51,7 +52,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:900px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -85,7 +86,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -123,7 +124,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a class="on" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/eleicoes2026" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-eleicoes2026" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 <header class="hero" id="top">
@@ -138,7 +139,7 @@
         <a class="btn ghost" href="#guia">Começar o guia</a>
       </div>
     </div>
-    <figure><img src="assets/banner.jpg" alt="Banner: apuraçêo ao vivo, Eleições 2026 com dados oficiais do TSE"></figure>
+    <figure><img src="../capa/capa.png" alt="Banner: apuraçêo ao vivo, Eleições 2026 com dados oficiais do TSE"></figure>
   </div>
 </header>
 <section id="resumo" class="resumo"><div class="wrap">
@@ -149,7 +150,7 @@
   <span class="chip">O que é</span>
   <h2>Coleta, contrato e painel: três partes separadas</h2>
   <p class="sub">A <b>coleta</b> lê o TSE e grava arquivos; o <b>contrato</b> define o formato desses arquivos; o <b>painel</b> só lê os arquivos e desenha a tela. A coleta nêo sabe nada de tela, e o painel nunca fala com o TSE.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Mapa do Brasil, coletor do TSE, conferência, evoluçêo, estados e código aberto" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/../capa/capa.png" alt="Mapa do Brasil, coletor do TSE, conferência, evoluçêo, estados e código aberto" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🗳️ Coletor que confere</h3><p>Baixa só o estado que mudou. Antes de publicar, confere: votos dos candidatos = válidos; válidos + brancos + nulos = total; seções nunca diminuem. Se algo nêo fecha, aquele estado nêo é publicado e fica o último valor válido.</p></div>
     <div class="card"><h3>🗳️ Painel em duas versões</h3><p><b>Central</b>, com mapa real do Brasil que se preenche estado por estado, e <b>Clássica</b>, com 4 estilos (noite, papel, telejornal e alto contraste). Clique num estado e abre o painel dele.</p></div>
@@ -191,7 +192,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Baixe o projeto</h3>
     <p>Clona o repositório público.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/eleicoes2026</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-eleicoes2026</span>
 <span class="k">cd</span> eleicoes2026</pre>
   </div></div>
   <div class="step"><div class="b">2</div><div>
@@ -328,7 +329,7 @@
   <div class="wrap">
     <div class="pill">Python (só biblioteca padrêo)</div><div class="pill">HTML + CSS + JS</div><div class="pill">Cloudflare (estático)</div>
     <p style="margin-top:18px">ARCKHÉ Eleições 2026 · painel independente, sem vínculo com o TSE ·
-      <a href="https://github.com/linnoff88-dev/eleicoes2026">linnoff88-dev/eleicoes2026</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026">linnoff88-dev/eleicoes2026</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

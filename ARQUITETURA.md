@@ -1,6 +1,6 @@
 # Como o ARCKHÉ Eleições 2026 foi construído — e por que aguenta milhões de pessoas
 
-**🌐 Página com esta explicaçêo (PT/EN/ES):** https://linnoff88-dev.github.io/
+**🌐 Página com esta explicaçêo (PT/EN/ES):** https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 
 ## Em resumo
 

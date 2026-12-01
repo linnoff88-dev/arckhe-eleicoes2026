@@ -3,7 +3,7 @@
 :root {
   --bg: #07070a; --painel: rgba(14,14,19,.86); --painel2: #121218; --line: rgba(250,204,21,.16); --line2: #24242c;
   --txt: #f1f1f4; --mut: #a3a3ae; --fraco: #6e6e7a;
-  --ouro: #FACC15; --ouro2: #f59e0b; --ouro-ink: #1a1206; --brilho: rgba(250,180,40,.35);
+  --ouro: #6C67BD; --ouro2: #6C67BD; --ouro-ink: #0a0a14; --brilho: rgba(250,180,40,.35);
   --c13: #e5484d; --c22: #5fb3f0; --ca: var(--c13); --cb: var(--c22);
   --branco: #d6d6dc; --nulo: #7b7b86; --abst: #5a5a66; --pend: #34343e;
   --raio: 12px;
