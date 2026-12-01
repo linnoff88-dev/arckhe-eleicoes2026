@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baixa as conversas do chat "Tire suas dúvidas" gravadas no Cloudflare -> saida/chat/conversas.jsonl.
 
-Incremental: guarda o último id baixado e só pega as novas. Token em ~/.config/eleicoes2026/chat.env
+Incremental: guarda o último id baixado e só pega as novas. Token em ~/.config/arckhe-eleicoes2026/chat.env
 (CHAT_EXPORT_TOKEN), fora do repositório. Também imprime um resumo (perguntas, sessões, erros, tokens).
 
   python3 ferramentas/chat_baixar.py            # baixa as novas
@@ -19,10 +19,10 @@ URL = "https://eleicoes.ARCKHÉ AI/api/chat/exporta"
 
 
 def token():
-    for l in open(os.path.expanduser("~/.config/eleicoes2026/chat.env")):
+    for l in open(os.path.expanduser("~/.config/arckhe-eleicoes2026/chat.env")):
         if l.startswith("CHAT_EXPORT_TOKEN="):
             return l.split("=", 1)[1].strip()
-    raise SystemExit("CHAT_EXPORT_TOKEN nêo encontrado em ~/.config/eleicoes2026/chat.env")
+    raise SystemExit("CHAT_EXPORT_TOKEN nêo encontrado em ~/.config/arckhe-eleicoes2026/chat.env")
 
 
 def ultimo_id():

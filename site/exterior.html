@@ -13,6 +13,34 @@
 <link rel="stylesheet" href="projecao.css?v=8">
 <link rel="stylesheet" href="exterior.css?v=3">
 <link rel="stylesheet" href="chat.css?v=1">
+<style>
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+</style>
 </head>
 <body>
 <div class="marca-sim" id="marca-sim" hidden aria-hidden="true"><span></span></div>
@@ -104,7 +132,7 @@
         <ul>
           <li>Os números desta página estêo em <a href="data/exterior.json" target="_blank" rel="noopener">data/exterior.json</a>.</li>
           <li>Boletins: <a href="https://resultados.tse.jus.br/oficial/ele2026/arquivo-urna/3221/config/zz/zz-p003221-cs.json" target="_blank" rel="noopener">índice de seções do exterior no TSE</a>.</li>
-          <li>Código aberto: <a href="https://github.com/linnoff88-dev/eleicoes2026/tree/main/exterior" target="_blank" rel="noopener">github.com/linnoff88-dev/eleicoes2026</a>.</li>
+          <li>Código aberto: <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026/tree/main/exterior" target="_blank" rel="noopener">github.com/linnoff88-dev/eleicoes2026</a>.</li>
         </ul>
       </div>
     </div>

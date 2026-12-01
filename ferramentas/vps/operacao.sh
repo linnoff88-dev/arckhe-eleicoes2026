@@ -3,8 +3,8 @@
 # Os coletores e a projeçêo nêo rodam mais (a apuraçêo terminou). Rodar como root, dentro de /opt/eleicoes2026:
 #   bash ferramentas/vps/operacao.sh --executar
 # Credenciais (fora do repositório, permissêo 600):
-#   /etc/eleicoes2026/cloudflare.env   CLOUDFLARE_API_TOKEN=...  CLOUDFLARE_ACCOUNT_ID=...   (para o wrangler deploy)
-#   /root/.config/eleicoes2026/chat.env CHAT_EXPORT_TOKEN=...                              (para baixar as conversas)
+#   /etc/arckhe-eleicoes2026/cloudflare.env   CLOUDFLARE_API_TOKEN=...  CLOUDFLARE_ACCOUNT_ID=...   (para o wrangler deploy)
+#   /root/.config/arckhe-eleicoes2026/chat.env CHAT_EXPORT_TOKEN=...                              (para baixar as conversas)
 # Sem o cloudflare.env os publicadores ficam instalados mas desligados.
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -38,7 +38,7 @@ $reinicia
 MemoryMax=700M
 Environment=PYTHONUNBUFFERED=1
 Environment=HOME=/root
-EnvironmentFile=-/etc/eleicoes2026/cloudflare.env
+EnvironmentFile=-/etc/arckhe-eleicoes2026/cloudflare.env
 EOF
 }
 temporizador() {  # nome descriçêo OnCalendar
@@ -65,9 +65,9 @@ servico eleicoes-municipios-publicar "Eleições 2026 ARCKHÉ — publica munici
 
 systemctl daemon-reload
 systemctl enable --now eleicoes-analise.timer eleicoes-chat-baixar.timer
-if [ -s /etc/eleicoes2026/cloudflare.env ]; then
+if [ -s /etc/arckhe-eleicoes2026/cloudflare.env ]; then
   systemctl enable --now eleicoes-publicar eleicoes-municipios-publicar
 else
-  echo "AVISO: sem /etc/eleicoes2026/cloudflare.env — publicadores instalados, mas desligados"
+  echo "AVISO: sem /etc/arckhe-eleicoes2026/cloudflare.env — publicadores instalados, mas desligados"
 fi
 systemctl list-units --all --no-legend 'eleicoes*' | awk '{print $1, $3, $4}'

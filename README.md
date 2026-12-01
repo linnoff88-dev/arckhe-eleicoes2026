@@ -1,8 +1,8 @@
 # ARCKHê EleiêÂ§êÂµes 2026 ê¢â¬â apuraêÂ§êÂ£o ao vivo
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -48,10 +48,10 @@ a VPS de reserva, a troca em um comando e as têÂ©cnicas usadas:
 > como root). A mêÂ¡quina principal foi desativada (serviêÂ§os `eleicoes-*` parados e desabilitados; arquivos mantidos
 > como cêÂ³pia). Na VPS: `eleicoes-analise.timer` (a cada 30 min), `eleicoes-chat-baixar.timer` (de hora em hora),
 > `eleicoes-publicar` e `eleicoes-municipios-publicar` (publicam no Cloudflare quando os dados mudam, com o login do
-> wrangler copiado para `/root/.config/.wrangler` e `CLOUDFLARE_ACCOUNT_ID` em `/etc/eleicoes2026/cloudflare.env`).
+> wrangler copiado para `/root/.config/.wrangler` e `CLOUDFLARE_ACCOUNT_ID` em `/etc/arckhe-eleicoes2026/cloudflare.env`).
 > Coletores, projeêÂ§êÂ£o e exterior ficam desligados (apuraêÂ§êÂ£o encerrada). Instalar/reinstalar:
 > `ssh root@62.238.25.84 'cd /opt/eleicoes2026 && git pull && bash ferramentas/vps/operacao.sh --executar'`.
-> Mudou o Worker? `ssh root@62.238.25.84 'cd /opt/eleicoes2026/ferramentas/cloudflare && npx wrangler@4 deploy'`.
+> Mudou o Worker? `ssh root@62.238.25.84 'cd /opt/arckhe-eleicoes2026/ferramentas/cloudflare && npx wrangler@4 deploy'`.
 > Os passos abaixo descrevem como foi a noite da apuraêÂ§êÂ£o (comandos `systemctl --user` eram da mêÂ¡quina principal).
 
 1. ê¢Å¡â¢ê¯Â¸Â **Coletor ligado** (serviêÂ§o permanente, volta sozinho):
@@ -110,7 +110,7 @@ a VPS de reserva, a troca em um comando e as têÂ©cnicas usadas:
     nginx servindo os dois sites com os mesmos caches. JêÂ¡ responde em **https://eleicoes2026.ARCKHê AI** e **https://municipios2026.ARCKHê AI** (DNS A com
     proxy no Cloudflare). Em pane daqui: apontar `eleicoes.ARCKHê AI` (e `municipios.ARCKHê AI`) para 62.238.25.84
     no Cloudflare ê¢â¬â com um comando: `ferramentas/vps/trocar_dominios.sh vps --executar` (sem argumento mostra os comandos) (para os publicadores
-    daqui, solta os domêÂ­nios dos Workers e cria CNAME com proxy para eleicoes2026/municipios2026); volta com
+    daqui, solta os domêÂ­nios dos Workers e cria CNAME com proxy para arckhe-eleicoes2026/municipios2026); volta com
     `... trocar_dominios.py volta --executar`; ver onde estêÂ¡ com `... status`; sem `--executar` sêÂ³ simula. Precisa
     desta mêÂ¡quina (login do wrangler + token de DNS) ou de `CF_TOKEN` com Workers e DNS. Atualizar: `ferramentas/vps/instalar.sh vps` (sem argumento mostra os comandos), ou `ssh root@62.238.25.84 'cd /opt/eleicoes2026 && git pull && bash ferramentas/vps/instalar.sh --executar'`.
     Teste: `python3 projecao/backtest_2022.py saida/backtest2022/bruto` (dados abertos do TSE 2022 em
@@ -145,7 +145,7 @@ a VPS de reserva, a troca em um comando e as têÂ©cnicas usadas:
     autorizada pelo Nei em 26/10/2026 para este chat) e **grava cada pergunta e resposta** (anêÂ´nima: hash do IP com
     sal) no SQLite do Durable Object `Conversas`. Limites: 25 perguntas/hora e 80/dia por visitante, 1.500/dia no site.
     Baixar para anêÂ¡lise (na VPS4): `python3 ferramentas/chat_baixar.py` (timer `eleicoes-chat-baixar.timer`, de hora em hora)
-    ê¢â â `saida/chat/conversas.jsonl`; token em `~/.config/eleicoes2026/chat.env`. Mudou sêÂ³ o Worker? `cd
+    ê¢â â `saida/chat/conversas.jsonl`; token em `~/.config/arckhe-eleicoes2026/chat.env`. Mudou sêÂ³ o Worker? `cd
     ferramentas/cloudflare && npm install && npx wrangler@4 deploy` (o publicador sêÂ³ redeploya quando site/dados mudam).
 
 ## Testes
@@ -174,6 +174,6 @@ comparecimento, brancos e nulos de cada UF tirados do 1êÂº turno. Tudo sai 
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

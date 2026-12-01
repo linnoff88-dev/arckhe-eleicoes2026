@@ -8,7 +8,7 @@ Uso (roda na máquina principal, onde estêo o login do wrangler e o token de DN
   python3 ferramentas/vps/trocar_dominios.py volta --executar  # devolve aos Workers do Cloudflare
 
 Para a VPS: para os publicadores locais (senêo eles prendem o domínio de volta no Worker), solta o domínio
-do Worker e cria CNAME com proxy para eleicoes2026/municipios2026.ARCKHÉ AI (que apontam para a VPS4).
+do Worker e cria CNAME com proxy para arckhe-eleicoes2026/municipios2026.ARCKHÉ AI (que apontam para a VPS4).
 Na volta: apaga o CNAME, prende o domínio no Worker de novo e religa os publicadores.
 
 Credenciais (nunca impressas):

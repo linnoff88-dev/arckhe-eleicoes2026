@@ -261,7 +261,7 @@
 <span class="k">ln</span> -sfn ../../saida/municipios/data municipios/site/data
 <span class="k">python3</span> coleta/servidor_local.py --pasta municipios/site --porta 8471 &amp;
 <span class="c"># open:</span> <span class="s">http://localhost:8471/</span>   <span class="c"># or the simulation:</span> <span class="s">http://localhost:8471/?sim=1</span></pre>
-  <p class="sub" style="margin-top:12px">Details, tests with the first round and known limits: <a href="https://github.com/linnoff88-dev/eleicoes2026/tree/main/municipios" target="_blank" rel="noopener">municipios/README.md</a>.</p>
+  <p class="sub" style="margin-top:12px">Details, tests with the first round and known limits: <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026/tree/main/municipios" target="_blank" rel="noopener">municipios/README.md</a>.</p>
 </div></section>
 <section id="projecao"><div class="wrap">
   <span class="chip">ARCKHÉ Projection · estimate</span>
@@ -288,7 +288,7 @@
 <span class="k">python3</span> projecao/calibracao.py saida/backtest2022/bruto 14
 <span class="c"># serviço: recalcula quando os dados mudam e grava saida/oficial/data/projecao.json</span>
 <span class="k">python3</span> projecao/projetar.py --laco 60</pre>
-  <p class="sub" style="margin-top:12px">Code and details: <a href="https://github.com/linnoff88-dev/eleicoes2026/tree/main/projecao" target="_blank" rel="noopener">projecao/</a>. Requires <code>numpy</code> and <code>scipy</code>.</p>
+  <p class="sub" style="margin-top:12px">Code and details: <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026/tree/main/projecao" target="_blank" rel="noopener">projecao/</a>. Requires <code>numpy</code> and <code>scipy</code>.</p>
 </div></section>
 <section id="depois"><div class="wrap">
   <span class="chip">After the count</span>
@@ -302,7 +302,7 @@
     <div class="card"><h3>± A virada (The turnaround)</h3><p>How Lula gained 10.4 million votes from the 1st to the 2nd round: the arithmetic that always adds up, the "coincidence" that proves nothing, and a check of the charts that circulated.</p></div>
     <div class="card"><h3>💬 Tire suas dúvidas (Ask your questions)</h3><p>A large chat on the right of every page: an AI (Claude) answers only with the site's numbers and says which page they come from. Conversations are recorded anonymously for analysis.</p></div>
   </div>
-  <div class="card" style="margin-top:16px;border-color:var(--amb)"><h3>🏗️ How it was built</h3><p>Why the dashboard handles millions of people without bringing a server down, how much it costs, the backup VPS and the techniques used: <a href="../arquitetura/en/">How it was built page</a> and <a href="https://github.com/linnoff88-dev/eleicoes2026/blob/main/ARQUITETURA.md" target="_blank" rel="noopener">ARQUITETURA.md</a> (in Portuguese).</p></div>
+  <div class="card" style="margin-top:16px;border-color:var(--amb)"><h3>🏗️ How it was built</h3><p>Why the dashboard handles millions of people without bringing a server down, how much it costs, the backup VPS and the techniques used: <a href="../arquitetura/en/">How it was built page</a> and <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026/blob/main/ARQUITETURA.md" target="_blank" rel="noopener">ARQUITETURA.md</a> (in Portuguese).</p></div>
 </div></section>
 <section id="exemplos"><div class="wrap">
   <span class="chip">Examples</span>
