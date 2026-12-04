@@ -1,6 +1,6 @@
 # ARCKHÉ Elections 2026 — live vote count
 
-[![Live vote count](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-eleicoes2026/
+[![Live vote count](https://linnoff88-dev.github.io/arckhe-eleicoes2026/guia/)](https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

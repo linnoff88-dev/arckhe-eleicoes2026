@@ -1,214 +1,73 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Central · Eleições 2026 · ARCKHÉ</title>
-<meta name="description" content="Central de apuraçêo do 2º turno para Presidente, com dados oficiais do TSE.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="menu.css?v=5">
-<link rel="stylesheet" href="central.css?v=19">
-<link rel="stylesheet" href="chat.css?v=1">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body>
-<div class="marca-sim" id="marca-sim" hidden aria-hidden="true"><span></span></div>
-
-<aside class="lateral">
-  <a class="marca" href="#/">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 45 24 24 45 3 24Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 12 36 24 24 36 12 24Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 19 29 24 24 29 19 24Z" fill="currentColor"/></svg>
-    <span><b>ARCKHÉ</b><small>ELEIÇÕES <em>LIVE</em></small></span>
-  </a>
-  <nav class="menu" aria-label="Seções">
-    <a href="#/" data-nav="br"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Visêo geral</a>
-    <a href="#estados" data-nav="estados"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/></svg>Estados</a>
-    <a href="https://linnoff88-dev.github.io/arckhe-ai/" data-nav="mun"><svg viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15"/></svg>Municípios</a>
-    <a href="exterior.html" data-nav="ext"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Exterior</a>
-    <a href="projecao.html" data-nav="proj"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8M15 6h4v4"/></svg>Projeçêo</a>
-    <a href="analise.html" data-nav="ana"><svg viewBox="0 0 24 24"><path d="M12 3v9h9M12 3a9 9 0 1 0 9 9"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Análise</a>
-    <a href="raiox.html" data-nav="rx"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/></svg>Raio-X</a>
-    <a href="derrota.html" data-nav="der"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>Por que perdeu</a>
-    <a href="virada.html" data-nav="vir"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>A virada</a>
-    <a href="#evolucao"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Evoluçêo</a>
-    <a href="#resumo"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg>Resumo</a>
-    <a href="#fonte"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>Fonte e auditoria</a>
-    <a href="conferencia.html" data-nav="conf"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Conferência</a>
-    <a href="classica.html"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18"/></svg>Versêo clássica</a>
-    <a class="sim-btn" href="?sim=1"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg>Simulaçêo</a>
-    <a class="comp-btn" href="#" role="button" data-compartilhar><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a>
-  </nav>
-  <div class="lateral-pe">
-    <div class="acessos" data-acessos hidden><b>—</b> acessos</div>
-    <div class="dominio">eleicoes<span>.</span>ARCKHÉ<span>.</span>club</div>
-    <p>Dados oficiais do TSE em tempo real, para um Brasil mais transparente.</p>
-  </div>
-</aside>
-
-<div class="corpo">
-  <header class="cab">
-    <div class="cab-sigla" id="cab-sigla">BR</div>
-    <div class="cab-txt">
-      <div class="cab-linha"><h1 id="cab-titulo">Brasil 2026 — 2º Turno</h1><span class="cab-data" title="Última atualizaçêo oficial do TSE">Atualizado <b id="cab-hora">—</b></span></div>
-      <div class="cab-sub"><span id="cab-tipo">Presidente</span> • <span class="vivo" id="vivo" data-estado="carregando"><i></i><span>carregando</span></span><span class="acessos-cel" data-acessos hidden> • <b>—</b> acessos</span><a class="comp-cel" href="#" role="button" data-compartilhar aria-label="Compartilhar"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a></div>
-    </div>
-    <div class="cab-dir">DEMOCRACIA<br>EM TEMPO REAL<i></i></div>
-  </header>
-  <div class="faixa-sim" id="faixa-sim" hidden></div>
-  <div class="faixa-erro" id="faixa-erro" hidden role="alert"></div>
-
-  <section class="kpis" id="kpis"></section>
-
-  <div class="grade">
-    <section class="painel p-mapa" id="estados">
-      <div class="p-cab"><span class="ico-l"></span><div><h2 id="mapa-tit">Mapa por estado</h2><p>Clique em um estado para ver os dados</p></div>
-        <div class="map-opts" id="map-opts" role="group" aria-label="O que mostrar no mapa">
-          <button type="button" data-opt="brancos" aria-pressed="true">Brancos</button>
-          <button type="button" data-opt="nulos" aria-pressed="true">Nulos</button>
-          <button type="button" data-opt="abst" aria-pressed="true">Abstençêo</button>
-          <button type="button" data-opt="pct" aria-pressed="false">%</button>
-        </div></div>
-      <div class="mapa" id="mapa" role="list"></div>
-      <div class="mapa-leg" id="mapa-leg"></div>
-    </section>
-
-    <section class="painel p-dist">
-      <div class="p-cab"><span class="ico-l"></span><div><h2>Distribuiçêo dos votos apurados <span class="escopo">Brasil</span></h2><p>Candidatos, brancos e nulos (só votos já apurados)</p></div>
-        <div class="p-cab-dir">Votos apurados: <b id="dist-total">—</b></div></div>
-      <div class="barra" id="dist-barra"></div>
-      <div class="dist-leg">
-        <div class="dist-itens" id="dist-itens"></div>
-        <div class="dif" id="dif"></div>
-      </div>
-      <div class="val-caixa">
-        <div class="caixa-tit"><span>Votos válidos</span><span>quem passar dos 50% vence</span></div>
-        <div class="val-wrap"><div class="barra alta" id="dist-val"></div><i class="meio" aria-hidden="true"><b>50%</b></i></div>
-      </div>
-      <div class="caixa-pontilhada">
-        <div class="caixa-tit"><span>Andamento da apuraçêo (por seções)</span><span>100%</span></div>
-        <div class="barra alta" id="apur-barra"></div>
-      </div>
-    </section>
-
-    <section class="painel p-evo" id="evolucao">
-      <div class="p-cab"><span class="ico-l"></span><div><h2>Evoluçêo da apuraçêo</h2><p>% dos votos válidos e % de seções apuradas ao longo do tempo</p></div></div>
-      <div class="grafico" id="grafico"></div>
-      <div class="evo-leg" id="evo-leg"></div>
-    </section>
-
-    <section class="painel p-part">
-      <div class="p-cab"><span class="ico-l"></span><div><h2>Participaçêo do eleitorado</h2><p id="part-sub">—</p></div></div>
-      <div class="rot-dir">100%</div>
-      <div class="barra alta" id="part-barra"></div>
-    </section>
-
-    <section class="painel p-res" id="resumo">
-      <div class="p-cab"><span class="ico-l"></span><div><h2>Resumo rápido</h2></div></div>
-      <div class="res-cards" id="res-cards"></div>
-    </section>
-
-    <section class="painel p-uf" id="p-uf" hidden>
-      <div class="uf-topo"><div class="uf-nome" id="uf-nome">—</div>
-        <a class="btn-mun" id="uf-mun" href="https://linnoff88-dev.github.io/arckhe-ai/"><svg viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15"/></svg><span>Ver municípios</span></a></div>
-      <div class="p-cab"><span class="ico-l"></span><div><h2>Votos apurados no estado</h2><p>Os números deste bloco e dos indicadores no topo sêo só deste estado</p></div>
-        <div class="p-cab-dir">Votos apurados: <b id="uf-total">—</b></div></div>
-      <div class="barra" id="uf-barra"></div>
-      <div class="dist-leg">
-        <div class="dist-itens" id="uf-itens"></div>
-        <div class="dif" id="uf-dif"></div>
-      </div>
-      <div class="val-caixa">
-        <div class="caixa-tit"><span>Votos válidos no estado</span><span>quem passar dos 50% vence</span></div>
-        <div class="val-wrap"><div class="barra alta" id="uf-val"></div><i class="meio" aria-hidden="true"><b>50%</b></i></div>
-      </div>
-      <div class="caixa-pontilhada">
-        <div class="caixa-tit"><span>Andamento da apuraçêo no estado (por seções)</span><span>100%</span></div>
-        <div class="barra alta" id="uf-apur"></div>
-      </div>
-    </section>
-
-    <section class="painel p-tab">
-      <div class="p-cab"><span class="ico-l"></span><div><h2>Resultado por estado</h2><p>Clique em um estado para abrir o painel dele</p></div></div>
-      <div class="res-tab"><table class="tab" id="res-tab"><thead></thead><tbody></tbody></table></div>
-      <div class="res-pe" id="fonte-linha"></div>
-    </section>
-  </div>
-
-  <section class="painel aud" id="fonte">
-    <div class="p-cab"><span class="ico-l"></span><div><h2>Fonte e auditoria</h2><p>De onde vêm os números e como garantimos que eles sêo os oficiais</p></div></div>
-    <div class="aud-grade">
-      <div class="aud-bloco">
-        <h3>Dado exibido agora</h3>
-        <dl class="aud-dado" id="aud-dado"><dt>Carregando…</dt><dd></dd></dl>
-      </div>
-      <div class="aud-bloco">
-        <h3>Como buscamos</h3>
-        <ol>
-          <li><b>Uma fonte só: o TSE.</b> Lemos os arquivos públicos do portal oficial de resultados (<code>resultados.tse.jus.br</code>), os mesmos que alimentam o app Resultados da Justiça Eleitoral. Nenhum número é digitado à mêo nem vem de outro site.</li>
-          <li><b>A cada 15 segundos</b> consultamos o índice do TSE e baixamos só o arquivo do estado que mudou.</li>
-          <li><b>Guardamos o arquivo bruto</b> exatamente como veio, com a impressêo digital (sha256) e o horário da coleta.</li>
-          <li><b>Conferimos antes de publicar</b> (veja “O que conferimos”). Se algo nêo fecha, aquele estado nêo muda e continua o último dado válido.</li>
-          <li><b>Publicamos versões numeradas</b> que nunca sêo reescritas. O site só lê essas versões; quem abre a página nêo acessa o TSE diretamente.</li>
-        </ol>
-      </div>
-      <div class="aud-bloco">
-        <h3>O que conferimos</h3>
-        <ul>
-          <li>As contas fecham: votos dos candidatos = válidos; válidos + brancos + nulos = total; comparecimento + abstençêo = eleitorado apurado; seções apuradas + pendentes = total.</li>
-          <li>Os percentuais sêo os do próprio TSE (valor de alta precisêo), <b>nunca recalculados</b> por nós.</li>
-          <li>Seções apuradas e votos nunca diminuem de uma versêo para a outra.</li>
-          <li>O horário do TSE nunca volta no tempo; cópia antiga servida pelo cache do TSE é descartada.</li>
-          <li>É a eleiçêo certa: 2026, 2º turno, Presidente.</li>
-          <li>No fim, o Brasil precisa bater com a soma dos 27 estados + exterior.</li>
-        </ul>
-      </div>
-      <div class="aud-bloco">
-        <h3>Confira você mesmo</h3>
-        <ul>
-          <li>Compare com o portal oficial: <a href="https://resultados.tse.jus.br/oficial/app/index.html" target="_blank" rel="noopener">resultados.tse.jus.br</a>.</li>
-          <li>Abra o arquivo do TSE que gerou o número da tela (link em “Dado exibido agora”).</li>
-          <li>Código aberto, com o coletor e as regras: <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-eleicoes2026</a>.</li>
-          <li>A simulaçêo é separada e sempre aparece com faixa e marca d’água <b>SIMULAÇêO</b>; nunca se mistura com o oficial.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div class="dica" id="dica" hidden></div>
-<script src="replay.js?v=1"></script>
-<script src="central.js?v=12"></script>
-<script src="acessos.js?v=1"></script>
-<script src="compartilhar.js?v=1"></script>
-<script src="chat.js?v=1"></script>
-</body>
-</html>
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Central · Eleições 2026 · ARCKHÉ</title> <meta name="description" content="Central de apuração do 2º turno para Presidente, com dados oficiais do TSE."> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="menu.css?v=5"> <link rel="stylesheet" href="central.css?v=19"> <link rel="stylesheet" href="chat.css?v=1"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="marca-sim" id="marca-sim" hidden aria-hidden="true"><span></span></div> <aside class="lateral"> <a class="marca" href="#/"> <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 45 24 24 45 3 24Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 12 36 24 24 36 12 24Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 19 29 24 24 29 19 24Z" fill="currentColor"/></svg> <span><b>ARCKHÉ</b><small>ELEIÇÕES <em>LIVE</em></small></span> </a> <nav class="menu" aria-label="Seções"> <a href="#/" data-nav="br"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Visão geral</a> <a href="#estados" data-nav="estados"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/></svg>Estados</a> <a href="https://linnoff88-dev.github.io/arckhe-ai/" data-nav="mun"><svg viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15"/></svg>Municípios</a> <a href="exterior.html" data-nav="ext"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Exterior</a> <a href="projecao.html" data-nav="proj"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8M15 6h4v4"/></svg>Projeção</a> <a href="analise.html" data-nav="ana"><svg viewBox="0 0 24 24"><path d="M12 3v9h9M12 3a9 9 0 1 0 9 9"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Análise</a> <a href="raiox.html" data-nav="rx"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/></svg>Raio-X</a> <a href="derrota.html" data-nav="der"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>Por que perdeu</a> <a href="virada.html" data-nav="vir"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>A virada</a> <a href="#evolucao"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Evolução</a> <a href="#resumo"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg>Resumo</a> <a href="#fonte"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>Fonte e auditoria</a> <a href="conferencia.html" data-nav="conf"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Conferência</a> <a href="classica.html"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18"/></svg>Versão clássica</a> <a class="sim-btn" href="?sim=1"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg>Simulação</a> <a class="comp-btn" href="#" role="button" data-compartilhar><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a> </nav> <div class="lateral-pe"> <div class="acessos" data-acessos hidden><b>—</b> acessos</div> <div class="dominio">eleicoes<span>.</span>ARCKHÉ<span>.</span>club</div> <p>Dados oficiais do TSE em tempo real, para um Brasil mais transparente.</p> </div> </aside> <div class="corpo"> <header class="cab"> <div class="cab-sigla" id="cab-sigla">BR</div> <div class="cab-txt"> <div class="cab-linha"><h1 id="cab-titulo">Brasil 2026 — 2º Turno</h1><span class="cab-data" title="Última atualização oficial do TSE">Atualizado <b id="cab-hora">—</b></span></div> <div class="cab-sub"><span id="cab-tipo">Presidente</span> • <span class="vivo" id="vivo" data-estado="carregando"><i></i><span>carregando</span></span><span class="acessos-cel" data-acessos hidden> • <b>—</b> acessos</span><a class="comp-cel" href="#" role="button" data-compartilhar aria-label="Compartilhar"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a></div> </div> <div class="cab-dir">DEMOCRACIA<br>EM TEMPO REAL<i></i></div> </header> <div class="faixa-sim" id="faixa-sim" hidden></div> <div class="faixa-erro" id="faixa-erro" hidden role="alert"></div> <section class="kpis" id="kpis"></section> <div class="grade"> <section class="painel p-mapa" id="estados"> <div class="p-cab"><span class="ico-l"></span><div><h2 id="mapa-tit">Mapa por estado</h2><p>Clique em um estado para ver os dados</p></div> <div class="map-opts" id="map-opts" role="group" aria-label="O que mostrar no mapa"> <button type="button" data-opt="brancos" aria-pressed="true">Brancos</button> <button type="button" data-opt="nulos" aria-pressed="true">Nulos</button> <button type="button" data-opt="abst" aria-pressed="true">Abstenção</button> <button type="button" data-opt="pct" aria-pressed="false">%</button> </div></div> <div class="mapa" id="mapa" role="list"></div> <div class="mapa-leg" id="mapa-leg"></div> </section> <section class="painel p-dist"> <div class="p-cab"><span class="ico-l"></span><div><h2>Distribuição dos votos apurados <span class="escopo">Brasil</span></h2><p>Candidatos, brancos e nulos (só votos já apurados)</p></div> <div class="p-cab-dir">Votos apurados: <b id="dist-total">—</b></div></div> <div class="barra" id="dist-barra"></div> <div class="dist-leg"> <div class="dist-itens" id="dist-itens"></div> <div class="dif" id="dif"></div> </div> <div class="val-caixa"> <div class="caixa-tit"><span>Votos válidos</span><span>quem passar dos 50% vence</span></div> <div class="val-wrap"><div class="barra alta" id="dist-val"></div><i class="meio" aria-hidden="true"><b>50%</b></i></div> </div> <div class="caixa-pontilhada"> <div class="caixa-tit"><span>Andamento da apuração (por seções)</span><span>100%</span></div> <div class="barra alta" id="apur-barra"></div> </div> </section> <section class="painel p-evo" id="evolucao"> <div class="p-cab"><span class="ico-l"></span><div><h2>Evolução da apuração</h2><p>% dos votos válidos e % de seções apuradas ao longo do tempo</p></div></div> <div class="grafico" id="grafico"></div> <div class="evo-leg" id="evo-leg"></div> </section> <section class="painel p-part"> <div class="p-cab"><span class="ico-l"></span><div><h2>Participação do eleitorado</h2><p id="part-sub">—</p></div></div> <div class="rot-dir">100%</div> <div class="barra alta" id="part-barra"></div> </section> <section class="painel p-res" id="resumo"> <div class="p-cab"><span class="ico-l"></span><div><h2>Resumo rápido</h2></div></div> <div class="res-cards" id="res-cards"></div> </section> <section class="painel p-uf" id="p-uf" hidden> <div class="uf-topo"><div class="uf-nome" id="uf-nome">—</div> <a class="btn-mun" id="uf-mun" href="https://linnoff88-dev.github.io/arckhe-ai/"><svg viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15"/></svg><span>Ver municípios</span></a></div> <div class="p-cab"><span class="ico-l"></span><div><h2>Votos apurados no estado</h2><p>Os números deste bloco e dos indicadores no topo são só deste estado</p></div> <div class="p-cab-dir">Votos apurados: <b id="uf-total">—</b></div></div> <div class="barra" id="uf-barra"></div> <div class="dist-leg"> <div class="dist-itens" id="uf-itens"></div> <div class="dif" id="uf-dif"></div> </div> <div class="val-caixa"> <div class="caixa-tit"><span>Votos válidos no estado</span><span>quem passar dos 50% vence</span></div> <div class="val-wrap"><div class="barra alta" id="uf-val"></div><i class="meio" aria-hidden="true"><b>50%</b></i></div> </div> <div class="caixa-pontilhada"> <div class="caixa-tit"><span>Andamento da apuração no estado (por seções)</span><span>100%</span></div> <div class="barra alta" id="uf-apur"></div> </div> </section> <section class="painel p-tab"> <div class="p-cab"><span class="ico-l"></span><div><h2>Resultado por estado</h2><p>Clique em um estado para abrir o painel dele</p></div></div> <div class="res-tab"><table class="tab" id="res-tab"><thead></thead><tbody></tbody></table></div> <div class="res-pe" id="fonte-linha"></div> </section> </div> <section class="painel aud" id="fonte"> <div class="p-cab"><span class="ico-l"></span><div><h2>Fonte e auditoria</h2><p>De onde vêm os números e como garantimos que eles são os oficiais</p></div></div> <div class="aud-grade"> <div class="aud-bloco"> <h3>Dado exibido agora</h3> <dl class="aud-dado" id="aud-dado"><dt>Carregando…</dt><dd></dd></dl> </div> <div class="aud-bloco"> <h3>Como buscamos</h3> <ol> <li><b>Uma fonte só: o TSE.</b> Lemos os arquivos públicos do portal oficial de resultados (<code>resultados.tse.jus.br</code>), os mesmos que alimentam o app Resultados da Justiça Eleitoral. Nenhum número é digitado à mão nem vem de outro site.</li> <li><b>A cada 15 segundos</b> consultamos o índice do TSE e baixamos só o arquivo do estado que mudou.</li> <li><b>Guardamos o arquivo bruto</b> exatamente como veio, com a impressão digital (sha256) e o horário da coleta.</li> <li><b>Conferimos antes de publicar</b> (veja “O que conferimos”). Se algo não fecha, aquele estado não muda e continua o último dado válido.</li> <li><b>Publicamos versões numeradas</b> que nunca são reescritas. O site só lê essas versões; quem abre a página não acessa o TSE diretamente.</li> </ol> </div> <div class="aud-bloco"> <h3>O que conferimos</h3> <ul> <li>As contas fecham: votos dos candidatos = válidos; válidos + brancos + nulos = total; comparecimento + abstenção = eleitorado apurado; seções apuradas + pendentes = total.</li> <li>Os percentuais são os do próprio TSE (valor de alta precisão), <b>nunca recalculados</b> por nós.</li> <li>Seções apuradas e votos nunca diminuem de uma versão para a outra.</li> <li>O horário do TSE nunca volta no tempo; cópia antiga servida pelo cache do TSE é descartada.</li> <li>É a eleição certa: 2026, 2º turno, Presidente.</li> <li>No fim, o Brasil precisa bater com a soma dos 27 estados + exterior.</li> </ul> </div> <div class="aud-bloco"> <h3>Confira você mesmo</h3> <ul> <li>Compare com o portal oficial: <a href="https://resultados.tse.jus.br/oficial/app/index.html" target="_blank" rel="noopener">resultados.tse.jus.br</a>.</li> <li>Abra o arquivo do TSE que gerou o número da tela (link em “Dado exibido agora”).</li> <li>Código aberto, com o coletor e as regras: <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-eleicoes2026</a>.</li> <li>A simulação é separada e sempre aparece com faixa e marca d’água <b>SIMULAÇão</b>; nunca se mistura com o oficial.</li> </ul> </div> </div> </section> </div> <div class="dica" id="dica" hidden></div> <script src="replay.js?v=1"></script> <script src="central.js?v=12"></script> <script src="acessos.js?v=1"></script> <script src="compartilhar.js?v=1"></script> <script src="chat.js?v=1"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

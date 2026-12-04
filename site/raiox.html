@@ -1,177 +1,73 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raio-X do 2º turno · Eleições 2026 · ARCKHÉ</title>
-<meta name="description" content="De onde veio a diferença entre Lula e Flávio, estado a estado e cidade a cidade, quantos votos mudariam o resultado e como o comparecimento mudou do 1º para o 2º turno.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="menu.css?v=5">
-<link rel="stylesheet" href="central.css?v=18">
-<link rel="stylesheet" href="projecao.css?v=8">
-<link rel="stylesheet" href="raiox.css?v=1">
-<link rel="stylesheet" href="chat.css?v=1">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body>
-<div class="marca-sim" id="marca-sim" hidden aria-hidden="true"><span></span></div>
-
-<aside class="lateral">
-  <a class="marca" href="index.html#/">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 45 24 24 45 3 24Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 12 36 24 24 36 12 24Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 19 29 24 24 29 19 24Z" fill="currentColor"/></svg>
-    <span><b>ARCKHÉ</b><small>ELEIÇÕES <em>LIVE</em></small></span>
-  </a>
-  <nav class="menu" aria-label="Seções">
-    <a href="index.html#/" data-nav="br"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Visêo geral</a>
-    <a href="index.html#estados" data-nav="estados"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/></svg>Estados</a>
-    <a href="https://linnoff88-dev.github.io/arckhe-ai/" data-nav="mun"><svg viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15"/></svg>Municípios</a>
-    <a href="exterior.html" data-nav="ext"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Exterior</a>
-    <a href="projecao.html" data-nav="proj"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8M15 6h4v4"/></svg>Projeçêo</a>
-    <a href="analise.html" data-nav="ana"><svg viewBox="0 0 24 24"><path d="M12 3v9h9M12 3a9 9 0 1 0 9 9"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Análise</a>
-    <a href="raiox.html" data-nav="rx" class="ativo" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/></svg>Raio-X</a>
-    <a href="derrota.html" data-nav="der"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>Por que perdeu</a>
-    <a href="virada.html" data-nav="vir"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>A virada</a>
-    <a href="index.html#evolucao"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Evoluçêo</a>
-    <a href="index.html#resumo"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg>Resumo</a>
-    <a href="index.html#fonte"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>Fonte e auditoria</a>
-    <a href="conferencia.html" data-nav="conf"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Conferência</a>
-    <a href="classica.html"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18"/></svg>Versêo clássica</a>
-    <a class="comp-btn" href="#" role="button" data-compartilhar><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a>
-  </nav>
-  <div class="lateral-pe">
-    <div class="acessos" data-acessos hidden><b>—</b> acessos</div>
-    <div class="dominio">eleicoes<span>.</span>ARCKHÉ<span>.</span>club</div>
-    <p>Dados oficiais do TSE em tempo real, para um Brasil mais transparente.</p>
-  </div>
-</aside>
-
-<div class="corpo">
-  <header class="cab">
-    <div class="cab-sigla">RX</div>
-    <div class="cab-txt">
-      <div class="cab-linha"><h1>Raio-X do 2º turno</h1><span class="cab-data">TSE <b id="rx-hora">—</b></span></div>
-      <div class="cab-sub"><span id="rx-sub">Presidente 2026</span> • <span class="vivo" id="vivo" data-estado="carregando"><i></i><span>carregando</span></span><span class="acessos-cel" data-acessos hidden> • <b>—</b> acessos</span><a class="comp-cel" href="#" role="button" data-compartilhar aria-label="Compartilhar"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a></div>
-    </div>
-    <div class="cab-dir">DEMOCRACIA<br>EM TEMPO REAL<i></i></div>
-  </header>
-
-  <div class="pj-selo"><b>SÓ FATOS</b> <span class="rx-tag fato">FATO</span> = conta direta sobre os números oficiais do TSE (somas, subtrações e porcentagens). Nada nesta página é estimativa. O bloco <span class="rx-tag exerc">EXERCÍCIO</span> é uma conta hipotética, nêo uma previsêo.</div>
-  <div class="faixa-erro" id="faixa-erro" hidden role="alert"></div>
-
-  <section class="painel" id="rx-saldo">
-    <div class="p-cab"><span class="ico-l"></span><div><h2>De onde veio a diferença <span class="rx-tag fato">FATO</span></h2><p id="rx-saldo-sub">Quanto cada estado somou para um lado ou para o outro na margem nacional</p></div>
-      <div class="map-opts" id="rx-saldo-modo" role="group" aria-label="Agrupar por"></div></div>
-    <div class="rx-cards" id="rx-saldo-cards"></div>
-    <div class="rx-leg" id="rx-saldo-leg"></div>
-    <div class="rx-casc" id="rx-casc"></div>
-    <p class="pj-nota rx-fonte" id="rx-saldo-fonte"></p>
-  </section>
-
-  <section class="painel" id="rx-conc">
-    <div class="p-cab"><span class="ico-l"></span><div><h2>Concentraçêo: poucas cidades, muitos votos <span class="rx-tag fato">FATO</span></h2><p id="rx-conc-sub">—</p></div></div>
-    <div class="rx-cards" id="rx-conc-cards"></div>
-    <div class="rx-duas">
-      <div><h3 class="rx-h3" id="rx-top-a-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-top-a"><thead></thead><tbody></tbody></table></div></div>
-      <div><h3 class="rx-h3" id="rx-top-b-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-top-b"><thead></thead><tbody></tbody></table></div></div>
-    </div>
-    <p class="pj-nota" id="rx-conc-nota"></p>
-    <p class="pj-nota rx-fonte" id="rx-conc-fonte"></p>
-  </section>
-
-  <section class="painel" id="rx-cen">
-    <div class="p-cab"><span class="ico-l"></span><div><h2>E se…? Quantos votos mudariam o resultado <span class="rx-tag exerc">EXERCÍCIO MATEMÁTICO, NêO PREVISêO</span></h2><p>Conta simples sobre a margem final. Nêo diz nada sobre o que os eleitores fariam.</p></div></div>
-    <div class="rx-cards" id="rx-cen-cards"></div>
-    <div class="rx-cen-barra" id="rx-cen-barra"></div>
-    <p class="pj-nota rx-fonte" id="rx-cen-fonte"></p>
-  </section>
-
-  <section class="painel" id="rx-comp">
-    <div class="p-cab"><span class="ico-l"></span><div><h2>Comparecimento e abstençêo: 1º x 2º turno <span class="rx-tag fato">FATO</span></h2><p id="rx-comp-sub">—</p></div></div>
-    <div class="rx-cards" id="rx-comp-cards"></div>
-    <div class="rx-mapa-grade">
-      <div><div class="rx-mapa" id="rx-mapa"></div><div class="rx-escala" id="rx-escala"></div></div>
-      <div class="res-tab"><table class="tab rx-tab" id="rx-comp-uf"><thead></thead><tbody></tbody></table></div>
-    </div>
-    <h3 class="rx-h3">Cidades que mais mudaram</h3>
-    <div class="map-opts rx-opts" id="rx-comp-modo" role="group" aria-label="Ranking"></div>
-    <p class="pj-nota rx-nota-top" id="rx-comp-cid-nota"></p>
-    <div class="rx-duas">
-      <div><h3 class="rx-h4" id="rx-cid-a-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-cid-a"><thead></thead><tbody></tbody></table></div></div>
-      <div><h3 class="rx-h4" id="rx-cid-b-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-cid-b"><thead></thead><tbody></tbody></table></div></div>
-    </div>
-    <h3 class="rx-h3">Brancos e nulos</h3>
-    <div class="rx-bn" id="rx-bn"></div>
-    <p class="pj-nota rx-fonte" id="rx-comp-fonte"></p>
-  </section>
-
-  <section class="painel" id="rx-cresc">
-    <div class="p-cab"><span class="ico-l"></span><div><h2>Crescer em votos nêo é crescer em % <span class="rx-tag fato">FATO</span></h2><p>Do 1º para o 2º turno, um candidato pode ganhar votos e mesmo assim cair na porcentagem dos válidos (porque o total de votos válidos também mudou), ou o contrário</p></div>
-      <div class="map-opts" id="rx-cresc-cand" role="group" aria-label="Candidato"></div></div>
-    <div class="rx-cards" id="rx-cresc-cards"></div>
-    <div class="res-tab"><table class="tab rx-tab" id="rx-cresc-uf"><thead></thead><tbody></tbody></table></div>
-    <div class="rx-duas">
-      <div><h3 class="rx-h4" id="rx-ex-a-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-ex-a"><thead></thead><tbody></tbody></table></div></div>
-      <div><h3 class="rx-h4" id="rx-ex-b-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-ex-b"><thead></thead><tbody></tbody></table></div></div>
-    </div>
-    <p class="pj-nota rx-fonte" id="rx-cresc-fonte"></p>
-  </section>
-
-  <section class="painel aud" id="rx-metodo">
-    <div class="p-cab"><span class="ico-l"></span><div><h2>Como esta análise é feita</h2><p>Fonte e limites</p></div></div>
-    <div class="aud-grade">
-      <div class="aud-bloco"><h3>De onde vêm os números</h3><ul>
-        <li>2º turno por estado, exterior e Brasil: arquivo oficial do TSE de cada abrangência (o mesmo da Visêo geral).</li>
-        <li>2º turno por cidade: arquivo do TSE de cada cidade. Só entram as cidades com apuraçêo finalizada.</li>
-        <li>1º turno: o TSE nêo tem mais um arquivo por estado aqui; usamos a soma das 5.571 cidades (todas finalizadas) e, no exterior, a soma das seções. Por isso, na comparaçêo por estado, um lado é a soma das cidades e o outro é o total oficial do estado.</li>
-      </ul></div>
-      <div class="aud-bloco"><h3>Como ler</h3><ul>
-        <li>Saldo = votos de Lula menos votos de Flávio. Positivo ajudou Lula; negativo ajudou Flávio.</li>
-        <li>Comparecimento = quem votou ÷ eleitores aptos. Variaçêo em p.p. (pontos percentuais) = diferença entre as duas porcentagens.</li>
-        <li>Cidade grande e cidade pequena nêo se equivalem: Sêo Paulo tem mais eleitores que muitos estados inteiros.</li>
-        <li>O bloco “E se…?” é aritmética pura. Nêo supõe que alguém mudaria de voto.</li>
-      </ul></div>
-      <div class="aud-bloco"><h3>Transparência</h3><ul>
-        <li>Números desta página: <a href="data/raiox.json" target="_blank" rel="noopener">data/raiox.json</a>.</li>
-        <li>Código aberto: <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026/tree/main/analise" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-eleicoes2026</a> (arquivo raiox.py).</li>
-        <li>Página atualiza sozinha a cada 2 minutos enquanto o TSE fecha as últimas seções.</li>
-      </ul></div>
-    </div>
-  </section>
-</div>
-
-<script src="raiox.js?v=1"></script>
-<script src="acessos.js?v=1"></script>
-<script src="compartilhar.js?v=1"></script>
-<script src="chat.js?v=1"></script>
-</body>
-</html>
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Raio-X do 2º turno · Eleições 2026 · ARCKHÉ</title> <meta name="description" content="De onde veio a diferença entre Lula e Flávio, estado a estado e cidade a cidade, quantos votos mudariam o resultado e como o comparecimento mudou do 1º para o 2º turno."> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="menu.css?v=5"> <link rel="stylesheet" href="central.css?v=18"> <link rel="stylesheet" href="projecao.css?v=8"> <link rel="stylesheet" href="raiox.css?v=1"> <link rel="stylesheet" href="chat.css?v=1"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="marca-sim" id="marca-sim" hidden aria-hidden="true"><span></span></div> <aside class="lateral"> <a class="marca" href="index.html#/"> <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 45 24 24 45 3 24Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 12 36 24 24 36 12 24Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 19 29 24 24 29 19 24Z" fill="currentColor"/></svg> <span><b>ARCKHÉ</b><small>ELEIÇÕES <em>LIVE</em></small></span> </a> <nav class="menu" aria-label="Seções"> <a href="index.html#/" data-nav="br"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Visão geral</a> <a href="index.html#estados" data-nav="estados"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/></svg>Estados</a> <a href="https://linnoff88-dev.github.io/arckhe-ai/" data-nav="mun"><svg viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15"/></svg>Municípios</a> <a href="exterior.html" data-nav="ext"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Exterior</a> <a href="projecao.html" data-nav="proj"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8M15 6h4v4"/></svg>Projeção</a> <a href="analise.html" data-nav="ana"><svg viewBox="0 0 24 24"><path d="M12 3v9h9M12 3a9 9 0 1 0 9 9"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Análise</a> <a href="raiox.html" data-nav="rx" class="ativo" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/></svg>Raio-X</a> <a href="derrota.html" data-nav="der"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>Por que perdeu</a> <a href="virada.html" data-nav="vir"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>A virada</a> <a href="index.html#evolucao"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Evolução</a> <a href="index.html#resumo"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg>Resumo</a> <a href="index.html#fonte"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>Fonte e auditoria</a> <a href="conferencia.html" data-nav="conf"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Conferência</a> <a href="classica.html"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18"/></svg>Versão clássica</a> <a class="comp-btn" href="#" role="button" data-compartilhar><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a> </nav> <div class="lateral-pe"> <div class="acessos" data-acessos hidden><b>—</b> acessos</div> <div class="dominio">eleicoes<span>.</span>ARCKHÉ<span>.</span>club</div> <p>Dados oficiais do TSE em tempo real, para um Brasil mais transparente.</p> </div> </aside> <div class="corpo"> <header class="cab"> <div class="cab-sigla">RX</div> <div class="cab-txt"> <div class="cab-linha"><h1>Raio-X do 2º turno</h1><span class="cab-data">TSE <b id="rx-hora">—</b></span></div> <div class="cab-sub"><span id="rx-sub">Presidente 2026</span> • <span class="vivo" id="vivo" data-estado="carregando"><i></i><span>carregando</span></span><span class="acessos-cel" data-acessos hidden> • <b>—</b> acessos</span><a class="comp-cel" href="#" role="button" data-compartilhar aria-label="Compartilhar"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartilhar</span></a></div> </div> <div class="cab-dir">DEMOCRACIA<br>EM TEMPO REAL<i></i></div> </header> <div class="pj-selo"><b>SÓ FATOS</b> <span class="rx-tag fato">FATO</span> = conta direta sobre os números oficiais do TSE (somas, subtrações e porcentagens). Nada nesta página é estimativa. O bloco <span class="rx-tag exerc">EXERCÍCIO</span> é uma conta hipotética, não uma previsão.</div> <div class="faixa-erro" id="faixa-erro" hidden role="alert"></div> <section class="painel" id="rx-saldo"> <div class="p-cab"><span class="ico-l"></span><div><h2>De onde veio a diferença <span class="rx-tag fato">FATO</span></h2><p id="rx-saldo-sub">Quanto cada estado somou para um lado ou para o outro na margem nacional</p></div> <div class="map-opts" id="rx-saldo-modo" role="group" aria-label="Agrupar por"></div></div> <div class="rx-cards" id="rx-saldo-cards"></div> <div class="rx-leg" id="rx-saldo-leg"></div> <div class="rx-casc" id="rx-casc"></div> <p class="pj-nota rx-fonte" id="rx-saldo-fonte"></p> </section> <section class="painel" id="rx-conc"> <div class="p-cab"><span class="ico-l"></span><div><h2>Concentração: poucas cidades, muitos votos <span class="rx-tag fato">FATO</span></h2><p id="rx-conc-sub">—</p></div></div> <div class="rx-cards" id="rx-conc-cards"></div> <div class="rx-duas"> <div><h3 class="rx-h3" id="rx-top-a-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-top-a"><thead></thead><tbody></tbody></table></div></div> <div><h3 class="rx-h3" id="rx-top-b-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-top-b"><thead></thead><tbody></tbody></table></div></div> </div> <p class="pj-nota" id="rx-conc-nota"></p> <p class="pj-nota rx-fonte" id="rx-conc-fonte"></p> </section> <section class="painel" id="rx-cen"> <div class="p-cab"><span class="ico-l"></span><div><h2>E se…? Quantos votos mudariam o resultado <span class="rx-tag exerc">EXERCÍCIO MATEMÁTICO, Não PREVISão</span></h2><p>Conta simples sobre a margem final. Não diz nada sobre o que os eleitores fariam.</p></div></div> <div class="rx-cards" id="rx-cen-cards"></div> <div class="rx-cen-barra" id="rx-cen-barra"></div> <p class="pj-nota rx-fonte" id="rx-cen-fonte"></p> </section> <section class="painel" id="rx-comp"> <div class="p-cab"><span class="ico-l"></span><div><h2>Comparecimento e abstenção: 1º x 2º turno <span class="rx-tag fato">FATO</span></h2><p id="rx-comp-sub">—</p></div></div> <div class="rx-cards" id="rx-comp-cards"></div> <div class="rx-mapa-grade"> <div><div class="rx-mapa" id="rx-mapa"></div><div class="rx-escala" id="rx-escala"></div></div> <div class="res-tab"><table class="tab rx-tab" id="rx-comp-uf"><thead></thead><tbody></tbody></table></div> </div> <h3 class="rx-h3">Cidades que mais mudaram</h3> <div class="map-opts rx-opts" id="rx-comp-modo" role="group" aria-label="Ranking"></div> <p class="pj-nota rx-nota-top" id="rx-comp-cid-nota"></p> <div class="rx-duas"> <div><h3 class="rx-h4" id="rx-cid-a-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-cid-a"><thead></thead><tbody></tbody></table></div></div> <div><h3 class="rx-h4" id="rx-cid-b-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-cid-b"><thead></thead><tbody></tbody></table></div></div> </div> <h3 class="rx-h3">Brancos e nulos</h3> <div class="rx-bn" id="rx-bn"></div> <p class="pj-nota rx-fonte" id="rx-comp-fonte"></p> </section> <section class="painel" id="rx-cresc"> <div class="p-cab"><span class="ico-l"></span><div><h2>Crescer em votos não é crescer em % <span class="rx-tag fato">FATO</span></h2><p>Do 1º para o 2º turno, um candidato pode ganhar votos e mesmo assim cair na porcentagem dos válidos (porque o total de votos válidos também mudou), ou o contrário</p></div> <div class="map-opts" id="rx-cresc-cand" role="group" aria-label="Candidato"></div></div> <div class="rx-cards" id="rx-cresc-cards"></div> <div class="res-tab"><table class="tab rx-tab" id="rx-cresc-uf"><thead></thead><tbody></tbody></table></div> <div class="rx-duas"> <div><h3 class="rx-h4" id="rx-ex-a-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-ex-a"><thead></thead><tbody></tbody></table></div></div> <div><h3 class="rx-h4" id="rx-ex-b-tit">—</h3><div class="res-tab"><table class="tab rx-tab" id="rx-ex-b"><thead></thead><tbody></tbody></table></div></div> </div> <p class="pj-nota rx-fonte" id="rx-cresc-fonte"></p> </section> <section class="painel aud" id="rx-metodo"> <div class="p-cab"><span class="ico-l"></span><div><h2>Como esta análise é feita</h2><p>Fonte e limites</p></div></div> <div class="aud-grade"> <div class="aud-bloco"><h3>De onde vêm os números</h3><ul> <li>2º turno por estado, exterior e Brasil: arquivo oficial do TSE de cada abrangência (o mesmo da Visão geral).</li> <li>2º turno por cidade: arquivo do TSE de cada cidade. Só entram as cidades com apuração finalizada.</li> <li>1º turno: o TSE não tem mais um arquivo por estado aqui; usamos a soma das 5.571 cidades (todas finalizadas) e, no exterior, a soma das seções. Por isso, na comparação por estado, um lado é a soma das cidades e o outro é o total oficial do estado.</li> </ul></div> <div class="aud-bloco"><h3>Como ler</h3><ul> <li>Saldo = votos de Lula menos votos de Flávio. Positivo ajudou Lula; negativo ajudou Flávio.</li> <li>Comparecimento = quem votou ÷ eleitores aptos. Variação em p.p. (pontos percentuais) = diferença entre as duas porcentagens.</li> <li>Cidade grande e cidade pequena não se equivalem: São Paulo tem mais eleitores que muitos estados inteiros.</li> <li>O bloco “E se…?” é aritmética pura. Não supõe que alguém mudaria de voto.</li> </ul></div> <div class="aud-bloco"><h3>Transparência</h3><ul> <li>Números desta página: <a href="https://linnoff88-dev.github.io/arckhe-eleicoes2026/site/" target="_blank" rel="noopener">https://linnoff88-dev.github.io/arckhe-eleicoes2026/site/</a>.</li> <li>Código aberto: <a href="https://github.com/linnoff88-dev/arckhe-eleicoes2026/tree/main/analise" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-eleicoes2026</a> (arquivo raiox.py).</li> <li>Página atualiza sozinha a cada 2 minutos enquanto o TSE fecha as últimas seções.</li> </ul></div> </div> </section> </div> <script src="raiox.js?v=1"></script> <script src="acessos.js?v=1"></script> <script src="compartilhar.js?v=1"></script> <script src="chat.js?v=1"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -1,6 +1,6 @@
 # ARCKHÉ Elecciones 2026 — conteo en vivo
 
-[![Conteo en vivo](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-eleicoes2026/
+[![Conteo en vivo](https://linnoff88-dev.github.io/arckhe-eleicoes2026/guia/)](https://linnoff88-dev.github.io/arckhe-eleicoes2026/
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
