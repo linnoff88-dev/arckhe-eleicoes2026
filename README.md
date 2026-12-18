@@ -8,7 +8,7 @@
 
 O ARCKHÉ AI Eleições 2026 é um painel aberto para acompanhar a apuração do 2º turno para Presidente com os dados oficiais do TSE (Tribunal Superior Eleitoral). Serve para quem quer ver o resultado do Brasil e de cada estado num mapa, sem números inventados. Um coletor busca os arquivos públicos do TSE a cada 15 segundos, confere as contas e publica arquivos prontos; o site só lê esses arquivos. Para acompanhar, basta abrir eleicoes.https://linnoff88-dev.github.io/arckhe-eleicoes2026;/ para rodar o seu, você só precisa de Python 3.
 
-- **Painel no ar:** https://linnoff88-dev.github.io/arckhe-eleicoes2026/ · simulação acelerada: botão **Simulação** no menu (ou `?sim=1`)
+- **Painel no ar:** https://linnoff88-dev.github.io/arckhe-eleicoes2026/guia/ · simulação acelerada: botão **Simulação** no menu (ou `?sim=1`)
 - **📖 Guia de uso** (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-eleicoes2026/guia/**
 
 Painel independente, sem vínculo com o TSE.
@@ -78,12 +78,12 @@ a VPS de reserva, a troca em um comando e as técnicas usadas:
     e baixa só as cidades que mudaram; site local `eleicoes-municipios-web` (porta 8471).
     Acompanhar: `cat saida/municipios/status.json`. Detalhes: `municipios/README.md`.
 12. ⚙️ **Publicar os municípios**: serviço `eleicoes-municipios-publicar`
-    (`municipios/publicar_mun.py --laco 20`) envia a municipios.https://linnoff88-dev.github.io/arckhe-eleicoes2026/ (Worker separado) a cada mudança.
+    (`municipios/publicar_mun.py --laco 20`) envia a municipios.https://linnoff88-dev.github.io/arckhe-eleicoes2026/guia/ (Worker separado) a cada mudança.
 14. ⚙️ **Contador de acessos** (os dois sites): `contador.js` no Worker de cada um (Durable Object), só em
     `/api/acessos`; a página soma 1 por sessão do navegador e mostra na lateral (no celular, na linha do título).
     Ler: `python3 -c "import urllib.request;print(urllib.request.urlopen('https://linnoff88-dev.github.io/arckhe-eleicoes2026/api/acessos/').read())"`.
 13. 🧠 **Ligação com o painel**: item "Municípios" no menu e botão "Ver os municípios de <estado>" no card
-    do estado levam ao mesmo estado em municipios.https://linnoff88-dev.github.io/arckhe-eleicoes2026/ (com `?sim=1` na simulação).
+    do estado levam ao mesmo estado em municipios.https://linnoff88-dev.github.io/arckhe-eleicoes2026/guia/ (com `?sim=1` na simulação).
 15. ⚙️ **Botão Compartilhar** (`site/compartilhar.js`): abaixo da Simulação no menu; no celular, na linha do
     título. Só no navegador (menu de compartilhar do aparelho ou copia o link, sem `?sim=1`), sem servidor nem custo.
 16. ⚙️ **Fonte e auditoria** (seção `#fonte` da Central): dado da tela com link para o arquivo do TSE, horários,
@@ -102,7 +102,7 @@ a VPS de reserva, a troca em um comando e as técnicas usadas:
 18. ⚙️ **Reserva operacional na VPS4** (mkt3, 62.238.25.84, `/opt/eleicoes2026`, instalada por
     `ferramentas/vps/instalar.sh`): coletores próprios (versões a partir de 500001, esperam 17:00 -0300), projeção e
     nginx servindo os dois sites com os mesmos caches. Já responde em **https://linnoff88-dev.github.io/arckhe-eleicoes2026** e **https://linnoff88-dev.github.io/arckhe-eleicoes2026** (DNS A com
-    proxy no Cloudflare). Em pane daqui: apontar `eleicoes.https://linnoff88-dev.github.io/arckhe-eleicoes2026/ (e `municipios.https://linnoff88-dev.github.io/arckhe-eleicoes2026/) para 62.238.25.84
+    proxy no Cloudflare). Em pane daqui: apontar `eleicoes.https://linnoff88-dev.github.io/arckhe-eleicoes2026/guia/ (e `municipios.https://linnoff88-dev.github.io/arckhe-eleicoes2026/guia/) para 62.238.25.84
     no Cloudflare — com um comando: `ferramentas/vps/trocar_dominios.sh vps --executar` (sem argumento mostra os comandos) (para os publicadores
     daqui, solta os domínios dos Workers e cria CNAME com proxy para eleicoes2026/municipios2026); volta com
     `... trocar_dominios.py volta --executar`; ver onde está com `... status`; sem `--executar` só simula. Precisa
